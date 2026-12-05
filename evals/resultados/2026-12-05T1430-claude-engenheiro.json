@@ -1,0 +1,478 @@
+{
+  "config": {
+    "nome": "claude-engenheiro",
+    "data": "2026-12-05T14:30:13",
+    "modelo": "claude-engenheiro",
+    "k": 6,
+    "reescrita": true,
+    "raciocinio": null,
+    "perfil": "publico",
+    "publico": "engenheiro"
+  },
+  "resumo": {
+    "perguntas": 4,
+    "acerto_%": 100.0,
+    "recuperacao_%": 100.0,
+    "mrr": 1.0,
+    "citacao_certa_%": 100.0,
+    "citacoes_verificadas_%": 100.0,
+    "resposta_curta_%": 100.0,
+    "pontos_medios": 3.8,
+    "pontos_com_fonte_%": 100.0,
+    "tempo_medio_s": 0.0,
+    "tempo_p95_s": 0.0,
+    "tokens_medios": 0,
+    "por_tipo": {
+      "coloquial": {
+        "n": 1,
+        "acerto_%": 100.0,
+        "recuperacao_%": 100.0
+      },
+      "condicao": {
+        "n": 1,
+        "acerto_%": 100.0,
+        "recuperacao_%": 100.0
+      },
+      "numero": {
+        "n": 2,
+        "acerto_%": 100.0,
+        "recuperacao_%": 100.0
+      }
+    },
+    "por_tema": {
+      "qualidade": {
+        "n": 2,
+        "acerto_%": 100.0
+      },
+      "tarifa": {
+        "n": 2,
+        "acerto_%": 100.0
+      }
+    }
+  },
+  "linhas": [
+    {
+      "id": "q24",
+      "tipo": "numero",
+      "tema": "qualidade",
+      "pergunta": "Quais os limites de tensão adequada para ponto de conexão com tensão nominal de 220/127 V?",
+      "refs": [
+        "prodist_m8:seção-8.1-anexo-i"
+      ],
+      "resposta_esperada": "Adequada: 202 ≤ TL ≤ 231 V / 117 ≤ TL ≤ 133 V (Seção 8.1, Anexo I, Tabela 4).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1,
+        "frases_resposta": 1,
+        "pontos": 4,
+        "pontos_sem_fonte": 0
+      },
+      "resposta": {
+        "pergunta": "Quais os limites de tensão adequada para ponto de conexão com tensão nominal de 220/127 V?",
+        "resposta": "Para 220/127 V, a faixa adequada é 202 V ≤ TL ≤ 231 V entre fases e 117 V ≤ TL ≤ 133 V entre fase e neutro (Anexo I, Tabela 4) [1].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "prodist_m8",
+            "titulo_doc": "PRODIST Módulo 8",
+            "ref": "Seção 8.1, Anexo I",
+            "pagina": 41,
+            "citacao": "|Adequada|(202≤TL≤231)/(117≤TL≤133)|",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "tensão adequada, tensão de leitura, tensão nominal 220/127 V, faixa de variação",
+        "trechos": [
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i",
+            "ref": "Seção 8.1, Anexo I"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i-2",
+            "ref": "Seção 8.1, Anexo I"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-2.3",
+            "ref": "Seção 8.1, itens 2.3 a 2.3.2.3"
+          },
+          {
+            "id": "ren1000:art-437",
+            "ref": "Art. 437"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-5.3",
+            "ref": "Seção 8.1, itens 5.3 a 5.3.2"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-2",
+            "ref": "Seção 8.1, itens 2 a 2.2.3"
+          }
+        ],
+        "modelo": "claude-engenheiro",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": [],
+        "pontos": [
+          {
+            "tipo": "valor",
+            "texto": "Precária: 191 ≤ TL < 202 ou 231 < TL ≤ 233 V; 110 ≤ TL < 117 ou 133 < TL ≤ 135 V [1].",
+            "fontes": [
+              1
+            ]
+          },
+          {
+            "tipo": "valor",
+            "texto": "Crítica: TL < 191 ou TL > 233 V; TL < 110 ou TL > 135 V [1].",
+            "fontes": [
+              1
+            ]
+          },
+          {
+            "tipo": "exige",
+            "texto": "Tolerância na medição: até 3% das leituras na faixa precária e até 0,5% na crítica (Art. 437, § 2º) [4].",
+            "fontes": [
+              4
+            ]
+          },
+          {
+            "tipo": "atencao",
+            "texto": "Tabela do PRODIST Módulo 8 rev. 12, edição desatualizada: valide na revisão vigente antes de emitir laudo [1].",
+            "fontes": [
+              1
+            ]
+          }
+        ],
+        "publico": "engenheiro"
+      }
+    },
+    {
+      "id": "q32",
+      "tipo": "numero",
+      "tema": "qualidade",
+      "pergunta": "Depois de uma reclamação sobre o nível de tensão, em quanto tempo a distribuidora deve comunicar o resultado da medição ao consumidor?",
+      "refs": [
+        "prodist_m8:seção-8.1-10.3.2",
+        "prodist_m8:seção-8.1-10.3.1",
+        "ren1000:art-438"
+      ],
+      "resposta_esperada": "Até 15 dias a partir da reclamação (REN 1.000, Art. 438, § 1º, I; PRODIST Módulo 8, Seção 8.1, itens 10.3.1 e 10.3.2).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1,
+        "frases_resposta": 2,
+        "pontos": 4,
+        "pontos_sem_fonte": 0
+      },
+      "resposta": {
+        "pergunta": "Depois de uma reclamação sobre o nível de tensão, em quanto tempo a distribuidora deve comunicar o resultado da medição ao consumidor?",
+        "resposta": "Pelo Art. 438, § 1º, I, a distribuidora tem até 15 dias da reclamação para inspecionar, medir e comunicar o resultado [5]. A medição de 168 horas, quando cabível, tem laudo em até 30 dias (§ 1º, II) [5].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 5,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 438",
+            "pagina": 117,
+            "citacao": "I - até 15 dias: para realizar a inspeção técnica no ponto de conexão do consumidor, a medição instantânea do valor eficaz de duas leituras",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "reclamação, nível de tensão, medição, prazo, comunicação do resultado ao consumidor",
+        "trechos": [
+          {
+            "id": "prodist_m8:seção-8.1-10.3.1",
+            "ref": "Seção 8.1, item 10.3.1"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-10.3.2",
+            "ref": "Seção 8.1, item 10.3.2"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-10.3.2-2",
+            "ref": "Seção 8.1, itens 10.3.2 a 10.3.3.4"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-10.3.1-2",
+            "ref": "Seção 8.1, itens 10.3.1 a 10.3.1.1"
+          },
+          {
+            "id": "ren1000:art-438",
+            "ref": "Art. 438"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-10.3.3.5",
+            "ref": "Seção 8.1, itens 10.3.3.5 a 10.4.1"
+          }
+        ],
+        "modelo": "claude-engenheiro",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": [],
+        "pontos": [
+          {
+            "tipo": "valor",
+            "texto": "15 dias: inspeção técnica, medição instantânea do valor eficaz de duas leituras e comunicação ou providências [5].",
+            "fontes": [
+              5
+            ]
+          },
+          {
+            "tipo": "valor",
+            "texto": "30 dias: medição de 168 horas e laudo técnico, se não houver medição permanente e o problema persistir [5].",
+            "fontes": [
+              5
+            ]
+          },
+          {
+            "tipo": "exige",
+            "texto": "Aviso ao consumidor com pelo menos 48 horas de antecedência da instalação do medidor (§ 3º) [5].",
+            "fontes": [
+              5
+            ]
+          },
+          {
+            "tipo": "atencao",
+            "texto": "A medição de 168 horas a pedido do consumidor é cobrada se não houver leituras nas faixas precária ou crítica (§ 2º, II) [5].",
+            "fontes": [
+              5
+            ]
+          }
+        ],
+        "publico": "engenheiro"
+      }
+    },
+    {
+      "id": "q42",
+      "tipo": "condicao",
+      "tema": "tarifa",
+      "pergunta": "Uma indústria ligada em 13,8 kV pode escolher entre a tarifa verde e a azul?",
+      "refs": [
+        "ren1000:art-220"
+      ],
+      "resposta_esperada": "Sim: abaixo de 69 kV, azul ou verde por opção do consumidor (Art. 220, II).",
+      "conclusao_esperada": "sim",
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": "sim",
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1,
+        "frases_resposta": 2,
+        "pontos": 4,
+        "pontos_sem_fonte": 0
+      },
+      "resposta": {
+        "pergunta": "Uma indústria ligada em 13,8 kV pode escolher entre a tarifa verde e a azul?",
+        "resposta": "Sim. Para tensão de conexão menor que 69 kV, o Art. 220, II, permite o enquadramento na horária azul ou na verde, por opção do consumidor [1].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 220",
+            "pagina": 72,
+            "citacao": "II - no caso de tensão de conexão menor que 69 kV: horária azul ou verde, de acordo com a opção do consumidor.",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "modalidade tarifária horária verde, horária azul, opção do consumidor, tensão menor que 69 kV",
+        "trechos": [
+          {
+            "id": "ren1000:art-220",
+            "ref": "Art. 220"
+          },
+          {
+            "id": "ren1000:art-213",
+            "ref": "Art. 213"
+          },
+          {
+            "id": "ren1000:art-214",
+            "ref": "Art. 214"
+          },
+          {
+            "id": "ren1000:art-311",
+            "ref": "Art. 311"
+          },
+          {
+            "id": "ren1000:art-23-p1",
+            "ref": "Art. 23 (caput a § 2º)"
+          },
+          {
+            "id": "ren1000:art-174",
+            "ref": "Art. 174"
+          }
+        ],
+        "modelo": "claude-engenheiro",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": [],
+        "pontos": [
+          {
+            "tipo": "exige",
+            "texto": "Verde (Art. 213): tarifa de demanda única, sem segmentação horária, e tarifas de consumo por posto, ponta e fora de ponta [2].",
+            "fontes": [
+              2
+            ]
+          },
+          {
+            "tipo": "exige",
+            "texto": "Azul (Art. 214): tarifas de demanda e de consumo segmentadas em ponta e fora de ponta [3].",
+            "fontes": [
+              3
+            ]
+          },
+          {
+            "tipo": "atencao",
+            "texto": "O enquadramento na azul abre período de testes restrito ao montante contratado na ponta (Art. 311, parágrafo único) [4].",
+            "fontes": [
+              4
+            ]
+          },
+          {
+            "tipo": "exige",
+            "texto": "Grupo A com tensão de 2,3 kV a menos de 69 kV pressupõe carga acima de 75 kW e maior demanda contratada de até 2.500 kW (Art. 23, I, c) [5].",
+            "fontes": [
+              5
+            ]
+          }
+        ],
+        "publico": "engenheiro"
+      }
+    },
+    {
+      "id": "q48",
+      "tipo": "coloquial",
+      "tema": "tarifa",
+      "pergunta": "Tenho um sítio com transformador de 75 kVA ligado em média tensão. Posso pagar tarifa de baixa tensão?",
+      "refs": [
+        "ren1000:art-292"
+      ],
+      "resposta_esperada": "Sim, pode optar pela tarifa do grupo B, pois o transformador soma até 112,5 kVA (Art. 292, I).",
+      "conclusao_esperada": "sim",
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": "sim",
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1,
+        "frases_resposta": 2,
+        "pontos": 3,
+        "pontos_sem_fonte": 0
+      },
+      "resposta": {
+        "pergunta": "Tenho um sítio com transformador de 75 kVA ligado em média tensão. Posso pagar tarifa de baixa tensão?",
+        "resposta": "Sim. O Art. 292, I, admite o faturamento com tarifa do grupo B quando a soma das potências nominais dos transformadores é de até 112,5 kVA, e 75 kVA atende ao critério [1].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 292",
+            "pagina": 83,
+            "citacao": "I - a soma das potências nominais dos transformadores da unidade consumidora for menor ou igual a 112,5 kVA;",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "opção de faturamento com tarifa do grupo B, unidade consumidora do grupo A, potência dos transformadores",
+        "trechos": [
+          {
+            "id": "ren1000:art-292",
+            "ref": "Art. 292"
+          },
+          {
+            "id": "ren1000:art-23-p1",
+            "ref": "Art. 23 (caput a § 2º)"
+          },
+          {
+            "id": "ren1000:art-220",
+            "ref": "Art. 220"
+          },
+          {
+            "id": "ren1000:art-23-p2",
+            "ref": "Art. 23 (inciso II a § 6º)"
+          },
+          {
+            "id": "ren1000:art-2-p10",
+            "ref": "Art. 2º (incisos XLVI a LI)"
+          },
+          {
+            "id": "ren1000:art-293",
+            "ref": "Art. 293"
+          }
+        ],
+        "modelo": "claude-engenheiro",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": [],
+        "pontos": [
+          {
+            "tipo": "valor",
+            "texto": "Limite de 112,5 kVA; 1.125 kVA para cooperativa de eletrificação rural (Art. 292, II) [1].",
+            "fontes": [
+              1
+            ]
+          },
+          {
+            "tipo": "valor",
+            "texto": "A aplicação da tarifa do grupo B, ou o retorno ao grupo A, ocorre até o segundo ciclo de faturamento após a formalização (Art. 292, § 2º) [1].",
+            "fontes": [
+              1
+            ]
+          },
+          {
+            "tipo": "atencao",
+            "texto": "Com micro ou minigeração no SCEE, a opção exige também que não haja alocação nem recebimento de excedentes em outra unidade (Art. 292, § 3º) [1].",
+            "fontes": [
+              1
+            ]
+          }
+        ],
+        "publico": "engenheiro"
+      }
+    }
+  ]
+}

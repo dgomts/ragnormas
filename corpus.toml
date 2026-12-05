@@ -1,0 +1,80 @@
+# Documentos do corpus. Cada entrada aponta para um Markdown em data/md/.
+#
+# estrutura: "artigos" (resoluções: Art., §, incisos) ou "itens" (normas e
+#            procedimentos numerados: 5.3.3.2)
+# perfil:    "publico" entra na demonstração pública; "local" só na máquina
+#            do autor (normas da ABNT têm direitos autorais)
+# vigente:   false quando a edição foi substituída; o RAG avisa na resposta
+# ruido:     regex de linhas a descartar (cabeçalhos, assinaturas)
+# inicio_itens: regex da linha onde começam os itens (pula capa e sumário)
+
+[[doc]]
+id = "ren1000"
+arquivo = "ren1000_compilado"
+titulo = "REN ANEEL nº 1.000/2021"
+edicao = "texto compilado (Leis.org, consultado em 05/12/2026), alterações até a REN 1.181/2026"
+vigente = true
+nota = ""
+perfil = "publico"
+estrutura = "artigos"
+ruido = [
+    '^DOWNLOAD ',
+    '^Imprimir$',
+    '^ATO EM VIGOR$',
+    '^Data de Publicação no Leis\.org',
+    '^ANDRÉ PEPITONE DA NÓBREGA$',
+    '^Este texto não substitui o publicado',
+]
+
+[[doc]]
+id = "prodist_m8"
+arquivo = "prodist_modulo8_rev12_grifado"
+titulo = "PRODIST Módulo 8"
+edicao = "revisão 12 (vigência 01/01/2021)"
+vigente = false
+nota = "Revisão 12, substituída por revisões posteriores."
+perfil = "publico"
+estrutura = "itens"
+ruido = [
+    '^Procedimentos de Distribuição$',
+    'Procedimentos de\|?\s*Distribuição',
+    '^\|\s*Assunto:',
+    '\|\s*\d+ de \d+\s*\|',  # cabeçalho de página em forma de tabela
+]
+
+[[doc]]
+id = "lei14300"
+arquivo = "lei14300_2022"
+titulo = "Lei nº 14.300/2022"
+edicao = "norma atualizada (Câmara dos Deputados, baixada em 05/12/2026)"
+vigente = true
+nota = ""
+perfil = "publico"
+estrutura = "artigos"
+ruido = [
+    'CÂMARA DOS DEPUTADOS\*?\*? ?Centro de Documentação e Informação',
+]
+
+[[doc]]
+id = "nbr5410"
+arquivo = "nbr5410_1997"
+titulo = "ABNT NBR 5410:1997"
+edicao = "1997"
+vigente = false
+nota = "Edição de 1997, substituída pela NBR 5410:2004."
+perfil = "local"
+estrutura = "itens"
+inicio_itens = '^Prefácio$'
+ruido = []
+
+[[doc]]
+id = "nbr5419"
+arquivo = "nbr5419_2001"
+titulo = "ABNT NBR 5419:2001"
+edicao = "2001"
+vigente = false
+nota = "Edição de 2001, substituída pela NBR 5419:2015 (partes 1 a 4)."
+perfil = "local"
+estrutura = "itens"
+inicio_itens = '^Prefácio$'
+ruido = []

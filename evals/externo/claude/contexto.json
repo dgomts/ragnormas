@@ -1,0 +1,391 @@
+{
+  "perfil": "publico",
+  "k": 6,
+  "perguntas": {
+    "q01": {
+      "termos": "religação de urgência, prazo de religação, área rural, unidade consumidora",
+      "trechos": [
+        "ren1000:art-362",
+        "ren1000:art-365",
+        "ren1000:anexo-iv-p4",
+        "ren1000:art-363",
+        "ren1000:anexo-i-p5",
+        "ren1000:art-364"
+      ]
+    },
+    "q02": {
+      "termos": "religação, suspensão indevida, prazo de religação, sem ônus",
+      "trechos": [
+        "ren1000:art-362",
+        "ren1000:anexo-i-p5",
+        "ren1000:art-365",
+        "ren1000:art-534",
+        "ren1000:art-441",
+        "ren1000:art-366"
+      ]
+    },
+    "q03": {
+      "termos": "religação normal, prazo de religação, área urbana",
+      "trechos": [
+        "ren1000:art-362",
+        "ren1000:anexo-iv-p4",
+        "ren1000:art-365",
+        "ren1000:art-363",
+        "ren1000:art-364",
+        "ren1000:anexo-i-p5"
+      ]
+    },
+    "q04": {
+      "termos": "suspensão do fornecimento, inadimplemento, sextas-feiras, sábados, domingos, feriados",
+      "trechos": [
+        "ren1000:anexo-i-p5",
+        "ren1000:art-356",
+        "ren1000:art-582",
+        "ren1000:art-360",
+        "ren1000:art-361",
+        "ren1000:art-359"
+      ]
+    },
+    "q05": {
+      "termos": "suspensão do fornecimento, inadimplemento, sextas-feiras, sábados, domingos, feriados",
+      "trechos": [
+        "ren1000:anexo-i-p4",
+        "ren1000:art-636",
+        "ren1000:art-359",
+        "ren1000:anexo-i-p5",
+        "ren1000:art-339",
+        "ren1000:art-582"
+      ]
+    },
+    "q06": {
+      "termos": "suspensão do fornecimento, inadimplemento, horário comercial, dias úteis",
+      "trechos": [
+        "ren1000:art-359",
+        "ren1000:art-362",
+        "ren1000:art-375",
+        "ren1000:anexo-i-p5",
+        "ren1000:art-582",
+        "ren1000:art-357"
+      ]
+    },
+    "q07": {
+      "termos": "suspensão do fornecimento, inadimplemento, fatura vencida, prazo máximo, vencimento",
+      "trechos": [
+        "ren1000:art-582",
+        "ren1000:art-357",
+        "ren1000:art-356",
+        "ren1000:anexo-i-p5",
+        "ren1000:art-360",
+        "ren1000:art-635"
+      ]
+    },
+    "q08": {
+      "termos": "notificação, antecedência, suspensão do fornecimento, inadimplemento, dias",
+      "trechos": [
+        "ren1000:art-360",
+        "ren1000:art-358",
+        "ren1000:anexo-i-p5",
+        "ren1000:art-359",
+        "ren1000:art-356",
+        "ren1000:art-357"
+      ]
+    },
+    "q09": {
+      "termos": "notificação, antecedência, suspensão do fornecimento, razões de ordem técnica, segurança",
+      "trechos": [
+        "ren1000:art-360",
+        "ren1000:anexo-i-p5",
+        "ren1000:art-355",
+        "ren1000:art-353",
+        "ren1000:art-356",
+        "ren1000:art-359"
+      ]
+    },
+    "q10": {
+      "termos": "leitura, intervalo entre leituras, ciclo de faturamento, grupo B, medidor",
+      "trechos": [
+        "ren1000:art-260",
+        "ren1000:art-261",
+        "ren1000:art-285",
+        "ren1000:art-271",
+        "ren1000:art-530",
+        "prodist_m8:seção-8.1-9"
+      ]
+    },
+    "q11": {
+      "termos": "ressarcimento de danos elétricos, solicitação, prazo, perturbação no sistema elétrico, equipamento",
+      "trechos": [
+        "ren1000:art-602-p1",
+        "ren1000:art-602-p2",
+        "ren1000:art-611",
+        "ren1000:art-621",
+        "ren1000:art-618-p1",
+        "ren1000:art-607"
+      ]
+    },
+    "q12": {
+      "termos": "verificação do equipamento, ressarcimento de danos elétricos, alimentos perecíveis, medicamentos, prazo",
+      "trechos": [
+        "ren1000:art-614",
+        "ren1000:art-618-p1",
+        "ren1000:art-602-p1",
+        "ren1000:art-612",
+        "ren1000:art-611",
+        "ren1000:art-602-p2"
+      ]
+    },
+    "q13": {
+      "termos": "verificação do equipamento, ressarcimento de danos elétricos, prazo, dias",
+      "trechos": [
+        "ren1000:art-613",
+        "ren1000:art-614",
+        "ren1000:art-618-p1",
+        "ren1000:art-602-p1",
+        "ren1000:art-612",
+        "ren1000:art-621"
+      ]
+    },
+    "q14": {
+      "termos": "ressarcimento de danos elétricos, resposta ao consumidor, prazo, solicitação",
+      "trechos": [
+        "ren1000:art-621",
+        "ren1000:art-602-p1",
+        "ren1000:art-617",
+        "ren1000:art-602-p2",
+        "ren1000:art-619",
+        "ren1000:art-605"
+      ]
+    },
+    "q15": {
+      "termos": "ressarcimento de danos elétricos, pagamento, conserto, substituição, prazo",
+      "trechos": [
+        "ren1000:art-602-p2",
+        "ren1000:art-611",
+        "ren1000:art-602-p1",
+        "ren1000:art-618-p1",
+        "ren1000:art-606",
+        "ren1000:art-604"
+      ]
+    },
+    "q16": {
+      "termos": "ressarcimento de danos elétricos, depreciação, valor do ressarcimento, tempo de uso",
+      "trechos": [
+        "ren1000:art-621",
+        "ren1000:art-618-p1",
+        "ren1000:art-602-p2",
+        "ren1000:art-618-p2",
+        "ren1000:art-611",
+        "ren1000:art-602-p1"
+      ]
+    },
+    "q17": {
+      "termos": "verificação do equipamento, ressarcimento de danos elétricos, cobrança, ônus ao consumidor",
+      "trechos": [
+        "ren1000:art-614",
+        "ren1000:art-612",
+        "ren1000:art-618-p1",
+        "ren1000:art-613",
+        "ren1000:art-602-p1",
+        "ren1000:art-611"
+      ]
+    },
+    "q18": {
+      "termos": "ouvidoria, reclamação, providências adotadas, prazo, comunicação ao consumidor",
+      "trechos": [
+        "ren1000:art-421",
+        "ren1000:art-423",
+        "ren1000:anexo-i-p7",
+        "ren1000:art-429",
+        "prodist_m8:seção-8.1-10.3.2",
+        "ren1000:anexo-iv-p2"
+      ]
+    },
+    "q19": {
+      "termos": "cobrança indevida, devolução em dobro, faturamento, correção monetária, juros",
+      "trechos": [
+        "ren1000:art-324",
+        "ren1000:art-323-p1",
+        "ren1000:art-323-p2",
+        "ren1000:art-634",
+        "ren1000:art-342",
+        "ren1000:art-326-a"
+      ]
+    },
+    "q20": {
+      "termos": "grupo B, potência instalada, tensão menor que 2,3 kV, rede aérea, limite",
+      "trechos": [
+        "ren1000:art-23-p1",
+        "ren1000:art-2-p5",
+        "ren1000:art-23-p2",
+        "prodist_m8:seção-8.1-3",
+        "prodist_m8:seção-8.1-2.3",
+        "ren1000:art-105"
+      ]
+    },
+    "q21": {
+      "termos": "subgrupo A1, tensão de conexão, grupo A",
+      "trechos": [
+        "ren1000:art-2-p5",
+        "ren1000:art-23-p2",
+        "ren1000:art-23-p1",
+        "prodist_m8:seção-8.1-anexo-i",
+        "prodist_m8:seção-8.1-anexo-i-2",
+        "prodist_m8:seção-8.1-2.3"
+      ]
+    },
+    "q22": {
+      "termos": "art. 357",
+      "trechos": [
+        "ren1000:art-357",
+        "ren1000:art-356",
+        "ren1000:art-457",
+        "ren1000:art-557",
+        "ren1000:art-372",
+        "ren1000:art-657"
+      ]
+    },
+    "q23": {
+      "termos": "art. 164",
+      "trechos": [
+        "ren1000:art-164",
+        "ren1000:art-165",
+        "ren1000:art-162",
+        "ren1000:art-264",
+        "ren1000:art-169-2",
+        "ren1000:art-169"
+      ]
+    },
+    "q24": {
+      "termos": "tensão adequada, tensão de leitura, tensão nominal 220/127 V, faixa de variação",
+      "trechos": [
+        "prodist_m8:seção-8.1-anexo-i",
+        "prodist_m8:seção-8.1-anexo-i-2",
+        "prodist_m8:seção-8.1-2.3",
+        "ren1000:art-437",
+        "prodist_m8:seção-8.1-5.3",
+        "prodist_m8:seção-8.1-2"
+      ]
+    },
+    "q25": {
+      "termos": "tensão adequada, tensão de atendimento, tensão nominal igual ou superior a 230 kV, faixa",
+      "trechos": [
+        "prodist_m8:seção-8.1-anexo-i",
+        "prodist_m8:seção-8.1-2.3",
+        "prodist_m8:seção-8.1-anexo-i-2",
+        "ren1000:art-23-p1",
+        "prodist_m8:seção-8.1-2.3.3",
+        "prodist_m8:seção-8.1-5.3"
+      ]
+    },
+    "q26": {
+      "termos": "DRP, duração relativa da transgressão de tensão precária, limite",
+      "trechos": [
+        "prodist_m8:seção-8.1-2.5.2.2",
+        "prodist_m8:seção-8.1-2.5",
+        "prodist_m8:seção-8.1-10.3.1-2",
+        "prodist_m8:seção-8.1-10.3.2",
+        "prodist_m8:seção-8.1-10.3.1",
+        "prodist_m8:seção-8.1-5.3"
+      ]
+    },
+    "q27": {
+      "termos": "DRC, duração relativa da transgressão de tensão crítica, limite",
+      "trechos": [
+        "prodist_m8:seção-8.1-2.5.2.2",
+        "prodist_m8:seção-8.1-2.5",
+        "prodist_m8:seção-8.1-10.3.1-2",
+        "prodist_m8:seção-8.2-5.11.5",
+        "prodist_m8:seção-8.1-10.3.2",
+        "prodist_m8:seção-8.1-10.3.1"
+      ]
+    },
+    "q28": {
+      "termos": "fator de potência, limites, tensão inferior a 230 kV, unidade consumidora",
+      "trechos": [
+        "prodist_m8:seção-8.1-3",
+        "prodist_m8:seção-8.1-anexo-i",
+        "ren1000:art-23-p1",
+        "prodist_m8:seção-8.1-2.3",
+        "prodist_m8:seção-8.1-anexo-i-2",
+        "ren1000:art-2-p5"
+      ]
+    },
+    "q29": {
+      "termos": "leituras válidas, intervalo de integralização, indicadores individuais, tensão em regime permanente",
+      "trechos": [
+        "prodist_m8:seção-8.1-2.5",
+        "prodist_m8:seção-8.1-9",
+        "prodist_m8:seção-8.1-2",
+        "prodist_m8:seção-8.1-9.1.6",
+        "prodist_m8:seção-8.1-9.2",
+        "prodist_m8:seção-8.1-9.3.7.1"
+      ]
+    },
+    "q30": {
+      "termos": "DTT95%, distorção harmônica total de tensão, limite, tensão nominal até 1 kV",
+      "trechos": [
+        "prodist_m8:seção-8.1-4.3",
+        "prodist_m8:seção-8.1-5.3",
+        "prodist_m8:seção-8.1-anexo-i",
+        "prodist_m8:seção-8.1-anexo-i-2",
+        "prodist_m8:seção-8.1-2.3",
+        "prodist_m8:seção-8.1-6.3"
+      ]
+    },
+    "q31": {
+      "termos": "FD95%, desequilíbrio de tensão, fator de desequilíbrio, limite, tensão nominal até 1 kV",
+      "trechos": [
+        "prodist_m8:seção-8.1-5.3",
+        "prodist_m8:seção-8.1-5",
+        "prodist_m8:seção-8.1-4.3",
+        "prodist_m8:seção-8.1-anexo-i",
+        "prodist_m8:seção-8.1-2.3",
+        "prodist_m8:seção-8.1-anexo-i-2"
+      ]
+    },
+    "q32": {
+      "termos": "reclamação, nível de tensão, medição, prazo, comunicação do resultado ao consumidor",
+      "trechos": [
+        "prodist_m8:seção-8.1-10.3.1",
+        "prodist_m8:seção-8.1-10.3.2",
+        "prodist_m8:seção-8.1-10.3.2-2",
+        "prodist_m8:seção-8.1-10.3.1-2",
+        "ren1000:art-438",
+        "prodist_m8:seção-8.1-10.3.3.5"
+      ]
+    },
+    "q33": {
+      "termos": "tarifa, residencial, subgrupo B1, valor",
+      "trechos": [
+        "ren1000:art-179",
+        "ren1000:art-176",
+        "ren1000:art-177-p2",
+        "ren1000:art-177-p1",
+        "ren1000:art-178-a",
+        "ren1000:art-174"
+      ]
+    },
+    "q34": {
+      "termos": "seção mínima, condutor, circuitos de tomadas",
+      "trechos": [
+        "ren1000:anexo-ii",
+        "ren1000:art-73-p1",
+        "prodist_m8:seção-8.1-9.3.7.1",
+        "ren1000:art-454",
+        "prodist_m8:seção-8.1-anexo-i",
+        "prodist_m8:seção-8.1-anexo-i-2"
+      ]
+    },
+    "q35": {
+      "termos": "microgeração distribuída, geração distribuída, sistema de compensação de energia elétrica",
+      "trechos": [
+        "ren1000:art-655-o-p1",
+        "ren1000:art-655-b",
+        "ren1000:art-522",
+        "ren1000:art-2-p9",
+        "ren1000:art-655-r-p1",
+        "ren1000:art-2-p3"
+      ]
+    }
+  }
+}

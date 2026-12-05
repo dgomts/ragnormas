@@ -1,0 +1,977 @@
+{
+  "config": {
+    "nome": "busca-k6-termos-rrf10",
+    "data": "2026-12-05T14:17:35",
+    "perfil": "publico",
+    "k": 6
+  },
+  "resumo": {
+    "perguntas": 51,
+    "recall@3_%": 98.0,
+    "recall@6_%": 100.0,
+    "recall@10_%": 100.0,
+    "recall@20_%": 100.0,
+    "mrr@20": 0.943,
+    "por_tipo": {
+      "coloquial": {
+        "n": 6,
+        "recall@6_%": 100.0
+      },
+      "condicao": {
+        "n": 11,
+        "recall@6_%": 100.0
+      },
+      "numero": {
+        "n": 32,
+        "recall@6_%": 100.0
+      },
+      "referencia": {
+        "n": 1,
+        "recall@6_%": 100.0
+      },
+      "vigencia": {
+        "n": 1,
+        "recall@6_%": 100.0
+      }
+    },
+    "por_tema": {
+      "geral": {
+        "n": 23,
+        "recall@6_%": 100.0,
+        "mrr": 0.873
+      },
+      "qualidade": {
+        "n": 9,
+        "recall@6_%": 100.0,
+        "mrr": 1.0
+      },
+      "tarifa": {
+        "n": 19,
+        "recall@6_%": 100.0,
+        "mrr": 1.0
+      }
+    }
+  },
+  "linhas": [
+    {
+      "id": "q01",
+      "tipo": "numero",
+      "tema": "geral",
+      "pergunta": "Qual o prazo para religação de urgência de uma unidade consumidora em área rural?",
+      "refs": [
+        "ren1000:art-362"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-362",
+        "ren1000:art-365",
+        "ren1000:anexo-iv-p4",
+        "ren1000:art-363",
+        "ren1000:anexo-i-p5",
+        "ren1000:art-364"
+      ]
+    },
+    {
+      "id": "q02",
+      "tipo": "numero",
+      "tema": "geral",
+      "pergunta": "Em quanto tempo a distribuidora deve religar a energia após uma suspensão indevida?",
+      "refs": [
+        "ren1000:art-362"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-362",
+        "ren1000:art-365",
+        "ren1000:anexo-i-p5",
+        "ren1000:art-534",
+        "ren1000:art-441",
+        "ren1000:art-366"
+      ]
+    },
+    {
+      "id": "q03",
+      "tipo": "numero",
+      "tema": "geral",
+      "pergunta": "Qual o prazo da religação normal em área urbana?",
+      "refs": [
+        "ren1000:art-362"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-362",
+        "ren1000:anexo-iv-p4",
+        "ren1000:art-365",
+        "ren1000:art-363",
+        "ren1000:art-364",
+        "ren1000:anexo-i-p5"
+      ]
+    },
+    {
+      "id": "q04",
+      "tipo": "condicao",
+      "tema": "geral",
+      "pergunta": "Em que dias é proibido suspender o fornecimento de energia por falta de pagamento?",
+      "refs": [
+        "ren1000:art-359"
+      ],
+      "posicao": 4,
+      "top": [
+        "ren1000:anexo-i-p5",
+        "ren1000:art-356",
+        "ren1000:art-582",
+        "ren1000:art-359",
+        "ren1000:art-636",
+        "ren1000:art-360"
+      ]
+    },
+    {
+      "id": "q05",
+      "tipo": "coloquial",
+      "tema": "geral",
+      "pergunta": "A distribuidora pode cortar a luz no fim de semana por falta de pagamento?",
+      "refs": [
+        "ren1000:art-359"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-359",
+        "ren1000:art-636",
+        "ren1000:anexo-i-p5",
+        "ren1000:art-339",
+        "ren1000:anexo-i-p4",
+        "ren1000:art-656"
+      ]
+    },
+    {
+      "id": "q06",
+      "tipo": "coloquial",
+      "tema": "geral",
+      "pergunta": "Em que horário a distribuidora pode executar o corte por inadimplência?",
+      "refs": [
+        "ren1000:art-359"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-359",
+        "ren1000:anexo-i-p5",
+        "ren1000:art-362",
+        "ren1000:art-375",
+        "ren1000:art-357",
+        "ren1000:art-582"
+      ]
+    },
+    {
+      "id": "q07",
+      "tipo": "numero",
+      "tema": "geral",
+      "pergunta": "Depois de quanto tempo da fatura vencida a distribuidora não pode mais suspender o fornecimento?",
+      "refs": [
+        "ren1000:art-357"
+      ],
+      "posicao": 2,
+      "top": [
+        "ren1000:art-582",
+        "ren1000:art-357",
+        "ren1000:art-356",
+        "ren1000:anexo-i-p5",
+        "ren1000:art-358",
+        "ren1000:art-635"
+      ]
+    },
+    {
+      "id": "q08",
+      "tipo": "numero",
+      "tema": "geral",
+      "pergunta": "Com quantos dias de antecedência a distribuidora deve notificar o consumidor antes de suspender o fornecimento por inadimplemento?",
+      "refs": [
+        "ren1000:art-360"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-360",
+        "ren1000:art-358",
+        "ren1000:anexo-i-p5",
+        "ren1000:art-359",
+        "ren1000:art-356",
+        "ren1000:art-357"
+      ]
+    },
+    {
+      "id": "q09",
+      "tipo": "numero",
+      "tema": "geral",
+      "pergunta": "Qual a antecedência mínima da notificação de suspensão do fornecimento por razões de ordem técnica ou de segurança?",
+      "refs": [
+        "ren1000:art-360"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-360",
+        "ren1000:anexo-i-p5",
+        "ren1000:art-355",
+        "ren1000:art-353",
+        "ren1000:art-356",
+        "ren1000:art-366"
+      ]
+    },
+    {
+      "id": "q10",
+      "tipo": "numero",
+      "tema": "geral",
+      "pergunta": "Qual o intervalo entre leituras do medidor para unidades consumidoras do grupo B?",
+      "refs": [
+        "ren1000:art-260"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-260",
+        "ren1000:art-261",
+        "ren1000:art-285",
+        "ren1000:art-271",
+        "ren1000:art-530",
+        "ren1000:art-469"
+      ]
+    },
+    {
+      "id": "q11",
+      "tipo": "coloquial",
+      "tema": "geral",
+      "pergunta": "Qual o prazo que o consumidor tem para pedir ressarcimento de um equipamento queimado por problema na rede?",
+      "refs": [
+        "ren1000:art-602"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-602-p1",
+        "ren1000:art-602-p2",
+        "ren1000:art-611",
+        "ren1000:art-621",
+        "ren1000:art-618-p1",
+        "ren1000:art-607"
+      ]
+    },
+    {
+      "id": "q12",
+      "tipo": "coloquial",
+      "tema": "geral",
+      "pergunta": "Em quanto tempo a distribuidora deve verificar uma geladeira danificada por problema na rede elétrica?",
+      "refs": [
+        "ren1000:art-613"
+      ],
+      "posicao": 2,
+      "top": [
+        "ren1000:art-614",
+        "ren1000:art-613",
+        "ren1000:art-618-p1",
+        "ren1000:art-602-p1",
+        "ren1000:art-612",
+        "ren1000:art-611"
+      ]
+    },
+    {
+      "id": "q13",
+      "tipo": "numero",
+      "tema": "geral",
+      "pergunta": "Qual o prazo para a distribuidora fazer a verificação de equipamentos danificados que não sejam de alimentos perecíveis ou medicamentos?",
+      "refs": [
+        "ren1000:art-613"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-613",
+        "ren1000:art-614",
+        "ren1000:art-602-p1",
+        "ren1000:art-618-p1",
+        "ren1000:art-612",
+        "ren1000:art-621"
+      ]
+    },
+    {
+      "id": "q14",
+      "tipo": "numero",
+      "tema": "geral",
+      "pergunta": "Qual o prazo para a distribuidora responder um pedido de ressarcimento de danos elétricos feito até 90 dias após o dano?",
+      "refs": [
+        "ren1000:art-617"
+      ],
+      "posicao": 3,
+      "top": [
+        "ren1000:art-602-p1",
+        "ren1000:art-621",
+        "ren1000:art-617",
+        "ren1000:art-602-p2",
+        "ren1000:art-619",
+        "ren1000:art-605"
+      ]
+    },
+    {
+      "id": "q15",
+      "tipo": "numero",
+      "tema": "geral",
+      "pergunta": "Depois de aprovado o ressarcimento de danos elétricos, em quanto tempo a distribuidora deve ressarcir o consumidor?",
+      "refs": [
+        "ren1000:art-618"
+      ],
+      "posicao": 2,
+      "top": [
+        "ren1000:art-602-p2",
+        "ren1000:art-618-p1",
+        "ren1000:art-611",
+        "ren1000:art-602-p1",
+        "ren1000:art-606",
+        "ren1000:art-617"
+      ]
+    },
+    {
+      "id": "q16",
+      "tipo": "condicao",
+      "tema": "geral",
+      "pergunta": "A distribuidora pode reduzir o valor do ressarcimento por causa da idade do equipamento?",
+      "refs": [
+        "ren1000:art-618"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-618-p1",
+        "ren1000:art-621",
+        "ren1000:art-602-p2",
+        "ren1000:art-602-p1",
+        "ren1000:art-611",
+        "ren1000:art-618-p2"
+      ]
+    },
+    {
+      "id": "q17",
+      "tipo": "condicao",
+      "tema": "geral",
+      "pergunta": "A distribuidora pode cobrar pela verificação local do equipamento danificado?",
+      "refs": [
+        "ren1000:art-614"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-614",
+        "ren1000:art-612",
+        "ren1000:art-618-p1",
+        "ren1000:art-602-p1",
+        "ren1000:art-613",
+        "ren1000:art-611"
+      ]
+    },
+    {
+      "id": "q18",
+      "tipo": "numero",
+      "tema": "geral",
+      "pergunta": "Qual o prazo para a Ouvidoria da distribuidora comunicar ao consumidor as providências adotadas sobre uma reclamação?",
+      "refs": [
+        "ren1000:art-421"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-421",
+        "ren1000:art-423",
+        "ren1000:anexo-i-p7",
+        "ren1000:art-429",
+        "ren1000:anexo-iv-p2",
+        "prodist_m8:seção-8.1-10.3.2"
+      ]
+    },
+    {
+      "id": "q19",
+      "tipo": "condicao",
+      "tema": "geral",
+      "pergunta": "Se a distribuidora cobrar um valor indevido na fatura e o consumidor pagar, como deve ser feita a devolução?",
+      "refs": [
+        "ren1000:art-323"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-323-p2",
+        "ren1000:art-324",
+        "ren1000:art-634",
+        "ren1000:art-323-p1",
+        "ren1000:art-342",
+        "ren1000:art-326-a"
+      ]
+    },
+    {
+      "id": "q20",
+      "tipo": "numero",
+      "tema": "geral",
+      "pergunta": "Até que potência instalada uma unidade consumidora pode ser atendida no grupo B em tensão menor que 2,3 kV em rede aérea?",
+      "refs": [
+        "ren1000:art-23"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-23-p1",
+        "ren1000:art-2-p5",
+        "ren1000:art-23-p2",
+        "prodist_m8:seção-8.1-3",
+        "prodist_m8:seção-8.1-2.3",
+        "ren1000:art-292"
+      ]
+    },
+    {
+      "id": "q21",
+      "tipo": "numero",
+      "tema": "geral",
+      "pergunta": "Qual a tensão de conexão do subgrupo A1?",
+      "refs": [
+        "ren1000:art-2"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-2-p5",
+        "ren1000:art-23-p2",
+        "ren1000:art-23-p1",
+        "prodist_m8:seção-8.1-anexo-i",
+        "prodist_m8:seção-8.1-anexo-i-2",
+        "prodist_m8:seção-8.1-2.3"
+      ]
+    },
+    {
+      "id": "q22",
+      "tipo": "referencia",
+      "tema": "geral",
+      "pergunta": "O que diz o art. 357 da REN 1.000?",
+      "refs": [
+        "ren1000:art-357"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-357",
+        "ren1000:art-356",
+        "ren1000:art-457",
+        "ren1000:art-657",
+        "ren1000:art-537",
+        "ren1000:art-557"
+      ]
+    },
+    {
+      "id": "q23",
+      "tipo": "vigencia",
+      "tema": "geral",
+      "pergunta": "O que diz o art. 164 da REN 1.000?",
+      "refs": [
+        "ren1000:art-164"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-164",
+        "ren1000:art-165",
+        "ren1000:art-264",
+        "ren1000:art-162",
+        "ren1000:art-163",
+        "ren1000:art-364"
+      ]
+    },
+    {
+      "id": "q24",
+      "tipo": "numero",
+      "tema": "qualidade",
+      "pergunta": "Quais os limites de tensão adequada para ponto de conexão com tensão nominal de 220/127 V?",
+      "refs": [
+        "prodist_m8:seção-8.1-anexo-i"
+      ],
+      "posicao": 1,
+      "top": [
+        "prodist_m8:seção-8.1-anexo-i",
+        "prodist_m8:seção-8.1-anexo-i-2",
+        "prodist_m8:seção-8.1-2.3",
+        "ren1000:art-437",
+        "prodist_m8:seção-8.1-5.3",
+        "prodist_m8:seção-8.1-2"
+      ]
+    },
+    {
+      "id": "q25",
+      "tipo": "numero",
+      "tema": "qualidade",
+      "pergunta": "Qual a faixa de tensão adequada para pontos de conexão com tensão nominal igual ou superior a 230 kV?",
+      "refs": [
+        "prodist_m8:seção-8.1-anexo-i"
+      ],
+      "posicao": 1,
+      "top": [
+        "prodist_m8:seção-8.1-anexo-i",
+        "prodist_m8:seção-8.1-2.3",
+        "prodist_m8:seção-8.1-anexo-i-2",
+        "ren1000:art-23-p1",
+        "prodist_m8:seção-8.1-2.3.3",
+        "ren1000:art-2-p5"
+      ]
+    },
+    {
+      "id": "q26",
+      "tipo": "numero",
+      "tema": "qualidade",
+      "pergunta": "Qual o limite do indicador DRP?",
+      "refs": [
+        "prodist_m8:seção-8.1-2.5.2.2"
+      ],
+      "posicao": 1,
+      "top": [
+        "prodist_m8:seção-8.1-2.5.2.2",
+        "prodist_m8:seção-8.1-2.5",
+        "prodist_m8:seção-8.1-10.3.1-2",
+        "prodist_m8:seção-8.1-10.3.2",
+        "prodist_m8:seção-8.1-10.3.1",
+        "prodist_m8:seção-8.1-4.3"
+      ]
+    },
+    {
+      "id": "q27",
+      "tipo": "numero",
+      "tema": "qualidade",
+      "pergunta": "Qual o limite do indicador DRC?",
+      "refs": [
+        "prodist_m8:seção-8.1-2.5.2.2"
+      ],
+      "posicao": 1,
+      "top": [
+        "prodist_m8:seção-8.1-2.5.2.2",
+        "prodist_m8:seção-8.1-2.5",
+        "prodist_m8:seção-8.1-10.3.1-2",
+        "prodist_m8:seção-8.1-10.3.2",
+        "prodist_m8:seção-8.1-10.3.1",
+        "prodist_m8:seção-8.2-5.11.5"
+      ]
+    },
+    {
+      "id": "q28",
+      "tipo": "numero",
+      "tema": "qualidade",
+      "pergunta": "Qual a faixa de fator de potência exigida para unidade consumidora com tensão inferior a 230 kV?",
+      "refs": [
+        "prodist_m8:seção-8.1-3"
+      ],
+      "posicao": 1,
+      "top": [
+        "prodist_m8:seção-8.1-3",
+        "prodist_m8:seção-8.1-anexo-i",
+        "ren1000:art-23-p1",
+        "prodist_m8:seção-8.1-2.3",
+        "prodist_m8:seção-8.1-anexo-i-2",
+        "ren1000:art-2-p5"
+      ]
+    },
+    {
+      "id": "q29",
+      "tipo": "numero",
+      "tema": "qualidade",
+      "pergunta": "Quantas leituras válidas compõem a medição para os indicadores individuais de tensão em regime permanente, e com que intervalo?",
+      "refs": [
+        "prodist_m8:seção-8.1-2.5"
+      ],
+      "posicao": 1,
+      "top": [
+        "prodist_m8:seção-8.1-2.5",
+        "prodist_m8:seção-8.1-9",
+        "prodist_m8:seção-8.1-2",
+        "prodist_m8:seção-8.1-9.1.6",
+        "prodist_m8:seção-8.1-9.3.7.2",
+        "prodist_m8:seção-8.1-9.2"
+      ]
+    },
+    {
+      "id": "q30",
+      "tipo": "numero",
+      "tema": "qualidade",
+      "pergunta": "Qual o limite de DTT95% para tensão nominal até 1 kV?",
+      "refs": [
+        "prodist_m8:seção-8.1-4.3"
+      ],
+      "posicao": 1,
+      "top": [
+        "prodist_m8:seção-8.1-4.3",
+        "prodist_m8:seção-8.1-5.3",
+        "prodist_m8:seção-8.1-anexo-i",
+        "prodist_m8:seção-8.1-anexo-i-2",
+        "prodist_m8:seção-8.1-2.3",
+        "prodist_m8:seção-8.1-4"
+      ]
+    },
+    {
+      "id": "q31",
+      "tipo": "numero",
+      "tema": "qualidade",
+      "pergunta": "Qual o limite do desequilíbrio de tensão FD95% para tensão nominal até 1 kV?",
+      "refs": [
+        "prodist_m8:seção-8.1-5.3"
+      ],
+      "posicao": 1,
+      "top": [
+        "prodist_m8:seção-8.1-5.3",
+        "prodist_m8:seção-8.1-5",
+        "prodist_m8:seção-8.1-4.3",
+        "prodist_m8:seção-8.1-anexo-i",
+        "prodist_m8:seção-8.1-2.3",
+        "prodist_m8:seção-8.1-anexo-i-2"
+      ]
+    },
+    {
+      "id": "q32",
+      "tipo": "numero",
+      "tema": "qualidade",
+      "pergunta": "Depois de uma reclamação sobre o nível de tensão, em quanto tempo a distribuidora deve comunicar o resultado da medição ao consumidor?",
+      "refs": [
+        "prodist_m8:seção-8.1-10.3.2",
+        "prodist_m8:seção-8.1-10.3.1",
+        "ren1000:art-438"
+      ],
+      "posicao": 1,
+      "top": [
+        "prodist_m8:seção-8.1-10.3.1",
+        "prodist_m8:seção-8.1-10.3.2",
+        "prodist_m8:seção-8.1-10.3.2-2",
+        "prodist_m8:seção-8.1-10.3.1-2",
+        "ren1000:art-438",
+        "prodist_m8:seção-8.1-10.3.3.5"
+      ]
+    },
+    {
+      "id": "q36",
+      "tipo": "numero",
+      "tema": "tarifa",
+      "pergunta": "Com quantos dias de antecedência um consumidor do subgrupo A4 deve pedir a redução da demanda contratada?",
+      "refs": [
+        "ren1000:art-155"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-155",
+        "ren1000:art-314",
+        "ren1000:art-149-p2",
+        "ren1000:art-142-p1",
+        "ren1000:art-147",
+        "ren1000:art-2-p5"
+      ]
+    },
+    {
+      "id": "q37",
+      "tipo": "numero",
+      "tema": "tarifa",
+      "pergunta": "Qual a antecedência mínima para um consumidor ligado em 69 kV pedir redução da demanda contratada?",
+      "refs": [
+        "ren1000:art-155"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-155",
+        "prodist_m8:seção-8.2-5.6.3.5.3",
+        "ren1000:art-91",
+        "ren1000:art-23-p1",
+        "ren1000:art-149-p2",
+        "prodist_m8:seção-8.1-2.3"
+      ]
+    },
+    {
+      "id": "q38",
+      "tipo": "condicao",
+      "tema": "tarifa",
+      "pergunta": "Posso reduzir a demanda contratada duas vezes no mesmo ano?",
+      "refs": [
+        "ren1000:art-155"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-155",
+        "ren1000:art-314",
+        "ren1000:art-149-p2",
+        "ren1000:art-147",
+        "ren1000:art-142-p1",
+        "ren1000:art-148"
+      ]
+    },
+    {
+      "id": "q39",
+      "tipo": "numero",
+      "tema": "tarifa",
+      "pergunta": "A partir de quantos por cento acima da demanda contratada o consumidor paga ultrapassagem?",
+      "refs": [
+        "ren1000:art-301"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-301-p2",
+        "ren1000:art-301-p1",
+        "ren1000:art-313",
+        "ren1000:art-514",
+        "ren1000:art-513",
+        "ren1000:art-294-p2"
+      ]
+    },
+    {
+      "id": "q40",
+      "tipo": "numero",
+      "tema": "tarifa",
+      "pergunta": "Qual o fator de potência de referência usado na cobrança de reativo excedente?",
+      "refs": [
+        "ren1000:art-304"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-304-p1",
+        "ren1000:art-302",
+        "ren1000:art-303",
+        "ren1000:art-304-p2",
+        "prodist_m8:seção-8.1-3",
+        "prodist_m8:seção-8.1-3.3"
+      ]
+    },
+    {
+      "id": "q41",
+      "tipo": "condicao",
+      "tema": "tarifa",
+      "pergunta": "Uma unidade consumidora conectada em 138 kV pode escolher a modalidade horária verde?",
+      "refs": [
+        "ren1000:art-220"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-220",
+        "ren1000:art-23-p1",
+        "ren1000:art-213",
+        "ren1000:art-2-p5",
+        "ren1000:art-214",
+        "ren1000:art-311"
+      ]
+    },
+    {
+      "id": "q42",
+      "tipo": "condicao",
+      "tema": "tarifa",
+      "pergunta": "Uma indústria ligada em 13,8 kV pode escolher entre a tarifa verde e a azul?",
+      "refs": [
+        "ren1000:art-220"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-220",
+        "ren1000:art-213",
+        "ren1000:art-214",
+        "ren1000:art-311",
+        "ren1000:art-23-p1",
+        "ren1000:art-174"
+      ]
+    },
+    {
+      "id": "q43",
+      "tipo": "condicao",
+      "tema": "tarifa",
+      "pergunta": "Um cliente residencial baixa renda pode aderir à tarifa branca?",
+      "refs": [
+        "ren1000:art-219"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-219",
+        "ren1000:art-176",
+        "ren1000:art-177-p2",
+        "ren1000:art-179",
+        "ren1000:art-200-p2",
+        "ren1000:art-177-p1"
+      ]
+    },
+    {
+      "id": "q44",
+      "tipo": "numero",
+      "tema": "tarifa",
+      "pergunta": "Em quanto tempo a distribuidora deve atender o pedido de tarifa branca de uma unidade consumidora já ligada?",
+      "refs": [
+        "ren1000:art-222"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-222",
+        "ren1000:art-223",
+        "ren1000:art-221",
+        "ren1000:art-224",
+        "ren1000:art-219",
+        "ren1000:art-212"
+      ]
+    },
+    {
+      "id": "q45",
+      "tipo": "coloquial",
+      "tema": "tarifa",
+      "pergunta": "Mudei para a tarifa branca e me arrependi. Depois de voltar para a convencional, quanto tempo preciso esperar para aderir de novo?",
+      "refs": [
+        "ren1000:art-223"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-223",
+        "ren1000:art-222",
+        "ren1000:art-219",
+        "ren1000:art-565",
+        "ren1000:art-221",
+        "ren1000:anexo-i-p2"
+      ]
+    },
+    {
+      "id": "q46",
+      "tipo": "condicao",
+      "tema": "tarifa",
+      "pergunta": "Em que condições o consumidor pode pedir a troca de modalidade tarifária?",
+      "refs": [
+        "ren1000:art-221"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-221",
+        "ren1000:art-565",
+        "ren1000:art-223",
+        "ren1000:art-224",
+        "ren1000:art-215",
+        "ren1000:art-199"
+      ]
+    },
+    {
+      "id": "q47",
+      "tipo": "numero",
+      "tema": "tarifa",
+      "pergunta": "Até que potência de transformação uma unidade do grupo A pode optar pelo faturamento com tarifa do grupo B?",
+      "refs": [
+        "ren1000:art-292"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-292",
+        "ren1000:art-304-p1",
+        "ren1000:art-220",
+        "ren1000:art-293",
+        "ren1000:art-304-p2",
+        "ren1000:art-23-p1"
+      ]
+    },
+    {
+      "id": "q48",
+      "tipo": "coloquial",
+      "tema": "tarifa",
+      "pergunta": "Tenho um sítio com transformador de 75 kVA ligado em média tensão. Posso pagar tarifa de baixa tensão?",
+      "refs": [
+        "ren1000:art-292"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-292",
+        "ren1000:art-23-p1",
+        "ren1000:art-220",
+        "ren1000:art-23-p2",
+        "ren1000:art-2-p10",
+        "ren1000:art-293"
+      ]
+    },
+    {
+      "id": "q49",
+      "tipo": "numero",
+      "tema": "tarifa",
+      "pergunta": "Qual a demanda mínima que um consumidor do grupo A precisa contratar?",
+      "refs": [
+        "ren1000:art-148"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-148",
+        "ren1000:art-23-p1",
+        "ren1000:art-149-a",
+        "ren1000:art-23-p2",
+        "ren1000:art-127-p2",
+        "ren1000:art-300"
+      ]
+    },
+    {
+      "id": "q50",
+      "tipo": "numero",
+      "tema": "tarifa",
+      "pergunta": "Quantos postos tarifários tem a tarifa branca?",
+      "refs": [
+        "ren1000:art-212"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-212",
+        "ren1000:art-226",
+        "ren1000:art-214",
+        "ren1000:art-227",
+        "ren1000:art-225",
+        "ren1000:art-222"
+      ]
+    },
+    {
+      "id": "q51",
+      "tipo": "numero",
+      "tema": "tarifa",
+      "pergunta": "Em que horário a distribuidora apura o reativo capacitivo excedente?",
+      "refs": [
+        "ren1000:art-304"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-304-p1",
+        "ren1000:art-304-p2",
+        "ren1000:art-303",
+        "ren1000:art-302",
+        "prodist_m8:seção-8.1-3.3",
+        "prodist_m8:seção-8.1-3"
+      ]
+    },
+    {
+      "id": "q52",
+      "tipo": "condicao",
+      "tema": "tarifa",
+      "pergunta": "Se a minha demanda contratada mudar, a distribuidora pode mudar minha modalidade tarifária?",
+      "refs": [
+        "ren1000:art-221"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-221",
+        "ren1000:art-224",
+        "ren1000:art-223",
+        "ren1000:art-311",
+        "ren1000:art-204",
+        "ren1000:art-222"
+      ]
+    },
+    {
+      "id": "q53",
+      "tipo": "condicao",
+      "tema": "tarifa",
+      "pergunta": "A distribuidora é obrigada a avisar o consumidor sobre os riscos da tarifa branca?",
+      "refs": [
+        "ren1000:art-224"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-224",
+        "ren1000:art-223",
+        "ren1000:art-222",
+        "ren1000:art-290",
+        "ren1000:anexo-i-p3",
+        "ren1000:art-231"
+      ]
+    },
+    {
+      "id": "q54",
+      "tipo": "numero",
+      "tema": "tarifa",
+      "pergunta": "Qual o percentual de perdas acrescentado quando a medição de uma unidade em 13,8 kV fica no secundário do transformador?",
+      "refs": [
+        "ren1000:art-305"
+      ],
+      "posicao": 1,
+      "top": [
+        "ren1000:art-305",
+        "prodist_m8:seção-8.2-6.4",
+        "prodist_m8:seção-8.1-2.3",
+        "prodist_m8:seção-8.1-anexo-i",
+        "prodist_m8:seção-8.1-4.3",
+        "prodist_m8:seção-8.1-anexo-i-2"
+      ]
+    }
+  ]
+}

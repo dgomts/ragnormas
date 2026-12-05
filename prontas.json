@@ -1,0 +1,1412 @@
+{
+ "perguntas": [
+  {
+   "id": "q42",
+   "tema": "tarifa",
+   "pergunta": "Uma indústria ligada em 13,8 kV pode escolher entre a tarifa verde e a azul?",
+   "publico": "tecnico",
+   "resposta": "Sim. Com tensão de conexão menor que 69 kV, o consumidor escolhe entre a horária azul e a verde [1].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "exige",
+     "texto": "Verde: uma tarifa de demanda sem segmentação horária e consumo com tarifas de ponta e fora de ponta [2].",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "Azul: demanda e consumo com tarifas separadas para ponta e fora de ponta [3].",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "Ao entrar na azul, há período de testes apenas para o montante contratado na ponta [4].",
+     "fontes": [
+      4
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 1,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 220",
+     "pagina": 72,
+     "citacao": "II - no caso de tensão de conexão menor que 69 kV: horária azul ou verde, de acordo com a opção do consumidor.",
+     "verificada": true
+    }
+   ],
+   "termos": "modalidade tarifária horária verde, horária azul, opção do consumidor, tensão menor que 69 kV",
+   "trechos": [
+    "ren1000:art-220",
+    "ren1000:art-213",
+    "ren1000:art-214",
+    "ren1000:art-311",
+    "ren1000:art-23-p1",
+    "ren1000:art-174"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": true
+  },
+  {
+   "id": "q48",
+   "tema": "tarifa",
+   "pergunta": "Tenho um sítio com transformador de 75 kVA ligado em média tensão. Posso pagar tarifa de baixa tensão?",
+   "publico": "tecnico",
+   "resposta": "Sim. Uma unidade do grupo A pode optar pelo faturamento com tarifa do grupo B quando a soma dos transformadores é de até 112,5 kVA, e 75 kVA está dentro desse limite [1].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "passo",
+     "texto": "Formalize a opção de faturamento junto à distribuidora; a tarifa do grupo B passa a valer até o segundo ciclo de faturamento seguinte [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "O retorno ao faturamento do grupo A segue o mesmo prazo de até dois ciclos [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "Se houver micro ou minigeração participando do SCEE, a unidade também não pode alocar nem receber excedentes de outra unidade [1].",
+     "fontes": [
+      1
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 1,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 292",
+     "pagina": 83,
+     "citacao": "I - a soma das potências nominais dos transformadores da unidade consumidora for menor ou igual a 112,5 kVA;",
+     "verificada": true
+    }
+   ],
+   "termos": "opção de faturamento com tarifa do grupo B, unidade consumidora do grupo A, potência dos transformadores",
+   "trechos": [
+    "ren1000:art-292",
+    "ren1000:art-23-p1",
+    "ren1000:art-220",
+    "ren1000:art-23-p2",
+    "ren1000:art-2-p10",
+    "ren1000:art-293"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": true
+  },
+  {
+   "id": "q36",
+   "tema": "tarifa",
+   "pergunta": "Com quantos dias de antecedência um consumidor do subgrupo A4 deve pedir a redução da demanda contratada?",
+   "publico": "tecnico",
+   "resposta": "O consumidor A4 deve formalizar o pedido de redução da demanda contratada com pelo menos 90 dias de antecedência [1].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "valor",
+     "texto": "90 dias para AS ou A4; 180 dias para os demais usuários [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "Só é permitida uma redução de demanda a cada 12 meses [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "A redução nos primeiros 5 anos após investimentos da distribuidora pode gerar ressarcimento, cobrado na fatura seguinte com memória de cálculo [4].",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "O prazo de antecedência não se aplica quando a redução decorre de medidas de eficiência energética dos arts. 134 a 137 [1].",
+     "fontes": [
+      1
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 1,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 155",
+     "pagina": 51,
+     "citacao": "I - 90 dias: para o consumidor do subgrupo AS ou A4; ou",
+     "verificada": true
+    },
+    {
+     "n": 1,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 155",
+     "pagina": 51,
+     "citacao": "§ 1º É vedada mais de uma redução de demanda em um período de 12 meses.",
+     "verificada": true
+    }
+   ],
+   "termos": "redução da demanda contratada, antecedência, subgrupo A4, solicitação",
+   "trechos": [
+    "ren1000:art-155",
+    "ren1000:art-314",
+    "ren1000:art-149-p2",
+    "ren1000:art-142-p1",
+    "ren1000:art-147",
+    "ren1000:art-2-p5"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": true
+  },
+  {
+   "id": "q45",
+   "tema": "tarifa",
+   "pergunta": "Mudei para a tarifa branca e me arrependi. Depois de voltar para a convencional, quanto tempo preciso esperar para aderir de novo?",
+   "publico": "tecnico",
+   "resposta": "Depois de voltar para a convencional, a nova adesão à tarifa branca só pode ocorrer após 180 dias, ou antes se a distribuidora aceitar [1].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "valor",
+     "texto": "O retorno à convencional pode ser pedido a qualquer tempo e deve ser feito em até 30 dias [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "valor",
+     "texto": "Espera para aderir de novo: 180 dias, ou prazo menor a critério da distribuidora [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "O novo pedido de adesão deve ser formalizado por meio que possa ser comprovado [2].",
+     "fontes": [
+      2
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 1,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 223",
+     "pagina": 73,
+     "citacao": "nova adesão à tarifa branca só pode ocorrer após o prazo de 180 dias ou, a critério da distribuidora, em prazo menor.",
+     "verificada": true
+    }
+   ],
+   "termos": "retorno à modalidade tarifária convencional, nova adesão à tarifa branca, prazo",
+   "trechos": [
+    "ren1000:art-223",
+    "ren1000:art-222",
+    "ren1000:art-219",
+    "ren1000:art-565",
+    "ren1000:art-221",
+    "ren1000:anexo-i-p2"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": true
+  },
+  {
+   "id": "q32",
+   "tema": "qualidade",
+   "pergunta": "Depois de uma reclamação sobre o nível de tensão, em quanto tempo a distribuidora deve comunicar o resultado da medição ao consumidor?",
+   "publico": "tecnico",
+   "resposta": "A distribuidora tem até 15 dias da reclamação para a inspeção, a medição instantânea e a comunicação do resultado [5]. Se for preciso medir por 168 horas, o laudo sai em até 30 dias [5].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "passo",
+     "texto": "Na reclamação, informe os dias e horários prováveis do problema e descreva o que foi verificado [5].",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "valor",
+     "texto": "15 dias para inspeção e resultado; 30 dias para a medição de 168 horas e o laudo [5].",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "O consumidor pode acompanhar a instalação do medidor e deve ser avisado com pelo menos 48 horas de antecedência [5].",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "Sem medição permanente, se a reclamação for improcedente, o consumidor tem 5 dias para pedir a medição de 168 horas, que é cobrada se a tensão estiver adequada [5].",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "Confirmada a tensão inadequada, a distribuidora corrige e compensa o consumidor até a regularização [5].",
+     "fontes": [
+      5
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 5,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 438",
+     "pagina": 117,
+     "citacao": "I - até 15 dias: para realizar a inspeção técnica no ponto de conexão do consumidor, a medição instantânea do valor eficaz de duas leituras",
+     "verificada": true
+    },
+    {
+     "n": 5,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 438",
+     "pagina": 117,
+     "citacao": "II - até 30 dias: para realizar a medição pelo período de 168 horas e entregar ao consumidor o laudo técnico do resultado",
+     "verificada": true
+    }
+   ],
+   "termos": "reclamação, nível de tensão, medição, prazo, comunicação do resultado ao consumidor",
+   "trechos": [
+    "prodist_m8:seção-8.1-10.3.1",
+    "prodist_m8:seção-8.1-10.3.2",
+    "prodist_m8:seção-8.1-10.3.2-2",
+    "prodist_m8:seção-8.1-10.3.1-2",
+    "ren1000:art-438",
+    "prodist_m8:seção-8.1-10.3.3.5"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": true
+  },
+  {
+   "id": "q24",
+   "tema": "qualidade",
+   "pergunta": "Quais os limites de tensão adequada para ponto de conexão com tensão nominal de 220/127 V?",
+   "publico": "tecnico",
+   "resposta": "Em 220/127 V, a tensão de leitura é adequada entre 202 V e 231 V (fase-fase) e entre 117 V e 133 V (fase-neutro) [1].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "valor",
+     "texto": "Precária: 191 a 202 V ou 231 a 233 V; 110 a 117 V ou 133 a 135 V [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "valor",
+     "texto": "Crítica: abaixo de 191 V ou acima de 233 V; abaixo de 110 V ou acima de 135 V [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "O consumidor tem direito a tensão adequada; na medição se admite até 3% das leituras na faixa precária e até 0,5% na crítica [4].",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "As faixas vêm do PRODIST Módulo 8 revisão 12, edição desatualizada: confira na revisão vigente antes de usar em laudo [1].",
+     "fontes": [
+      1
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 1,
+     "doc": "prodist_m8",
+     "titulo_doc": "PRODIST Módulo 8",
+     "ref": "Seção 8.1, Anexo I",
+     "pagina": 41,
+     "citacao": "Tabela 4 – Pontos de conexão em Tensão Nominal igual ou inferior a 1 kV (220/127)",
+     "verificada": true
+    },
+    {
+     "n": 1,
+     "doc": "prodist_m8",
+     "titulo_doc": "PRODIST Módulo 8",
+     "ref": "Seção 8.1, Anexo I",
+     "pagina": 41,
+     "citacao": "|Adequada|(202≤TL≤231)/(117≤TL≤133)|",
+     "verificada": true
+    }
+   ],
+   "termos": "tensão adequada, tensão de leitura, tensão nominal 220/127 V, faixa de variação",
+   "trechos": [
+    "prodist_m8:seção-8.1-anexo-i",
+    "prodist_m8:seção-8.1-anexo-i-2",
+    "prodist_m8:seção-8.1-2.3",
+    "ren1000:art-437",
+    "prodist_m8:seção-8.1-5.3",
+    "prodist_m8:seção-8.1-2"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": true
+  },
+  {
+   "id": "q26",
+   "tema": "qualidade",
+   "pergunta": "Qual o limite do indicador DRP?",
+   "publico": "tecnico",
+   "resposta": "O limite do indicador DRP é de 3% [1].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "valor",
+     "texto": "DRP até 3% e DRC até 0,5% [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "DRP é o número de leituras na faixa precária dividido por 1008, em %, considerando a pior fase [2].",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "Passou do limite, a distribuidora compensa o consumidor, e a compensação continua enquanto o indicador estiver acima [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "Valor do PRODIST Módulo 8 revisão 12, edição desatualizada: confira na revisão vigente [1].",
+     "fontes": [
+      1
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 1,
+     "doc": "prodist_m8",
+     "titulo_doc": "PRODIST Módulo 8",
+     "ref": "Seção 8.1, itens 2.5.2.2 a 2.7.3",
+     "pagina": 11,
+     "citacao": "2.6.1 O limite do indicador DRP é de 3% (três por cento).",
+     "verificada": true
+    }
+   ],
+   "termos": "DRP, duração relativa da transgressão de tensão precária, limite",
+   "trechos": [
+    "prodist_m8:seção-8.1-2.5.2.2",
+    "prodist_m8:seção-8.1-2.5",
+    "prodist_m8:seção-8.1-10.3.1-2",
+    "prodist_m8:seção-8.1-10.3.2",
+    "prodist_m8:seção-8.1-10.3.1",
+    "prodist_m8:seção-8.1-4.3"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": false
+  },
+  {
+   "id": "q28",
+   "tema": "qualidade",
+   "pergunta": "Qual a faixa de fator de potência exigida para unidade consumidora com tensão inferior a 230 kV?",
+   "publico": "tecnico",
+   "resposta": "Abaixo de 230 kV, o fator de potência no ponto de conexão deve ficar entre 0,92 e 1,00 indutivo ou entre 1,00 e 0,92 capacitivo [1].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "exige",
+     "texto": "A medição do fator de potência é permanente e obrigatória para unidades atendidas em média e alta tensão (SDMT e SDAT) [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "O resultado das medições fica arquivado na distribuidora por pelo menos 5 anos [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "Item do PRODIST Módulo 8 revisão 12, edição desatualizada: confira na revisão vigente [1].",
+     "fontes": [
+      1
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 1,
+     "doc": "prodist_m8",
+     "titulo_doc": "PRODIST Módulo 8",
+     "ref": "Seção 8.1, itens 3 a 3.2.3",
+     "pagina": 13,
+     "citacao": "3.2.1 Para unidade consumidora ou conexão entre distribuidoras com tensão inferior a 230 kV, o fator de potência no ponto de conexão deve estar compreendido entre 0,92 (noventa e dois centésimos) e 1,00 (um) indutivo ou 1,00 (um) e 0,92 (noventa e dois centésimos) capacitivo",
+     "verificada": true
+    }
+   ],
+   "termos": "fator de potência, limites, tensão inferior a 230 kV, unidade consumidora",
+   "trechos": [
+    "prodist_m8:seção-8.1-3",
+    "prodist_m8:seção-8.1-anexo-i",
+    "ren1000:art-23-p1",
+    "prodist_m8:seção-8.1-2.3",
+    "prodist_m8:seção-8.1-anexo-i-2",
+    "ren1000:art-2-p5"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": false
+  },
+  {
+   "id": "q30",
+   "tema": "qualidade",
+   "pergunta": "Qual o limite de DTT95% para tensão nominal até 1 kV?",
+   "publico": "tecnico",
+   "resposta": "Para tensão nominal até 1 kV, o limite de DTT95% é de 10,0% [1].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "valor",
+     "texto": "DTT95%: 10,0% até 1 kV; 8,0% entre 1 kV e 69 kV; 5,0% de 69 kV a 230 kV [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "Com TPs em V ou delta aberto, o limite de DTT395% cai para 50% do valor da tabela [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "Os limites são o máximo valor desejável no sistema de distribuição [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "Tabela do PRODIST Módulo 8 revisão 12, edição desatualizada: confira na revisão vigente [1].",
+     "fontes": [
+      1
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 1,
+     "doc": "prodist_m8",
+     "titulo_doc": "PRODIST Módulo 8",
+     "ref": "Seção 8.1, itens 4.3 a 4.3.3",
+     "pagina": 15,
+     "citacao": "|DTT95%|10,0%|8,0%|5,0%|",
+     "verificada": true
+    }
+   ],
+   "termos": "DTT95%, distorção harmônica total de tensão, limite, tensão nominal até 1 kV",
+   "trechos": [
+    "prodist_m8:seção-8.1-4.3",
+    "prodist_m8:seção-8.1-5.3",
+    "prodist_m8:seção-8.1-anexo-i",
+    "prodist_m8:seção-8.1-anexo-i-2",
+    "prodist_m8:seção-8.1-2.3",
+    "prodist_m8:seção-8.1-4"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": false
+  },
+  {
+   "id": "q37",
+   "tema": "tarifa",
+   "pergunta": "Qual a antecedência mínima para um consumidor ligado em 69 kV pedir redução da demanda contratada?",
+   "publico": "tecnico",
+   "resposta": "Fora dos subgrupos AS e A4, o pedido de redução da demanda contratada exige pelo menos 180 dias de antecedência [1].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "valor",
+     "texto": "90 dias só para AS ou A4; 180 dias para os demais [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "Confirme o subgrupo da unidade em 69 kV: os trechos recuperados não trazem a faixa de tensão de cada subgrupo, só que o prazo menor vale para AS e A4 [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "Só é permitida uma redução a cada 12 meses [1].",
+     "fontes": [
+      1
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 1,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 155",
+     "pagina": 51,
+     "citacao": "II - 180 dias: para os demais usuários.",
+     "verificada": true
+    },
+    {
+     "n": 1,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 155",
+     "pagina": 51,
+     "citacao": "I - 90 dias: para o consumidor do subgrupo AS ou A4; ou",
+     "verificada": true
+    }
+   ],
+   "termos": "redução da demanda contratada, antecedência, demais usuários, tensão de conexão",
+   "trechos": [
+    "ren1000:art-155",
+    "prodist_m8:seção-8.2-5.6.3.5.3",
+    "ren1000:art-91",
+    "ren1000:art-23-p1",
+    "ren1000:art-149-p2",
+    "prodist_m8:seção-8.1-2.3"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": false
+  },
+  {
+   "id": "q38",
+   "tema": "tarifa",
+   "pergunta": "Posso reduzir a demanda contratada duas vezes no mesmo ano?",
+   "publico": "tecnico",
+   "resposta": "Não. É vedada mais de uma redução de demanda em um período de 12 meses [1].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "valor",
+     "texto": "Antecedência do pedido: 90 dias para AS ou A4 e 180 dias para os demais [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "A regra não se aplica à redução decorrente de medidas de eficiência energética dos arts. 134 a 137 [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "Ao final do período de testes, o consumidor pode reduzir até 50% da demanda adicional ou inicial contratada [2].",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "A demanda contratada não pode ficar abaixo de 30 kW em pelo menos um posto tarifário (500 kW para consumidor especial) [6].",
+     "fontes": [
+      6
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 1,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 155",
+     "pagina": 51,
+     "citacao": "§ 1º É vedada mais de uma redução de demanda em um período de 12 meses.",
+     "verificada": true
+    }
+   ],
+   "termos": "redução da demanda contratada, período de 12 meses, vedação",
+   "trechos": [
+    "ren1000:art-155",
+    "ren1000:art-314",
+    "ren1000:art-149-p2",
+    "ren1000:art-147",
+    "ren1000:art-142-p1",
+    "ren1000:art-148"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": false
+  },
+  {
+   "id": "q39",
+   "tema": "tarifa",
+   "pergunta": "A partir de quantos por cento acima da demanda contratada o consumidor paga ultrapassagem?",
+   "publico": "tecnico",
+   "resposta": "A ultrapassagem é cobrada quando a demanda medida excede em mais de 5% a demanda contratada de consumo [2].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "valor",
+     "texto": "Tolerância de 5% para demanda de consumo; 1% para demanda de injeção, armazenador autônomo, importador e exportador; 10% para outra distribuidora [2].",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "A cobrança é calculada por posto tarifário (ponta e fora de ponta) nas modalidades horárias [2].",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "No período de testes a tolerância é outra: mais de 35% da demanda inicial no início do fornecimento [3].",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "Se a ultrapassagem puder causar distúrbios ou danos, a distribuidora pode exigir sistema que a impeça, como o SEP [1].",
+     "fontes": [
+      1
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 2,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 301 (caput a § 3º)",
+     "pagina": 86,
+     "citacao": "II - 5%: para demanda contratada de consumo de consumidor e de gerador; e",
+     "verificada": true
+    }
+   ],
+   "termos": "ultrapassagem, demanda medida, demanda contratada, percentual",
+   "trechos": [
+    "ren1000:art-301-p2",
+    "ren1000:art-301-p1",
+    "ren1000:art-313",
+    "ren1000:art-514",
+    "ren1000:art-513",
+    "ren1000:art-294-p2"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": false
+  },
+  {
+   "id": "q40",
+   "tema": "tarifa",
+   "pergunta": "Qual o fator de potência de referência usado na cobrança de reativo excedente?",
+   "publico": "tecnico",
+   "resposta": "O fator de potência de referência é 0,92, indutivo ou capacitivo, para unidade consumidora do grupo A [2].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "valor",
+     "texto": "Das 23h30 às 6h30, num período de 6 horas definido pela distribuidora, conta só o fator de potência abaixo de 0,92 capacitivo [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "valor",
+     "texto": "No restante do dia, conta só o fator de potência abaixo de 0,92 indutivo [4].",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "A apuração é feita a cada intervalo de uma hora [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "O grupo B não tem fator de potência de referência e não pode ser cobrado por reativo excedente [3].",
+     "fontes": [
+      3
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "A distribuidora deve informar o período de 6 horas com pelo menos um ciclo completo de faturamento de antecedência [4].",
+     "fontes": [
+      4
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 2,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 302",
+     "pagina": 86,
+     "citacao": "Art. 302. O fator de potência de referência \"fR\", indutivo ou capacitivo, tem como limite mínimo permitido o valor de 0,92 para a unidade consumidora do grupo A.",
+     "verificada": true
+    }
+   ],
+   "termos": "fator de potência de referência, energia reativa excedente, demanda reativa excedente",
+   "trechos": [
+    "ren1000:art-304-p1",
+    "ren1000:art-302",
+    "ren1000:art-303",
+    "ren1000:art-304-p2",
+    "prodist_m8:seção-8.1-3",
+    "prodist_m8:seção-8.1-3.3"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": false
+  },
+  {
+   "id": "q41",
+   "tema": "tarifa",
+   "pergunta": "Uma unidade consumidora conectada em 138 kV pode escolher a modalidade horária verde?",
+   "publico": "tecnico",
+   "resposta": "Não. Com tensão de conexão maior ou igual a 69 kV, a unidade é enquadrada na horária azul [1].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "exige",
+     "texto": "A escolha entre azul e verde só existe para tensão de conexão menor que 69 kV [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "No enquadramento na azul, o período de testes vale só para o montante contratado na ponta [6].",
+     "fontes": [
+      6
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 1,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 220",
+     "pagina": 72,
+     "citacao": "I - no caso de tensão de conexão maior ou igual a 69 kV: horária azul; e",
+     "verificada": true
+    }
+   ],
+   "termos": "modalidade tarifária horária azul, tensão de conexão maior ou igual a 69 kV, enquadramento",
+   "trechos": [
+    "ren1000:art-220",
+    "ren1000:art-23-p1",
+    "ren1000:art-213",
+    "ren1000:art-2-p5",
+    "ren1000:art-214",
+    "ren1000:art-311"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": false
+  },
+  {
+   "id": "q43",
+   "tema": "tarifa",
+   "pergunta": "Um cliente residencial baixa renda pode aderir à tarifa branca?",
+   "publico": "tecnico",
+   "resposta": "Não. A tarifa branca é vedada às unidades das subclasses baixa renda e desconto social da classe residencial [1].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "exige",
+     "texto": "No grupo B, a convencional é automática para todos; a branca depende de opção do consumidor [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "A branca também é vedada à iluminação pública e às unidades faturadas por pré-pagamento [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "A classificação como baixa renda é feita de forma automática pela distribuidora quando os critérios são atendidos [3].",
+     "fontes": [
+      3
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 1,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 219",
+     "pagina": 72,
+     "citacao": "a) das subclasses baixa renda e desconto social da classe residencial;",
+     "verificada": true
+    }
+   ],
+   "termos": "modalidade tarifária horária branca, vedação, subclasse residencial baixa renda",
+   "trechos": [
+    "ren1000:art-219",
+    "ren1000:art-176",
+    "ren1000:art-177-p2",
+    "ren1000:art-179",
+    "ren1000:art-200-p2",
+    "ren1000:art-177-p1"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": false
+  },
+  {
+   "id": "q44",
+   "tema": "tarifa",
+   "pergunta": "Em quanto tempo a distribuidora deve atender o pedido de tarifa branca de uma unidade consumidora já ligada?",
+   "publico": "tecnico",
+   "resposta": "A distribuidora deve atender o pedido de tarifa branca em até 30 dias para unidade consumidora já atendida [1].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "exige",
+     "texto": "O pedido deve ser formalizado por meio que possa ser comprovado [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "Unidade do grupo A com opção de faturamento pelo grupo B adere à branca por aditivo contratual [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "A distribuidora deve orientar sobre os impactos da branca e alertar quando o consumo medido for menor que o custo de disponibilidade [4].",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "Em nova conexão, valem os prazos e procedimentos de conexão do Capítulo II [1].",
+     "fontes": [
+      1
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 1,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 222",
+     "pagina": 72,
+     "citacao": "I - o prazo de até 30 dias, no caso de unidade consumidora atendida; ou",
+     "verificada": true
+    }
+   ],
+   "termos": "enquadramento na modalidade tarifária horária branca, prazo, unidade consumidora atendida",
+   "trechos": [
+    "ren1000:art-222",
+    "ren1000:art-223",
+    "ren1000:art-221",
+    "ren1000:art-224",
+    "ren1000:art-219",
+    "ren1000:art-212"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": false
+  },
+  {
+   "id": "q46",
+   "tema": "tarifa",
+   "pergunta": "Em que condições o consumidor pode pedir a troca de modalidade tarifária?",
+   "publico": "tecnico",
+   "resposta": "O consumidor pode pedir a troca se não houve alteração nos últimos 12 ciclos de faturamento, ou em até 3 ciclos completos após a revisão tarifária da distribuidora [1]. A adesão à tarifa branca segue regras próprias [1].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "valor",
+     "texto": "12 últimos ciclos sem alteração, ou até 3 ciclos completos após a revisão tarifária [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "A distribuidora também altera a modalidade quando muda a demanda contratada, a tensão de conexão ou a opção de faturamento, se isso implicar novo enquadramento [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "A distribuidora deve informar as modalidades disponíveis sempre que solicitado, e o consumidor formaliza a opção [4].",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "Quem sai da branca pode voltar à convencional a qualquer tempo, mas só readere à branca após 180 dias [3].",
+     "fontes": [
+      3
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 1,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 221",
+     "pagina": 72,
+     "citacao": "a) nos 12 últimos ciclos de faturamento não tenha ocorrido alteração;",
+     "verificada": true
+    },
+    {
+     "n": 1,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 221",
+     "pagina": 72,
+     "citacao": "b) o pedido seja apresentado em até 3 ciclos completos de faturamento posteriores à revisão tarifária da distribuidora; ou c) enquadramento na modalidade tarifária horária branca",
+     "verificada": true
+    }
+   ],
+   "termos": "alteração da modalidade tarifária, pedido do consumidor, ciclos de faturamento, revisão tarifária",
+   "trechos": [
+    "ren1000:art-221",
+    "ren1000:art-565",
+    "ren1000:art-223",
+    "ren1000:art-224",
+    "ren1000:art-215",
+    "ren1000:art-199"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": false
+  },
+  {
+   "id": "q47",
+   "tema": "tarifa",
+   "pergunta": "Até que potência de transformação uma unidade do grupo A pode optar pelo faturamento com tarifa do grupo B?",
+   "publico": "tecnico",
+   "resposta": "A opção pelo faturamento com tarifa do grupo B vale quando a soma das potências nominais dos transformadores é de até 112,5 kVA [1].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "valor",
+     "texto": "Até 112,5 kVA em geral; até 1.125 kVA para cooperativa de eletrificação rural [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "Também podem optar, sem limite de potência, hotel ou pousada em área de veraneio ou turismo e instalações esportivas ou de exposição agropecuária com refletores de pelo menos 2/3 da carga [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "valor",
+     "texto": "A mudança é aplicada até o segundo ciclo de faturamento após a formalização da opção [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "Com micro ou minigeração no SCEE, só pode optar com até 112,5 kVA e sem alocar ou receber excedentes de outra unidade [1].",
+     "fontes": [
+      1
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 1,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 292",
+     "pagina": 83,
+     "citacao": "I - a soma das potências nominais dos transformadores da unidade consumidora for menor ou igual a 112,5 kVA;",
+     "verificada": true
+    }
+   ],
+   "termos": "opção de faturamento com tarifa do grupo B, potência nominal dos transformadores, kVA",
+   "trechos": [
+    "ren1000:art-292",
+    "ren1000:art-304-p1",
+    "ren1000:art-220",
+    "ren1000:art-293",
+    "ren1000:art-304-p2",
+    "ren1000:art-23-p1"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": false
+  },
+  {
+   "id": "q49",
+   "tema": "tarifa",
+   "pergunta": "Qual a demanda mínima que um consumidor do grupo A precisa contratar?",
+   "publico": "tecnico",
+   "resposta": "O consumidor do grupo A deve contratar pelo menos 30 kW em pelo menos um dos postos tarifários [1].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "valor",
+     "texto": "Mínimo de 500 kW para consumidor especial e de 30 kW para os demais do grupo A [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "A contratação de demanda não se aplica à unidade do grupo A que opta por tarifa do grupo B [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "Unidade rural ou sazonal do grupo A paga demandas complementares se não registrar, a cada 12 ciclos, ao menos três demandas faturadas iguais ou maiores que as contratadas [6].",
+     "fontes": [
+      6
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 1,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 148",
+     "pagina": 49,
+     "citacao": "III - para os demais consumidores do grupo A, inclusive cada unidade consumidora que integre comunhão de interesses de fato ou de direito de consumidores especiais e outros usuários: 30 kW.",
+     "verificada": true
+    }
+   ],
+   "termos": "demanda contratada, valor mínimo, grupo A, kW",
+   "trechos": [
+    "ren1000:art-148",
+    "ren1000:art-23-p1",
+    "ren1000:art-149-a",
+    "ren1000:art-23-p2",
+    "ren1000:art-127-p2",
+    "ren1000:art-300"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": false
+  },
+  {
+   "id": "q50",
+   "tema": "tarifa",
+   "pergunta": "Quantos postos tarifários tem a tarifa branca?",
+   "publico": "tecnico",
+   "resposta": "A tarifa branca tem três postos tarifários: ponta, intermediário e fora de ponta [1].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "exige",
+     "texto": "Os horários de cada posto são os homologados pela ANEEL na revisão tarifária periódica da distribuidora [5].",
+     "fontes": [
+      5
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "A distribuidora pode ter mais de um posto de ponta, intermediário e fora de ponta na área de atuação, com aprovação prévia da ANEEL [2].",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "Posto de ponta dinâmico exige acordo com o consumidor, aprovação da ANEEL e ponta de 3 horas consecutivas em 5 dias da semana [4].",
+     "fontes": [
+      4
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 1,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 212",
+     "pagina": 71,
+     "citacao": "sendo segmentada em três postos tarifários:",
+     "verificada": true
+    }
+   ],
+   "termos": "modalidade tarifária horária branca, postos tarifários, ponta, intermediário, fora de ponta",
+   "trechos": [
+    "ren1000:art-212",
+    "ren1000:art-226",
+    "ren1000:art-214",
+    "ren1000:art-227",
+    "ren1000:art-225",
+    "ren1000:art-222"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": false
+  },
+  {
+   "id": "q51",
+   "tema": "tarifa",
+   "pergunta": "Em que horário a distribuidora apura o reativo capacitivo excedente?",
+   "publico": "tecnico",
+   "resposta": "O reativo capacitivo é apurado num período de 6 horas consecutivas, definido pela distribuidora entre as 23h30 e as 6h30 [1].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "valor",
+     "texto": "Nesse período, contam só os fatores de potência abaixo de 0,92 capacitivo, a cada intervalo de uma hora [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "valor",
+     "texto": "No restante do dia, contam só os fatores de potência abaixo de 0,92 indutivo [2].",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "A distribuidora deve informar o período de 6 horas com antecedência de pelo menos um ciclo completo de faturamento [2].",
+     "fontes": [
+      2
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "O grupo B não paga reativo excedente [3].",
+     "fontes": [
+      3
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 1,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 304 (caput a inciso I)",
+     "pagina": 87,
+     "citacao": "I - no período de 6 horas consecutivas, definido pela distribuidora entre as 23h30 e 6h30: apenas os fatores de potência \"fT\" menores que 0,92 capacitivo",
+     "verificada": true
+    }
+   ],
+   "termos": "energia reativa excedente, fator de potência capacitivo, período de 6 horas, 23h30, 6h30",
+   "trechos": [
+    "ren1000:art-304-p1",
+    "ren1000:art-304-p2",
+    "ren1000:art-303",
+    "ren1000:art-302",
+    "prodist_m8:seção-8.1-3.3",
+    "prodist_m8:seção-8.1-3"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": false
+  },
+  {
+   "id": "q52",
+   "tema": "tarifa",
+   "pergunta": "Se a minha demanda contratada mudar, a distribuidora pode mudar minha modalidade tarifária?",
+   "publico": "tecnico",
+   "resposta": "Sim. A distribuidora deve alterar a modalidade tarifária quando a mudança na demanda contratada implicar novo enquadramento [1].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "exige",
+     "texto": "O mesmo vale para alteração na tensão de conexão ou na opção de faturamento [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "atencao",
+     "texto": "Acréscimo de demanda maior que 5% da contratada abre período de testes [4].",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "A distribuidora deve informar as modalidades disponíveis, e a opção é formalizada pelo consumidor [2].",
+     "fontes": [
+      2
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 1,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 221",
+     "pagina": 72,
+     "citacao": "II - caso ocorra alteração na demanda contratada, na tensão de conexão ou na opção de faturamento que impliquem novo enquadramento.",
+     "verificada": true
+    }
+   ],
+   "termos": "alteração da modalidade tarifária, alteração na demanda contratada, novo enquadramento",
+   "trechos": [
+    "ren1000:art-221",
+    "ren1000:art-224",
+    "ren1000:art-223",
+    "ren1000:art-311",
+    "ren1000:art-204",
+    "ren1000:art-222"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": false
+  },
+  {
+   "id": "q53",
+   "tema": "tarifa",
+   "pergunta": "A distribuidora é obrigada a avisar o consumidor sobre os riscos da tarifa branca?",
+   "publico": "tecnico",
+   "resposta": "Sim. A distribuidora deve orientar o consumidor sobre os possíveis impactos da tarifa branca e alertar quando o consumo medido for menor que o custo de disponibilidade [1].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "exige",
+     "texto": "Ela também deve informar as modalidades disponíveis na conexão, na mudança de grupo ou sempre que solicitado [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "Na tarifa branca, o custo de disponibilidade é calculado com a tarifa da modalidade convencional [4].",
+     "fontes": [
+      4
+     ]
+    },
+    {
+     "tipo": "valor",
+     "texto": "Arrependido, o consumidor volta à convencional em até 30 dias, mas só readere à branca após 180 dias [2].",
+     "fontes": [
+      2
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 1,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 224",
+     "pagina": 73,
+     "citacao": "Parágrafo único. A distribuidora deve orientar o consumidor sobre os possíveis impactos da opção pela tarifa branca, alertando nos casos em que o consumo medido for menor que os valores do custo de disponibilidade.",
+     "verificada": true
+    }
+   ],
+   "termos": "orientação ao consumidor, impactos da tarifa branca, custo de disponibilidade",
+   "trechos": [
+    "ren1000:art-224",
+    "ren1000:art-223",
+    "ren1000:art-222",
+    "ren1000:art-290",
+    "ren1000:anexo-i-p3",
+    "ren1000:art-231"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": false
+  },
+  {
+   "id": "q54",
+   "tema": "tarifa",
+   "pergunta": "Qual o percentual de perdas acrescentado quando a medição de uma unidade em 13,8 kV fica no secundário do transformador?",
+   "publico": "tecnico",
+   "resposta": "Para conexão em 13,8 kV, abaixo de 69 kV, o acréscimo de perdas é de 2,5% sobre os valores medidos [1].",
+   "encontrou": true,
+   "pontos": [
+    {
+     "tipo": "valor",
+     "texto": "2,5% abaixo de 69 kV; 1% a partir de 69 kV [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "A compensação vale para medição no secundário de transformador de responsabilidade do consumidor, no grupo A [1].",
+     "fontes": [
+      1
+     ]
+    },
+    {
+     "tipo": "exige",
+     "texto": "O acréscimo incide sobre energia e demanda ativas e reativas excedentes [1].",
+     "fontes": [
+      1
+     ]
+    }
+   ],
+   "citacoes": [
+    {
+     "n": 1,
+     "doc": "ren1000",
+     "titulo_doc": "REN ANEEL nº 1.000/2021",
+     "ref": "Art. 305",
+     "pagina": 87,
+     "citacao": "II - 2,5%: na conexão em tensão menor que 69 kV.",
+     "verificada": true
+    }
+   ],
+   "termos": "compensação de perdas, medição no secundário do transformador, tensão menor que 69 kV",
+   "trechos": [
+    "ren1000:art-305",
+    "prodist_m8:seção-8.2-6.4",
+    "prodist_m8:seção-8.1-2.3",
+    "prodist_m8:seção-8.1-anexo-i",
+    "prodist_m8:seção-8.1-4.3",
+    "prodist_m8:seção-8.1-anexo-i-2"
+   ],
+   "autor": "Claude, a partir dos trechos",
+   "destaque": false
+  }
+ ]
+}

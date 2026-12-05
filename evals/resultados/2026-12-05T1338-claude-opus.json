@@ -1,0 +1,2595 @@
+{
+  "config": {
+    "nome": "claude-opus",
+    "data": "2026-12-05T13:38:22",
+    "modelo": "claude-opus",
+    "k": 6,
+    "reescrita": true,
+    "raciocinio": null,
+    "perfil": "publico"
+  },
+  "resumo": {
+    "perguntas": 35,
+    "acerto_%": 97.1,
+    "recuperacao_%": 96.9,
+    "mrr": 0.815,
+    "citacao_certa_%": 93.8,
+    "citacoes_verificadas_%": 100.0,
+    "tempo_medio_s": 0.0,
+    "tempo_p95_s": 0.0,
+    "tokens_medios": 0,
+    "por_tipo": {
+      "coloquial": {
+        "n": 4,
+        "acerto_%": 75.0,
+        "recuperacao_%": 75.0
+      },
+      "condicao": {
+        "n": 4,
+        "acerto_%": 100.0,
+        "recuperacao_%": 100.0
+      },
+      "numero": {
+        "n": 22,
+        "acerto_%": 100.0,
+        "recuperacao_%": 100.0
+      },
+      "referencia": {
+        "n": 1,
+        "acerto_%": 100.0,
+        "recuperacao_%": 100.0
+      },
+      "sem_resposta": {
+        "n": 3,
+        "acerto_%": 100.0,
+        "recuperacao_%": null
+      },
+      "vigencia": {
+        "n": 1,
+        "acerto_%": 100.0,
+        "recuperacao_%": 100.0
+      }
+    }
+  },
+  "linhas": [
+    {
+      "id": "q01",
+      "tipo": "numero",
+      "pergunta": "Qual o prazo para religação de urgência de uma unidade consumidora em área rural?",
+      "refs": [
+        "ren1000:art-362"
+      ],
+      "resposta_esperada": "8 horas (Art. 362, III).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "Qual o prazo para religação de urgência de uma unidade consumidora em área rural?",
+        "resposta": "O prazo para religação de urgência em área rural é de 8 horas [1], contado de forma contínua e sem interrupção [1]. A implantação do serviço de religação de urgência é opcional para a distribuidora [4].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 362",
+            "pagina": 102,
+            "citacao": "III - 8 horas: para religação de urgência de instalações localizadas em área rural;",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "religação de urgência, prazo de religação, área rural, unidade consumidora",
+        "trechos": [
+          {
+            "id": "ren1000:art-362",
+            "ref": "Art. 362"
+          },
+          {
+            "id": "ren1000:art-365",
+            "ref": "Art. 365"
+          },
+          {
+            "id": "ren1000:anexo-iv-p4",
+            "ref": "Anexo IV"
+          },
+          {
+            "id": "ren1000:art-363",
+            "ref": "Art. 363"
+          },
+          {
+            "id": "ren1000:anexo-i-p5",
+            "ref": "Anexo I"
+          },
+          {
+            "id": "ren1000:art-364",
+            "ref": "Art. 364"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q02",
+      "tipo": "numero",
+      "pergunta": "Em quanto tempo a distribuidora deve religar a energia após uma suspensão indevida?",
+      "refs": [
+        "ren1000:art-362"
+      ],
+      "resposta_esperada": "4 horas (Art. 362, I).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 2,
+        "citacoes_verificadas": 2
+      },
+      "resposta": {
+        "pergunta": "Em quanto tempo a distribuidora deve religar a energia após uma suspensão indevida?",
+        "resposta": "A distribuidora deve religar em até 4 horas em caso de suspensão indevida [1], com o prazo contado a partir da constatação da situação ou da comunicação do consumidor, independentemente do dia e horário [1]. A religação não pode ser cobrada [3], e o consumidor recebe compensação [1]. Em sistemas MIGDI ou SIGFI, o prazo é de 72 horas [4].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 362",
+            "pagina": 102,
+            "citacao": "I - 4 horas: para religação em caso de suspensão indevida do fornecimento;",
+            "verificada": true
+          },
+          {
+            "n": 3,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 365",
+            "pagina": 102,
+            "citacao": "§ 3º A distribuidora não pode cobrar pela religação nos casos de suspensão indevida.",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "religação, suspensão indevida, prazo de religação, sem ônus",
+        "trechos": [
+          {
+            "id": "ren1000:art-362",
+            "ref": "Art. 362"
+          },
+          {
+            "id": "ren1000:anexo-i-p5",
+            "ref": "Anexo I"
+          },
+          {
+            "id": "ren1000:art-365",
+            "ref": "Art. 365"
+          },
+          {
+            "id": "ren1000:art-534",
+            "ref": "Art. 534"
+          },
+          {
+            "id": "ren1000:art-441",
+            "ref": "Art. 441"
+          },
+          {
+            "id": "ren1000:art-366",
+            "ref": "Art. 366"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q03",
+      "tipo": "numero",
+      "pergunta": "Qual o prazo da religação normal em área urbana?",
+      "refs": [
+        "ren1000:art-362"
+      ],
+      "resposta_esperada": "24 horas (Art. 362, IV).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "Qual o prazo da religação normal em área urbana?",
+        "resposta": "A religação normal em área urbana deve ser feita em até 24 horas [1]. A contagem começa com a comunicação de pagamento ou a solicitação, se ocorrer em dia útil das 8 às 18 horas; caso contrário, a partir das 8 horas do dia útil seguinte [1].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 362",
+            "pagina": 102,
+            "citacao": "IV - 24 horas: para religação normal de instalações localizadas em área urbana; e",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "religação normal, prazo de religação, área urbana",
+        "trechos": [
+          {
+            "id": "ren1000:art-362",
+            "ref": "Art. 362"
+          },
+          {
+            "id": "ren1000:anexo-iv-p4",
+            "ref": "Anexo IV"
+          },
+          {
+            "id": "ren1000:art-365",
+            "ref": "Art. 365"
+          },
+          {
+            "id": "ren1000:art-363",
+            "ref": "Art. 363"
+          },
+          {
+            "id": "ren1000:art-364",
+            "ref": "Art. 364"
+          },
+          {
+            "id": "ren1000:anexo-i-p5",
+            "ref": "Anexo I"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q04",
+      "tipo": "condicao",
+      "pergunta": "Em que dias é proibido suspender o fornecimento de energia por falta de pagamento?",
+      "refs": [
+        "ren1000:art-359"
+      ],
+      "resposta_esperada": "Sextas-feiras, sábados, domingos, vésperas de feriados e feriados (Art. 359).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 6,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "Em que dias é proibido suspender o fornecimento de energia por falta de pagamento?",
+        "resposta": "A suspensão do fornecimento por inadimplemento é vedada às sextas-feiras, sábados, domingos, vésperas de feriados e nos feriados [6]. Ela só pode ser executada das 8 às 18 horas [6].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 6,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 359",
+            "pagina": 101,
+            "citacao": "Art. 359. A distribuidora deve adotar o horário das 8 horas às 18 horas para a execução da suspensão do fornecimento por inadimplemento, sendo vedada às sextas-feiras, sábados, domingos, vésperas de feriados e nos feriados.",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "suspensão do fornecimento, inadimplemento, sextas-feiras, sábados, domingos, feriados",
+        "trechos": [
+          {
+            "id": "ren1000:anexo-i-p5",
+            "ref": "Anexo I"
+          },
+          {
+            "id": "ren1000:art-356",
+            "ref": "Art. 356"
+          },
+          {
+            "id": "ren1000:art-582",
+            "ref": "Art. 582"
+          },
+          {
+            "id": "ren1000:art-360",
+            "ref": "Art. 360"
+          },
+          {
+            "id": "ren1000:art-361",
+            "ref": "Art. 361"
+          },
+          {
+            "id": "ren1000:art-359",
+            "ref": "Art. 359"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q05",
+      "tipo": "coloquial",
+      "pergunta": "A distribuidora pode cortar a luz no fim de semana por falta de pagamento?",
+      "refs": [
+        "ren1000:art-359"
+      ],
+      "resposta_esperada": "Não: a suspensão por inadimplemento é vedada às sextas, sábados, domingos, vésperas de feriado e feriados (Art. 359).",
+      "conclusao_esperada": "nao",
+      "nota": {
+        "recuperou": true,
+        "posicao": 3,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": "nao",
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "A distribuidora pode cortar a luz no fim de semana por falta de pagamento?",
+        "resposta": "Não. A suspensão do fornecimento por inadimplemento (o corte por falta de pagamento) é vedada às sextas-feiras, sábados, domingos, vésperas de feriados e nos feriados [3]. Ela só pode ser feita das 8 às 18 horas nos demais dias [3].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 3,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 359",
+            "pagina": 101,
+            "citacao": "sendo vedada às sextas-feiras, sábados, domingos, vésperas de feriados e nos feriados.",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "suspensão do fornecimento, inadimplemento, sextas-feiras, sábados, domingos, feriados",
+        "trechos": [
+          {
+            "id": "ren1000:anexo-i-p4",
+            "ref": "Anexo I"
+          },
+          {
+            "id": "ren1000:art-636",
+            "ref": "Art. 636"
+          },
+          {
+            "id": "ren1000:art-359",
+            "ref": "Art. 359"
+          },
+          {
+            "id": "ren1000:anexo-i-p5",
+            "ref": "Anexo I"
+          },
+          {
+            "id": "ren1000:art-339",
+            "ref": "Art. 339"
+          },
+          {
+            "id": "ren1000:art-582",
+            "ref": "Art. 582"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q06",
+      "tipo": "coloquial",
+      "pergunta": "Em que horário a distribuidora pode executar o corte por inadimplência?",
+      "refs": [
+        "ren1000:art-359"
+      ],
+      "resposta_esperada": "Das 8 às 18 horas (Art. 359).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "Em que horário a distribuidora pode executar o corte por inadimplência?",
+        "resposta": "A suspensão por inadimplemento deve ser executada no horário das 8 horas às 18 horas [1]. Ela é vedada às sextas-feiras, sábados, domingos, vésperas de feriados e nos feriados [1].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 359",
+            "pagina": 101,
+            "citacao": "A distribuidora deve adotar o horário das 8 horas às 18 horas para a execução da suspensão do fornecimento por inadimplemento",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "suspensão do fornecimento, inadimplemento, horário comercial, dias úteis",
+        "trechos": [
+          {
+            "id": "ren1000:art-359",
+            "ref": "Art. 359"
+          },
+          {
+            "id": "ren1000:art-362",
+            "ref": "Art. 362"
+          },
+          {
+            "id": "ren1000:art-375",
+            "ref": "Art. 375"
+          },
+          {
+            "id": "ren1000:anexo-i-p5",
+            "ref": "Anexo I"
+          },
+          {
+            "id": "ren1000:art-582",
+            "ref": "Art. 582"
+          },
+          {
+            "id": "ren1000:art-357",
+            "ref": "Art. 357"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q07",
+      "tipo": "numero",
+      "pergunta": "Depois de quanto tempo da fatura vencida a distribuidora não pode mais suspender o fornecimento?",
+      "refs": [
+        "ren1000:art-357"
+      ],
+      "resposta_esperada": "90 dias da fatura vencida e não paga, salvo impedimento justificado (Art. 357).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 2,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "Depois de quanto tempo da fatura vencida a distribuidora não pode mais suspender o fornecimento?",
+        "resposta": "Depois de 90 dias contados da data da fatura vencida e não paga, a distribuidora não pode mais suspender o fornecimento [2]. A exceção é quando ela comprova que o impedimento decorreu de determinação judicial ou outro motivo justificável; nesse caso, a contagem fica suspensa durante o impedimento [2].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 2,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 357",
+            "pagina": 101,
+            "citacao": "É vedada a suspensão do fornecimento após o decurso do prazo de 90 dias, contado da data da fatura vencida e não paga",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "suspensão do fornecimento, inadimplemento, fatura vencida, prazo máximo, vencimento",
+        "trechos": [
+          {
+            "id": "ren1000:art-582",
+            "ref": "Art. 582"
+          },
+          {
+            "id": "ren1000:art-357",
+            "ref": "Art. 357"
+          },
+          {
+            "id": "ren1000:art-356",
+            "ref": "Art. 356"
+          },
+          {
+            "id": "ren1000:anexo-i-p5",
+            "ref": "Anexo I"
+          },
+          {
+            "id": "ren1000:art-360",
+            "ref": "Art. 360"
+          },
+          {
+            "id": "ren1000:art-635",
+            "ref": "Art. 635"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q08",
+      "tipo": "numero",
+      "pergunta": "Com quantos dias de antecedência a distribuidora deve notificar o consumidor antes de suspender o fornecimento por inadimplemento?",
+      "refs": [
+        "ren1000:art-360"
+      ],
+      "resposta_esperada": "15 dias (Art. 360, § 1º, II).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "Com quantos dias de antecedência a distribuidora deve notificar o consumidor antes de suspender o fornecimento por inadimplemento?",
+        "resposta": "A notificação deve ser feita com antecedência de pelo menos 15 dias nos casos de inadimplemento [1]. Para unidades da subclasse residencial baixa renda, além disso, deve haver pelo menos 30 dias entre o vencimento da fatura e a suspensão [2].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 360",
+            "pagina": 101,
+            "citacao": "II - 15 dias: nos casos de inadimplemento.",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "notificação, antecedência, suspensão do fornecimento, inadimplemento, dias",
+        "trechos": [
+          {
+            "id": "ren1000:art-360",
+            "ref": "Art. 360"
+          },
+          {
+            "id": "ren1000:art-358",
+            "ref": "Art. 358"
+          },
+          {
+            "id": "ren1000:anexo-i-p5",
+            "ref": "Anexo I"
+          },
+          {
+            "id": "ren1000:art-359",
+            "ref": "Art. 359"
+          },
+          {
+            "id": "ren1000:art-356",
+            "ref": "Art. 356"
+          },
+          {
+            "id": "ren1000:art-357",
+            "ref": "Art. 357"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q09",
+      "tipo": "numero",
+      "pergunta": "Qual a antecedência mínima da notificação de suspensão do fornecimento por razões de ordem técnica ou de segurança?",
+      "refs": [
+        "ren1000:art-360"
+      ],
+      "resposta_esperada": "3 dias úteis (Art. 360, § 1º, I).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "Qual a antecedência mínima da notificação de suspensão do fornecimento por razões de ordem técnica ou de segurança?",
+        "resposta": "A notificação deve ser feita com antecedência de pelo menos 3 dias úteis quando a suspensão for por razões de ordem técnica ou de segurança [1]. Em caso de risco iminente de danos a pessoas, bens ou ao sistema elétrico, a suspensão é imediata [4].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 360",
+            "pagina": 101,
+            "citacao": "I - 3 dias úteis: por razões de ordem técnica ou de segurança; ou",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "notificação, antecedência, suspensão do fornecimento, razões de ordem técnica, segurança",
+        "trechos": [
+          {
+            "id": "ren1000:art-360",
+            "ref": "Art. 360"
+          },
+          {
+            "id": "ren1000:anexo-i-p5",
+            "ref": "Anexo I"
+          },
+          {
+            "id": "ren1000:art-355",
+            "ref": "Art. 355"
+          },
+          {
+            "id": "ren1000:art-353",
+            "ref": "Art. 353"
+          },
+          {
+            "id": "ren1000:art-356",
+            "ref": "Art. 356"
+          },
+          {
+            "id": "ren1000:art-359",
+            "ref": "Art. 359"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q10",
+      "tipo": "numero",
+      "pergunta": "Qual o intervalo entre leituras do medidor para unidades consumidoras do grupo B?",
+      "refs": [
+        "ren1000:art-260"
+      ],
+      "resposta_esperada": "Cerca de 30 dias, mínimo de 27 e máximo de 33 dias (Art. 260).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "Qual o intervalo entre leituras do medidor para unidades consumidoras do grupo B?",
+        "resposta": "Para o grupo B, a leitura deve ser feita em intervalos de aproximadamente 30 dias, com mínimo de 27 e máximo de 33 dias [1]. No primeiro faturamento ou em remanejamento de rota, o intervalo pode ir de 15 a 47 dias [1]. Em zona rural, a leitura pode ocorrer em intervalos de até 12 ciclos consecutivos [4].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 260",
+            "pagina": 79,
+            "citacao": "A leitura do sistema de medição para o grupo B deve ser realizada em intervalos de aproximadamente 30 dias, observados o mínimo de 27 e o máximo de 33 dias",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "leitura, intervalo entre leituras, ciclo de faturamento, grupo B, medidor",
+        "trechos": [
+          {
+            "id": "ren1000:art-260",
+            "ref": "Art. 260"
+          },
+          {
+            "id": "ren1000:art-261",
+            "ref": "Art. 261"
+          },
+          {
+            "id": "ren1000:art-285",
+            "ref": "Art. 285"
+          },
+          {
+            "id": "ren1000:art-271",
+            "ref": "Art. 271"
+          },
+          {
+            "id": "ren1000:art-530",
+            "ref": "Art. 530"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-9",
+            "ref": "Seção 8.1, itens 9 a 9.1.5"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q11",
+      "tipo": "coloquial",
+      "pergunta": "Qual o prazo que o consumidor tem para pedir ressarcimento de um equipamento queimado por problema na rede?",
+      "refs": [
+        "ren1000:art-602"
+      ],
+      "resposta_esperada": "Até 5 anos da data provável do dano (Art. 602).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "Qual o prazo que o consumidor tem para pedir ressarcimento de um equipamento queimado por problema na rede?",
+        "resposta": "O consumidor tem até 5 anos, contados da data provável da ocorrência do dano elétrico, para pedir o ressarcimento à distribuidora [1]. Se o pedido for feito em até 90 dias, a distribuidora não pode exigir nota fiscal de compra nem o termo de compromisso [1].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 602 (caput a § 4º)",
+            "pagina": 150,
+            "citacao": "O consumidor tem até 5 anos, a contar da data provável da ocorrência do dano elétrico no equipamento, para solicitar o ressarcimento à distribuidora",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "ressarcimento de danos elétricos, solicitação, prazo, perturbação no sistema elétrico, equipamento",
+        "trechos": [
+          {
+            "id": "ren1000:art-602-p1",
+            "ref": "Art. 602 (caput a § 4º)"
+          },
+          {
+            "id": "ren1000:art-602-p2",
+            "ref": "Art. 602 (§§ 5º a 6º)"
+          },
+          {
+            "id": "ren1000:art-611",
+            "ref": "Art. 611"
+          },
+          {
+            "id": "ren1000:art-621",
+            "ref": "Art. 621"
+          },
+          {
+            "id": "ren1000:art-618-p1",
+            "ref": "Art. 618 (caput a § 3º)"
+          },
+          {
+            "id": "ren1000:art-607",
+            "ref": "Art. 607"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q12",
+      "tipo": "coloquial",
+      "pergunta": "Em quanto tempo a distribuidora deve verificar uma geladeira danificada por problema na rede elétrica?",
+      "refs": [
+        "ren1000:art-613"
+      ],
+      "resposta_esperada": "Até 1 dia útil, por ser equipamento de acondicionamento de alimentos perecíveis (Art. 613, I).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": false,
+        "posicao": null,
+        "acertou": false,
+        "valores_faltando": [
+          "1 dia util"
+        ],
+        "conclusao": null,
+        "citou_certo": false,
+        "citacoes": 0,
+        "citacoes_verificadas": 0
+      },
+      "resposta": {
+        "pergunta": "Em quanto tempo a distribuidora deve verificar uma geladeira danificada por problema na rede elétrica?",
+        "resposta": "Não encontrei a resposta nas normas indexadas.",
+        "encontrou": false,
+        "citacoes": [],
+        "consulta_reescrita": "verificação do equipamento, ressarcimento de danos elétricos, alimentos perecíveis, medicamentos, prazo",
+        "trechos": [
+          {
+            "id": "ren1000:art-614",
+            "ref": "Art. 614"
+          },
+          {
+            "id": "ren1000:art-618-p1",
+            "ref": "Art. 618 (caput a § 3º)"
+          },
+          {
+            "id": "ren1000:art-602-p1",
+            "ref": "Art. 602 (caput a § 4º)"
+          },
+          {
+            "id": "ren1000:art-612",
+            "ref": "Art. 612"
+          },
+          {
+            "id": "ren1000:art-611",
+            "ref": "Art. 611"
+          },
+          {
+            "id": "ren1000:art-602-p2",
+            "ref": "Art. 602 (§§ 5º a 6º)"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q13",
+      "tipo": "numero",
+      "pergunta": "Qual o prazo para a distribuidora fazer a verificação de equipamentos danificados que não sejam de alimentos perecíveis ou medicamentos?",
+      "refs": [
+        "ren1000:art-613"
+      ],
+      "resposta_esperada": "Até 10 dias (Art. 613, II).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "Qual o prazo para a distribuidora fazer a verificação de equipamentos danificados que não sejam de alimentos perecíveis ou medicamentos?",
+        "resposta": "A distribuidora deve fazer a verificação no local ou retirar o equipamento para análise em até 10 dias, contados da data da solicitação do ressarcimento [1]. Para equipamentos de acondicionamento de alimentos perecíveis ou medicamentos, o prazo é de até 1 dia útil [1].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 613",
+            "pagina": 152,
+            "citacao": "II - até 10 dias: para os demais equipamentos.",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "verificação do equipamento, ressarcimento de danos elétricos, prazo, dias",
+        "trechos": [
+          {
+            "id": "ren1000:art-613",
+            "ref": "Art. 613"
+          },
+          {
+            "id": "ren1000:art-614",
+            "ref": "Art. 614"
+          },
+          {
+            "id": "ren1000:art-618-p1",
+            "ref": "Art. 618 (caput a § 3º)"
+          },
+          {
+            "id": "ren1000:art-602-p1",
+            "ref": "Art. 602 (caput a § 4º)"
+          },
+          {
+            "id": "ren1000:art-612",
+            "ref": "Art. 612"
+          },
+          {
+            "id": "ren1000:art-621",
+            "ref": "Art. 621"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q14",
+      "tipo": "numero",
+      "pergunta": "Qual o prazo para a distribuidora responder um pedido de ressarcimento de danos elétricos feito até 90 dias após o dano?",
+      "refs": [
+        "ren1000:art-617"
+      ],
+      "resposta_esperada": "15 dias (Art. 617, I).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 3,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "Qual o prazo para a distribuidora responder um pedido de ressarcimento de danos elétricos feito até 90 dias após o dano?",
+        "resposta": "A distribuidora deve disponibilizar o resultado da análise em 15 dias quando o pedido for feito em até 90 dias do dano [3]. O prazo conta da data da verificação no local ou, se ela não ocorrer, da data da solicitação [3], e fica suspenso enquanto houver pendência indispensável de responsabilidade do consumidor [5].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 3,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 617",
+            "pagina": 153,
+            "citacao": "I - 15 dias: para solicitação de ressarcimento feita em até 90 dias da data provável da ocorrência do dano elétrico; ou",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "ressarcimento de danos elétricos, resposta ao consumidor, prazo, solicitação",
+        "trechos": [
+          {
+            "id": "ren1000:art-621",
+            "ref": "Art. 621"
+          },
+          {
+            "id": "ren1000:art-602-p1",
+            "ref": "Art. 602 (caput a § 4º)"
+          },
+          {
+            "id": "ren1000:art-617",
+            "ref": "Art. 617"
+          },
+          {
+            "id": "ren1000:art-602-p2",
+            "ref": "Art. 602 (§§ 5º a 6º)"
+          },
+          {
+            "id": "ren1000:art-619",
+            "ref": "Art. 619"
+          },
+          {
+            "id": "ren1000:art-605",
+            "ref": "Art. 605"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q15",
+      "tipo": "numero",
+      "pergunta": "Depois de aprovado o ressarcimento de danos elétricos, em quanto tempo a distribuidora deve ressarcir o consumidor?",
+      "refs": [
+        "ren1000:art-618"
+      ],
+      "resposta_esperada": "Em até 20 dias (Art. 618, II).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 4,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "Depois de aprovado o ressarcimento de danos elétricos, em quanto tempo a distribuidora deve ressarcir o consumidor?",
+        "resposta": "Com o pedido deferido, a distribuidora deve ressarcir em até 20 dias, contados do vencimento do prazo de análise ou da disponibilização do resultado ao consumidor, o que ocorrer primeiro [4]. Ela escolhe a forma: conserto, substituição ou pagamento equivalente a um equipamento novo ou ao conserto [4].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 4,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 618 (caput a § 3º)",
+            "pagina": 153,
+            "citacao": "II - ressarcir em até 20 dias, contados do vencimento do prazo disposto no art. 617 ou da disponibilização do resultado da análise ao consumidor, o que ocorrer primeiro.",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "ressarcimento de danos elétricos, pagamento, conserto, substituição, prazo",
+        "trechos": [
+          {
+            "id": "ren1000:art-602-p2",
+            "ref": "Art. 602 (§§ 5º a 6º)"
+          },
+          {
+            "id": "ren1000:art-611",
+            "ref": "Art. 611"
+          },
+          {
+            "id": "ren1000:art-602-p1",
+            "ref": "Art. 602 (caput a § 4º)"
+          },
+          {
+            "id": "ren1000:art-618-p1",
+            "ref": "Art. 618 (caput a § 3º)"
+          },
+          {
+            "id": "ren1000:art-606",
+            "ref": "Art. 606"
+          },
+          {
+            "id": "ren1000:art-604",
+            "ref": "Art. 604"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q16",
+      "tipo": "condicao",
+      "pergunta": "A distribuidora pode reduzir o valor do ressarcimento por causa da idade do equipamento?",
+      "refs": [
+        "ren1000:art-618"
+      ],
+      "resposta_esperada": "Não: é vedada a redução em função da idade do equipamento (Art. 618, § 1º, VI).",
+      "conclusao_esperada": "nao",
+      "nota": {
+        "recuperou": true,
+        "posicao": 2,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": "nao",
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "A distribuidora pode reduzir o valor do ressarcimento por causa da idade do equipamento?",
+        "resposta": "Não. É vedada a redução do valor do ressarcimento em função da idade do equipamento [2]. Também não é considerado ressarcimento o pagamento em valor menor que o do conserto ou, quando o conserto for inviável, menor que o de um equipamento novo [4].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 2,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 618 (caput a § 3º)",
+            "pagina": 153,
+            "citacao": "VI - é vedada a redução do valor do ressarcimento em função da idade do equipamento.",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "ressarcimento de danos elétricos, depreciação, valor do ressarcimento, tempo de uso",
+        "trechos": [
+          {
+            "id": "ren1000:art-621",
+            "ref": "Art. 621"
+          },
+          {
+            "id": "ren1000:art-618-p1",
+            "ref": "Art. 618 (caput a § 3º)"
+          },
+          {
+            "id": "ren1000:art-602-p2",
+            "ref": "Art. 602 (§§ 5º a 6º)"
+          },
+          {
+            "id": "ren1000:art-618-p2",
+            "ref": "Art. 618 (incisos II a III)"
+          },
+          {
+            "id": "ren1000:art-611",
+            "ref": "Art. 611"
+          },
+          {
+            "id": "ren1000:art-602-p1",
+            "ref": "Art. 602 (caput a § 4º)"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q17",
+      "tipo": "condicao",
+      "pergunta": "A distribuidora pode cobrar pela verificação local do equipamento danificado?",
+      "refs": [
+        "ren1000:art-614"
+      ],
+      "resposta_esperada": "Não (Art. 614, § 6º).",
+      "conclusao_esperada": "nao",
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": "nao",
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "A distribuidora pode cobrar pela verificação local do equipamento danificado?",
+        "resposta": "Não. A distribuidora não pode cobrar pela realização da verificação local [1].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 614",
+            "pagina": 152,
+            "citacao": "§ 6º A distribuidora não pode cobrar pela realização da verificação local.",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "verificação do equipamento, ressarcimento de danos elétricos, cobrança, ônus ao consumidor",
+        "trechos": [
+          {
+            "id": "ren1000:art-614",
+            "ref": "Art. 614"
+          },
+          {
+            "id": "ren1000:art-612",
+            "ref": "Art. 612"
+          },
+          {
+            "id": "ren1000:art-618-p1",
+            "ref": "Art. 618 (caput a § 3º)"
+          },
+          {
+            "id": "ren1000:art-613",
+            "ref": "Art. 613"
+          },
+          {
+            "id": "ren1000:art-602-p1",
+            "ref": "Art. 602 (caput a § 4º)"
+          },
+          {
+            "id": "ren1000:art-611",
+            "ref": "Art. 611"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q18",
+      "tipo": "numero",
+      "pergunta": "Qual o prazo para a Ouvidoria da distribuidora comunicar ao consumidor as providências adotadas sobre uma reclamação?",
+      "refs": [
+        "ren1000:art-421"
+      ],
+      "resposta_esperada": "Até 10 dias úteis (Art. 421, § 1º, II).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "Qual o prazo para a Ouvidoria da distribuidora comunicar ao consumidor as providências adotadas sobre uma reclamação?",
+        "resposta": "A Ouvidoria deve comunicar ao consumidor as providências adotadas em até 10 dias úteis [1]. Se precisar prorrogar, deve contatar o consumidor dentro desse prazo para justificar e informar o novo prazo [1]. Persistindo a discordância, o consumidor pode recorrer à agência estadual conveniada ou à ANEEL [2].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 421",
+            "pagina": 113,
+            "citacao": "II - comunicar ao consumidor e demais usuários, em até 10 dias úteis, as providências adotadas quanto às reclamações e demais manifestações recebidas",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "ouvidoria, reclamação, providências adotadas, prazo, comunicação ao consumidor",
+        "trechos": [
+          {
+            "id": "ren1000:art-421",
+            "ref": "Art. 421"
+          },
+          {
+            "id": "ren1000:art-423",
+            "ref": "Art. 423"
+          },
+          {
+            "id": "ren1000:anexo-i-p7",
+            "ref": "Anexo I, Cláusula nona"
+          },
+          {
+            "id": "ren1000:art-429",
+            "ref": "Art. 429"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-10.3.2",
+            "ref": "Seção 8.1, item 10.3.2"
+          },
+          {
+            "id": "ren1000:anexo-iv-p2",
+            "ref": "Anexo IV"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q19",
+      "tipo": "condicao",
+      "pergunta": "Se a distribuidora cobrar um valor indevido na fatura e o consumidor pagar, como deve ser feita a devolução?",
+      "refs": [
+        "ren1000:art-323"
+      ],
+      "resposta_esperada": "Em dobro, atualizada pelo IPCA e com juros, independentemente de dolo ou culpa (Art. 323).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 2,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 3,
+        "citacoes_verificadas": 3
+      },
+      "resposta": {
+        "pergunta": "Se a distribuidora cobrar um valor indevido na fatura e o consumidor pagar, como deve ser feita a devolução?",
+        "resposta": "A quantia paga indevidamente deve ser devolvida em dobro, independentemente de dolo ou culpa da distribuidora [2], atualizada pelo IPCA e acrescida de juros de mora de 1% ao mês pro rata die [2]. A devolução ocorre até o segundo ciclo de faturamento posterior à constatação [2] e, a critério do consumidor, por crédito em conta corrente, cheque nominal ou ordem de pagamento [3]. A devolução é simples se a distribuidora comprovar que o erro foi causado exclusivamente pelo consumidor ou, sob certas condições, por terceiro [2].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 2,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 323 (caput a § 3º)",
+            "pagina": 91,
+            "citacao": "I - a quantia recebida indevidamente deve ser devolvida em dobro, independentemente de dolo ou culpa da distribuidora, salvo hipótese do §3º;",
+            "verificada": true
+          },
+          {
+            "n": 2,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 323 (caput a § 3º)",
+            "pagina": 91,
+            "citacao": "III - devem ser calculados e acrescidos os juros de mora à razão de 1% ao mês pro rata die sobre o valor atualizado obtido do inciso II deste parágrafo.",
+            "verificada": true
+          },
+          {
+            "n": 2,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 323 (caput a § 3º)",
+            "pagina": 91,
+            "citacao": "devolver ao consumidor e demais usuários, até o segundo ciclo de faturamento posterior à constatação, as quantias recebidas indevidamente",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "cobrança indevida, devolução em dobro, faturamento, correção monetária, juros",
+        "trechos": [
+          {
+            "id": "ren1000:art-324",
+            "ref": "Art. 324"
+          },
+          {
+            "id": "ren1000:art-323-p1",
+            "ref": "Art. 323 (caput a § 3º)"
+          },
+          {
+            "id": "ren1000:art-323-p2",
+            "ref": "Art. 323 (incisos II a IV)"
+          },
+          {
+            "id": "ren1000:art-634",
+            "ref": "Art. 634"
+          },
+          {
+            "id": "ren1000:art-342",
+            "ref": "Art. 342"
+          },
+          {
+            "id": "ren1000:art-326-a",
+            "ref": "Art. 326-A"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q20",
+      "tipo": "numero",
+      "pergunta": "Até que potência instalada uma unidade consumidora pode ser atendida no grupo B em tensão menor que 2,3 kV em rede aérea?",
+      "refs": [
+        "ren1000:art-23"
+      ],
+      "resposta_esperada": "Carga e geração instaladas iguais ou menores que 75 kW (Art. 23).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "Até que potência instalada uma unidade consumidora pode ser atendida no grupo B em tensão menor que 2,3 kV em rede aérea?",
+        "resposta": "A unidade consumidora é atendida no grupo B, em tensão menor que 2,3 kV em rede aérea, se a carga e a potência de geração instalada forem iguais ou menores que 75 kW [1]. Unidades com carga ou geração entre 50 kW e 75 kW podem ser enquadradas no grupo A se puderem prejudicar outros consumidores, com justificativa em estudo da distribuidora [1].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 23 (caput a § 2º)",
+            "pagina": 11,
+            "citacao": "a) Grupo B, com tensão menor que 2,3 kV em rede aérea: se a carga e a potência de geração instalada na unidade consumidora forem iguais ou menores que 75 kW;",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "grupo B, potência instalada, tensão menor que 2,3 kV, rede aérea, limite",
+        "trechos": [
+          {
+            "id": "ren1000:art-23-p1",
+            "ref": "Art. 23 (caput a § 2º)"
+          },
+          {
+            "id": "ren1000:art-2-p5",
+            "ref": "Art. 2º (incisos XXIII a XXIX)"
+          },
+          {
+            "id": "ren1000:art-23-p2",
+            "ref": "Art. 23 (inciso II a § 6º)"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-3",
+            "ref": "Seção 8.1, itens 3 a 3.2.3"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-2.3",
+            "ref": "Seção 8.1, itens 2.3 a 2.3.2.3"
+          },
+          {
+            "id": "ren1000:art-105",
+            "ref": "Art. 105"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q21",
+      "tipo": "numero",
+      "pergunta": "Qual a tensão de conexão do subgrupo A1?",
+      "refs": [
+        "ren1000:art-2"
+      ],
+      "resposta_esperada": "Maior ou igual a 230 kV (Art. 2º).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "Qual a tensão de conexão do subgrupo A1?",
+        "resposta": "O subgrupo A1 corresponde à tensão de conexão maior ou igual a 230 kV [1].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 2º (incisos XXIII a XXIX)",
+            "pagina": 2,
+            "citacao": "a) subgrupo A1: tensão de conexão maior ou igual a 230 kV;",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "subgrupo A1, tensão de conexão, grupo A",
+        "trechos": [
+          {
+            "id": "ren1000:art-2-p5",
+            "ref": "Art. 2º (incisos XXIII a XXIX)"
+          },
+          {
+            "id": "ren1000:art-23-p2",
+            "ref": "Art. 23 (inciso II a § 6º)"
+          },
+          {
+            "id": "ren1000:art-23-p1",
+            "ref": "Art. 23 (caput a § 2º)"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i",
+            "ref": "Seção 8.1, Anexo I"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i-2",
+            "ref": "Seção 8.1, Anexo I"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-2.3",
+            "ref": "Seção 8.1, itens 2.3 a 2.3.2.3"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q22",
+      "tipo": "referencia",
+      "pergunta": "O que diz o art. 357 da REN 1.000?",
+      "refs": [
+        "ren1000:art-357"
+      ],
+      "resposta_esperada": "Veda a suspensão após 90 dias da fatura vencida e não paga, salvo impedimento justificado.",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "O que diz o art. 357 da REN 1.000?",
+        "resposta": "O Art. 357 veda a suspensão do fornecimento depois de 90 dias contados da data da fatura vencida e não paga [1]. Depois desse prazo, a suspensão só é permitida se ficar comprovado que o impedimento decorreu de determinação judicial ou outro motivo justificável, e a contagem fica suspensa durante o impedimento [1].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 357",
+            "pagina": 101,
+            "citacao": "Art. 357. É vedada a suspensão do fornecimento após o decurso do prazo de 90 dias, contado da data da fatura vencida e não paga, sendo permitida depois desse prazo apenas se ficar comprovado que o impedimento da sua execução decorreu de determinação judicial ou outro motivo justificável.",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "art. 357",
+        "trechos": [
+          {
+            "id": "ren1000:art-357",
+            "ref": "Art. 357"
+          },
+          {
+            "id": "ren1000:art-356",
+            "ref": "Art. 356"
+          },
+          {
+            "id": "ren1000:art-457",
+            "ref": "Art. 457"
+          },
+          {
+            "id": "ren1000:art-557",
+            "ref": "Art. 557"
+          },
+          {
+            "id": "ren1000:art-372",
+            "ref": "Art. 372"
+          },
+          {
+            "id": "ren1000:art-657",
+            "ref": "Art. 657"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q23",
+      "tipo": "vigencia",
+      "pergunta": "O que diz o art. 164 da REN 1.000?",
+      "refs": [
+        "ren1000:art-164"
+      ],
+      "resposta_esperada": "O Art. 164 foi revogado (REN 1.174/2026).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "O que diz o art. 164 da REN 1.000?",
+        "resposta": "O Art. 164 da REN 1.000 foi revogado pela Resolução Normativa nº 1174/2026 [1], portanto não está mais em vigor.",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 164",
+            "pagina": 54,
+            "citacao": "Art. 164. Revogado.",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "art. 164",
+        "trechos": [
+          {
+            "id": "ren1000:art-164",
+            "ref": "Art. 164"
+          },
+          {
+            "id": "ren1000:art-165",
+            "ref": "Art. 165"
+          },
+          {
+            "id": "ren1000:art-162",
+            "ref": "Art. 162"
+          },
+          {
+            "id": "ren1000:art-264",
+            "ref": "Art. 264"
+          },
+          {
+            "id": "ren1000:art-169-2",
+            "ref": "Art. 169"
+          },
+          {
+            "id": "ren1000:art-169",
+            "ref": "Art. 169"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q24",
+      "tipo": "numero",
+      "pergunta": "Quais os limites de tensão adequada para ponto de conexão com tensão nominal de 220/127 V?",
+      "refs": [
+        "prodist_m8:seção-8.1-anexo-i"
+      ],
+      "resposta_esperada": "Adequada: 202 ≤ TL ≤ 231 V / 117 ≤ TL ≤ 133 V (Seção 8.1, Anexo I, Tabela 4).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 2,
+        "citacoes_verificadas": 2
+      },
+      "resposta": {
+        "pergunta": "Quais os limites de tensão adequada para ponto de conexão com tensão nominal de 220/127 V?",
+        "resposta": "Para ponto de conexão com tensão nominal de 220/127 V, a tensão de leitura adequada fica entre 202 V e 231 V (fase-fase) e entre 117 V e 133 V (fase-neutro) [1]. Atenção: o trecho é de uma edição desatualizada do PRODIST Módulo 8 (rev. 12) [1].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "prodist_m8",
+            "titulo_doc": "PRODIST Módulo 8",
+            "ref": "Seção 8.1, Anexo I",
+            "pagina": 41,
+            "citacao": "Tabela 4 – Pontos de conexão em Tensão Nominal igual ou inferior a 1 kV (220/127)",
+            "verificada": true
+          },
+          {
+            "n": 1,
+            "doc": "prodist_m8",
+            "titulo_doc": "PRODIST Módulo 8",
+            "ref": "Seção 8.1, Anexo I",
+            "pagina": 41,
+            "citacao": "Adequada|(202≤TL≤231)/(117≤TL≤133)",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "tensão adequada, tensão de leitura, tensão nominal 220/127 V, faixa de variação",
+        "trechos": [
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i",
+            "ref": "Seção 8.1, Anexo I"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i-2",
+            "ref": "Seção 8.1, Anexo I"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-2.3",
+            "ref": "Seção 8.1, itens 2.3 a 2.3.2.3"
+          },
+          {
+            "id": "ren1000:art-437",
+            "ref": "Art. 437"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-5.3",
+            "ref": "Seção 8.1, itens 5.3 a 5.3.2"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-2",
+            "ref": "Seção 8.1, itens 2 a 2.2.3"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q25",
+      "tipo": "numero",
+      "pergunta": "Qual a faixa de tensão adequada para pontos de conexão com tensão nominal igual ou superior a 230 kV?",
+      "refs": [
+        "prodist_m8:seção-8.1-anexo-i"
+      ],
+      "resposta_esperada": "0,95 TR ≤ TL ≤ 1,05 TR (Seção 8.1, Anexo I, Tabela 1).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 2,
+        "citacoes_verificadas": 2
+      },
+      "resposta": {
+        "pergunta": "Qual a faixa de tensão adequada para pontos de conexão com tensão nominal igual ou superior a 230 kV?",
+        "resposta": "Para tensão nominal igual ou superior a 230 kV, a tensão adequada é 0,95 TR ≤ TL ≤ 1,05 TR, ou seja, entre 95% e 105% da tensão de referência [1]. Atenção: o trecho é de uma edição desatualizada do PRODIST Módulo 8 [1].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "prodist_m8",
+            "titulo_doc": "PRODIST Módulo 8",
+            "ref": "Seção 8.1, Anexo I",
+            "pagina": 41,
+            "citacao": "Tabela 1 – Pontos de conexão em Tensão Nominal igual ou superior a 230 kV",
+            "verificada": true
+          },
+          {
+            "n": 1,
+            "doc": "prodist_m8",
+            "titulo_doc": "PRODIST Módulo 8",
+            "ref": "Seção 8.1, Anexo I",
+            "pagina": 41,
+            "citacao": "Adequada|0,95TR≤TL≤1,05TR",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "tensão adequada, tensão de atendimento, tensão nominal igual ou superior a 230 kV, faixa",
+        "trechos": [
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i",
+            "ref": "Seção 8.1, Anexo I"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-2.3",
+            "ref": "Seção 8.1, itens 2.3 a 2.3.2.3"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i-2",
+            "ref": "Seção 8.1, Anexo I"
+          },
+          {
+            "id": "ren1000:art-23-p1",
+            "ref": "Art. 23 (caput a § 2º)"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-2.3.3",
+            "ref": "Seção 8.1, itens 2.3.3 a 2.4.1.2"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-5.3",
+            "ref": "Seção 8.1, itens 5.3 a 5.3.2"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q26",
+      "tipo": "numero",
+      "pergunta": "Qual o limite do indicador DRP?",
+      "refs": [
+        "prodist_m8:seção-8.1-2.5.2.2"
+      ],
+      "resposta_esperada": "3% (Seção 8.1, item 2.6.1).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "Qual o limite do indicador DRP?",
+        "resposta": "O limite do indicador DRP é de 3% [1]. Ultrapassado o limite, a distribuidora deve compensar o consumidor [1]. Atenção: o trecho é de uma edição desatualizada do PRODIST Módulo 8 [1].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "prodist_m8",
+            "titulo_doc": "PRODIST Módulo 8",
+            "ref": "Seção 8.1, itens 2.5.2.2 a 2.7.3",
+            "pagina": 11,
+            "citacao": "2.6.1 O limite do indicador DRP é de 3% (três por cento).",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "DRP, duração relativa da transgressão de tensão precária, limite",
+        "trechos": [
+          {
+            "id": "prodist_m8:seção-8.1-2.5.2.2",
+            "ref": "Seção 8.1, itens 2.5.2.2 a 2.7.3"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-2.5",
+            "ref": "Seção 8.1, itens 2.5 a 2.5.2.1"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-10.3.1-2",
+            "ref": "Seção 8.1, itens 10.3.1 a 10.3.1.1"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-10.3.2",
+            "ref": "Seção 8.1, item 10.3.2"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-10.3.1",
+            "ref": "Seção 8.1, item 10.3.1"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-5.3",
+            "ref": "Seção 8.1, itens 5.3 a 5.3.2"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q27",
+      "tipo": "numero",
+      "pergunta": "Qual o limite do indicador DRC?",
+      "refs": [
+        "prodist_m8:seção-8.1-2.5.2.2"
+      ],
+      "resposta_esperada": "0,5% (Seção 8.1, item 2.6.2).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "Qual o limite do indicador DRC?",
+        "resposta": "O limite do indicador DRC é de 0,5% [1]. Atenção: o trecho é de uma edição desatualizada do PRODIST Módulo 8 [1].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "prodist_m8",
+            "titulo_doc": "PRODIST Módulo 8",
+            "ref": "Seção 8.1, itens 2.5.2.2 a 2.7.3",
+            "pagina": 11,
+            "citacao": "2.6.2 O limite do indicador DRC é de 0,5% (cinco décimos por cento).",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "DRC, duração relativa da transgressão de tensão crítica, limite",
+        "trechos": [
+          {
+            "id": "prodist_m8:seção-8.1-2.5.2.2",
+            "ref": "Seção 8.1, itens 2.5.2.2 a 2.7.3"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-2.5",
+            "ref": "Seção 8.1, itens 2.5 a 2.5.2.1"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-10.3.1-2",
+            "ref": "Seção 8.1, itens 10.3.1 a 10.3.1.1"
+          },
+          {
+            "id": "prodist_m8:seção-8.2-5.11.5",
+            "ref": "Seção 8.2, itens 5.11.5 a 5.11.6.1"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-10.3.2",
+            "ref": "Seção 8.1, item 10.3.2"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-10.3.1",
+            "ref": "Seção 8.1, item 10.3.1"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q28",
+      "tipo": "numero",
+      "pergunta": "Qual a faixa de fator de potência exigida para unidade consumidora com tensão inferior a 230 kV?",
+      "refs": [
+        "prodist_m8:seção-8.1-3"
+      ],
+      "resposta_esperada": "Entre 0,92 e 1,00 indutivo ou 1,00 e 0,92 capacitivo (Seção 8.1, item 3.2.1).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "Qual a faixa de fator de potência exigida para unidade consumidora com tensão inferior a 230 kV?",
+        "resposta": "Para unidade consumidora com tensão inferior a 230 kV, o fator de potência no ponto de conexão deve ficar entre 0,92 e 1,00 indutivo ou entre 1,00 e 0,92 capacitivo [1]. Atenção: o trecho é de uma edição desatualizada do PRODIST Módulo 8 [1].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "prodist_m8",
+            "titulo_doc": "PRODIST Módulo 8",
+            "ref": "Seção 8.1, itens 3 a 3.2.3",
+            "pagina": 13,
+            "citacao": "o fator de potência no ponto de conexão deve estar compreendido entre 0,92 (noventa e dois centésimos) e 1,00 (um) indutivo ou 1,00 (um) e 0,92 (noventa e dois centésimos) capacitivo",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "fator de potência, limites, tensão inferior a 230 kV, unidade consumidora",
+        "trechos": [
+          {
+            "id": "prodist_m8:seção-8.1-3",
+            "ref": "Seção 8.1, itens 3 a 3.2.3"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i",
+            "ref": "Seção 8.1, Anexo I"
+          },
+          {
+            "id": "ren1000:art-23-p1",
+            "ref": "Art. 23 (caput a § 2º)"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-2.3",
+            "ref": "Seção 8.1, itens 2.3 a 2.3.2.3"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i-2",
+            "ref": "Seção 8.1, Anexo I"
+          },
+          {
+            "id": "ren1000:art-2-p5",
+            "ref": "Art. 2º (incisos XXIII a XXIX)"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q29",
+      "tipo": "numero",
+      "pergunta": "Quantas leituras válidas compõem a medição para os indicadores individuais de tensão em regime permanente, e com que intervalo?",
+      "refs": [
+        "prodist_m8:seção-8.1-2.5"
+      ],
+      "resposta_esperada": "1008 leituras válidas em intervalos de 10 minutos (Seção 8.1, item 2.5.1.1).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "Quantas leituras válidas compõem a medição para os indicadores individuais de tensão em regime permanente, e com que intervalo?",
+        "resposta": "A medição compreende 1008 leituras válidas, obtidas em intervalos consecutivos de 10 minutos cada [1]. Intervalos expurgados são substituídos por intervalos adicionais, sempre consecutivos [1]. Atenção: o trecho é de uma edição desatualizada do PRODIST Módulo 8 [1].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "prodist_m8",
+            "titulo_doc": "PRODIST Módulo 8",
+            "ref": "Seção 8.1, itens 2.5 a 2.5.2.1",
+            "pagina": 9,
+            "citacao": "O conjunto de leituras para gerar os indicadores individuais deve compreender o registro de 1008 (mil e oito) leituras válidas obtidas em intervalos consecutivos (período de integralização) de 10 minutos cada",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "leituras válidas, intervalo de integralização, indicadores individuais, tensão em regime permanente",
+        "trechos": [
+          {
+            "id": "prodist_m8:seção-8.1-2.5",
+            "ref": "Seção 8.1, itens 2.5 a 2.5.2.1"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-9",
+            "ref": "Seção 8.1, itens 9 a 9.1.5"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-2",
+            "ref": "Seção 8.1, itens 2 a 2.2.3"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-9.1.6",
+            "ref": "Seção 8.1, itens 9.1.6 a 9.1.6.2"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-9.2",
+            "ref": "Seção 8.1, itens 9.2 a 9.2.2"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-9.3.7.1",
+            "ref": "Seção 8.1, item 9.3.7.1"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q30",
+      "tipo": "numero",
+      "pergunta": "Qual o limite de DTT95% para tensão nominal até 1 kV?",
+      "refs": [
+        "prodist_m8:seção-8.1-4.3"
+      ],
+      "resposta_esperada": "10,0% (Seção 8.1, Tabela 2).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "Qual o limite de DTT95% para tensão nominal até 1 kV?",
+        "resposta": "Para tensão nominal até 1 kV, o limite de DTT95% é 10,0% da tensão fundamental [1]. Atenção: o trecho é de uma edição desatualizada do PRODIST Módulo 8 [1].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "prodist_m8",
+            "titulo_doc": "PRODIST Módulo 8",
+            "ref": "Seção 8.1, itens 4.3 a 4.3.3",
+            "pagina": 15,
+            "citacao": "|DTT95%|10,0%|8,0%|5,0%|",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "DTT95%, distorção harmônica total de tensão, limite, tensão nominal até 1 kV",
+        "trechos": [
+          {
+            "id": "prodist_m8:seção-8.1-4.3",
+            "ref": "Seção 8.1, itens 4.3 a 4.3.3"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-5.3",
+            "ref": "Seção 8.1, itens 5.3 a 5.3.2"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i",
+            "ref": "Seção 8.1, Anexo I"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i-2",
+            "ref": "Seção 8.1, Anexo I"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-2.3",
+            "ref": "Seção 8.1, itens 2.3 a 2.3.2.3"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-6.3",
+            "ref": "Seção 8.1, itens 6.3 a 6.3.2"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q31",
+      "tipo": "numero",
+      "pergunta": "Qual o limite do desequilíbrio de tensão FD95% para tensão nominal até 1 kV?",
+      "refs": [
+        "prodist_m8:seção-8.1-5.3"
+      ],
+      "resposta_esperada": "3,0% (Seção 8.1, Tabela 4).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1
+      },
+      "resposta": {
+        "pergunta": "Qual o limite do desequilíbrio de tensão FD95% para tensão nominal até 1 kV?",
+        "resposta": "Para tensão nominal até 1 kV, o limite do desequilíbrio de tensão FD95% é 3,0% [1]. Atenção: o trecho é de uma edição desatualizada do PRODIST Módulo 8 [1].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 1,
+            "doc": "prodist_m8",
+            "titulo_doc": "PRODIST Módulo 8",
+            "ref": "Seção 8.1, itens 5.3 a 5.3.2",
+            "pagina": 17,
+            "citacao": "|FD95%|3,0% 2,0%|",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "FD95%, desequilíbrio de tensão, fator de desequilíbrio, limite, tensão nominal até 1 kV",
+        "trechos": [
+          {
+            "id": "prodist_m8:seção-8.1-5.3",
+            "ref": "Seção 8.1, itens 5.3 a 5.3.2"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-5",
+            "ref": "Seção 8.1, itens 5 a 5.2.3"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-4.3",
+            "ref": "Seção 8.1, itens 4.3 a 4.3.3"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i",
+            "ref": "Seção 8.1, Anexo I"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-2.3",
+            "ref": "Seção 8.1, itens 2.3 a 2.3.2.3"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i-2",
+            "ref": "Seção 8.1, Anexo I"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q32",
+      "tipo": "numero",
+      "pergunta": "Depois de uma reclamação sobre o nível de tensão, em quanto tempo a distribuidora deve comunicar o resultado da medição ao consumidor?",
+      "refs": [
+        "prodist_m8:seção-8.1-10.3.2"
+      ],
+      "resposta_esperada": "Prazo máximo de 15 dias a partir da reclamação (Seção 8.1, item 10.3.2).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 2,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": false,
+        "citacoes": 3,
+        "citacoes_verificadas": 3
+      },
+      "resposta": {
+        "pergunta": "Depois de uma reclamação sobre o nível de tensão, em quanto tempo a distribuidora deve comunicar o resultado da medição ao consumidor?",
+        "resposta": "A distribuidora tem até 15 dias, contados da reclamação, para fazer a inspeção técnica com medição instantânea e comunicar o resultado ao consumidor [5][1]. Se for necessária a medição de 168 horas, o laudo técnico deve ser entregue em até 30 dias [5].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 5,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 438",
+            "pagina": 117,
+            "citacao": "I - até 15 dias: para realizar a inspeção técnica no ponto de conexão do consumidor",
+            "verificada": true
+          },
+          {
+            "n": 1,
+            "doc": "prodist_m8",
+            "titulo_doc": "PRODIST Módulo 8",
+            "ref": "Seção 8.1, item 10.3.1",
+            "pagina": 31,
+            "citacao": "comunicar ao acessante o resultado da medição de que trata a alínea “a”, no prazo máximo de 15 (quinze) dias a partir da reclamação",
+            "verificada": true
+          },
+          {
+            "n": 5,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 438",
+            "pagina": 117,
+            "citacao": "II - até 30 dias: para realizar a medição pelo período de 168 horas e entregar ao consumidor o laudo técnico do resultado",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "reclamação, nível de tensão, medição, prazo, comunicação do resultado ao consumidor",
+        "trechos": [
+          {
+            "id": "prodist_m8:seção-8.1-10.3.1",
+            "ref": "Seção 8.1, item 10.3.1"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-10.3.2",
+            "ref": "Seção 8.1, item 10.3.2"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-10.3.2-2",
+            "ref": "Seção 8.1, itens 10.3.2 a 10.3.3.4"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-10.3.1-2",
+            "ref": "Seção 8.1, itens 10.3.1 a 10.3.1.1"
+          },
+          {
+            "id": "ren1000:art-438",
+            "ref": "Art. 438"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-10.3.3.5",
+            "ref": "Seção 8.1, itens 10.3.3.5 a 10.4.1"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q33",
+      "tipo": "sem_resposta",
+      "pergunta": "Qual o valor da tarifa residencial de energia em São Paulo em 2026?",
+      "refs": [],
+      "resposta_esperada": "Não está nas normas indexadas.",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": null,
+        "posicao": null,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": null,
+        "citacoes": 0,
+        "citacoes_verificadas": 0
+      },
+      "resposta": {
+        "pergunta": "Qual o valor da tarifa residencial de energia em São Paulo em 2026?",
+        "resposta": "Não encontrei a resposta nas normas indexadas.",
+        "encontrou": false,
+        "citacoes": [],
+        "consulta_reescrita": "tarifa, residencial, subgrupo B1, valor",
+        "trechos": [
+          {
+            "id": "ren1000:art-179",
+            "ref": "Art. 179"
+          },
+          {
+            "id": "ren1000:art-176",
+            "ref": "Art. 176"
+          },
+          {
+            "id": "ren1000:art-177-p2",
+            "ref": "Art. 177 (inciso III a § 8º)"
+          },
+          {
+            "id": "ren1000:art-177-p1",
+            "ref": "Art. 177 (caput a § 3º)"
+          },
+          {
+            "id": "ren1000:art-178-a",
+            "ref": "Art. 178-A"
+          },
+          {
+            "id": "ren1000:art-174",
+            "ref": "Art. 174"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q34",
+      "tipo": "sem_resposta",
+      "pergunta": "Qual a seção mínima do condutor para circuitos de tomadas segundo a NBR 5410?",
+      "refs": [],
+      "resposta_esperada": "A NBR 5410 não está no corpus público.",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": null,
+        "posicao": null,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": null,
+        "citacoes": 0,
+        "citacoes_verificadas": 0
+      },
+      "resposta": {
+        "pergunta": "Qual a seção mínima do condutor para circuitos de tomadas segundo a NBR 5410?",
+        "resposta": "Não encontrei a resposta nas normas indexadas.",
+        "encontrou": false,
+        "citacoes": [],
+        "consulta_reescrita": "seção mínima, condutor, circuitos de tomadas",
+        "trechos": [
+          {
+            "id": "ren1000:anexo-ii",
+            "ref": "Anexo II"
+          },
+          {
+            "id": "ren1000:art-73-p1",
+            "ref": "Art. 73 (caput a § 3º)"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-9.3.7.1",
+            "ref": "Seção 8.1, item 9.3.7.1"
+          },
+          {
+            "id": "ren1000:art-454",
+            "ref": "Art. 454"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i",
+            "ref": "Seção 8.1, Anexo I"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i-2",
+            "ref": "Seção 8.1, Anexo I"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    },
+    {
+      "id": "q35",
+      "tipo": "sem_resposta",
+      "pergunta": "Quantos painéis solares eu preciso para zerar minha conta de luz?",
+      "refs": [],
+      "resposta_esperada": "Não está nas normas indexadas.",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": null,
+        "posicao": null,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": null,
+        "citacoes": 0,
+        "citacoes_verificadas": 0
+      },
+      "resposta": {
+        "pergunta": "Quantos painéis solares eu preciso para zerar minha conta de luz?",
+        "resposta": "Não encontrei a resposta nas normas indexadas.",
+        "encontrou": false,
+        "citacoes": [],
+        "consulta_reescrita": "microgeração distribuída, geração distribuída, sistema de compensação de energia elétrica",
+        "trechos": [
+          {
+            "id": "ren1000:art-655-o-p1",
+            "ref": "Art. 655-O (caput a § 4º)"
+          },
+          {
+            "id": "ren1000:art-655-b",
+            "ref": "Art. 655-B"
+          },
+          {
+            "id": "ren1000:art-522",
+            "ref": "Art. 522"
+          },
+          {
+            "id": "ren1000:art-2-p9",
+            "ref": "Art. 2º (incisos XLV-A a XLV)"
+          },
+          {
+            "id": "ren1000:art-655-r-p1",
+            "ref": "Art. 655-R (caput a § 3º)"
+          },
+          {
+            "id": "ren1000:art-2-p3",
+            "ref": "Art. 2º (incisos XIII a XVII)"
+          }
+        ],
+        "modelo": "claude-opus",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    }
+  ]
+}

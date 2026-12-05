@@ -1,0 +1,17 @@
+{
+  "perfil": "publico",
+  "k": 6,
+  "perguntas": {
+    "q12": {
+      "termos": "verificação do equipamento, ressarcimento de danos elétricos, alimentos perecíveis, medicamentos, prazo",
+      "trechos": [
+        "ren1000:art-614",
+        "ren1000:art-613",
+        "ren1000:art-618-p1",
+        "ren1000:art-602-p1",
+        "ren1000:art-612",
+        "ren1000:art-611"
+      ]
+    }
+  }
+}

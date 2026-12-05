@@ -1,0 +1,271 @@
+{
+  "perfil": "publico",
+  "k": 6,
+  "publico": "tecnico",
+  "perguntas": {
+    "q24": {
+      "termos": "tensão adequada, tensão de leitura, tensão nominal 220/127 V, faixa de variação",
+      "trechos": [
+        "prodist_m8:seção-8.1-anexo-i",
+        "prodist_m8:seção-8.1-anexo-i-2",
+        "prodist_m8:seção-8.1-2.3",
+        "ren1000:art-437",
+        "prodist_m8:seção-8.1-5.3",
+        "prodist_m8:seção-8.1-2"
+      ]
+    },
+    "q26": {
+      "termos": "DRP, duração relativa da transgressão de tensão precária, limite",
+      "trechos": [
+        "prodist_m8:seção-8.1-2.5.2.2",
+        "prodist_m8:seção-8.1-2.5",
+        "prodist_m8:seção-8.1-10.3.1-2",
+        "prodist_m8:seção-8.1-10.3.2",
+        "prodist_m8:seção-8.1-10.3.1",
+        "prodist_m8:seção-8.1-4.3"
+      ]
+    },
+    "q28": {
+      "termos": "fator de potência, limites, tensão inferior a 230 kV, unidade consumidora",
+      "trechos": [
+        "prodist_m8:seção-8.1-3",
+        "prodist_m8:seção-8.1-anexo-i",
+        "ren1000:art-23-p1",
+        "prodist_m8:seção-8.1-2.3",
+        "prodist_m8:seção-8.1-anexo-i-2",
+        "ren1000:art-2-p5"
+      ]
+    },
+    "q30": {
+      "termos": "DTT95%, distorção harmônica total de tensão, limite, tensão nominal até 1 kV",
+      "trechos": [
+        "prodist_m8:seção-8.1-4.3",
+        "prodist_m8:seção-8.1-5.3",
+        "prodist_m8:seção-8.1-anexo-i",
+        "prodist_m8:seção-8.1-anexo-i-2",
+        "prodist_m8:seção-8.1-2.3",
+        "prodist_m8:seção-8.1-4"
+      ]
+    },
+    "q32": {
+      "termos": "reclamação, nível de tensão, medição, prazo, comunicação do resultado ao consumidor",
+      "trechos": [
+        "prodist_m8:seção-8.1-10.3.1",
+        "prodist_m8:seção-8.1-10.3.2",
+        "prodist_m8:seção-8.1-10.3.2-2",
+        "prodist_m8:seção-8.1-10.3.1-2",
+        "ren1000:art-438",
+        "prodist_m8:seção-8.1-10.3.3.5"
+      ]
+    },
+    "q36": {
+      "termos": "redução da demanda contratada, antecedência, subgrupo A4, solicitação",
+      "trechos": [
+        "ren1000:art-155",
+        "ren1000:art-314",
+        "ren1000:art-149-p2",
+        "ren1000:art-142-p1",
+        "ren1000:art-147",
+        "ren1000:art-2-p5"
+      ]
+    },
+    "q37": {
+      "termos": "redução da demanda contratada, antecedência, demais usuários, tensão de conexão",
+      "trechos": [
+        "ren1000:art-155",
+        "prodist_m8:seção-8.2-5.6.3.5.3",
+        "ren1000:art-91",
+        "ren1000:art-23-p1",
+        "ren1000:art-149-p2",
+        "prodist_m8:seção-8.1-2.3"
+      ]
+    },
+    "q38": {
+      "termos": "redução da demanda contratada, período de 12 meses, vedação",
+      "trechos": [
+        "ren1000:art-155",
+        "ren1000:art-314",
+        "ren1000:art-149-p2",
+        "ren1000:art-147",
+        "ren1000:art-142-p1",
+        "ren1000:art-148"
+      ]
+    },
+    "q39": {
+      "termos": "ultrapassagem, demanda medida, demanda contratada, percentual",
+      "trechos": [
+        "ren1000:art-301-p2",
+        "ren1000:art-301-p1",
+        "ren1000:art-313",
+        "ren1000:art-514",
+        "ren1000:art-513",
+        "ren1000:art-294-p2"
+      ]
+    },
+    "q40": {
+      "termos": "fator de potência de referência, energia reativa excedente, demanda reativa excedente",
+      "trechos": [
+        "ren1000:art-304-p1",
+        "ren1000:art-302",
+        "ren1000:art-303",
+        "ren1000:art-304-p2",
+        "prodist_m8:seção-8.1-3",
+        "prodist_m8:seção-8.1-3.3"
+      ]
+    },
+    "q41": {
+      "termos": "modalidade tarifária horária azul, tensão de conexão maior ou igual a 69 kV, enquadramento",
+      "trechos": [
+        "ren1000:art-220",
+        "ren1000:art-23-p1",
+        "ren1000:art-213",
+        "ren1000:art-2-p5",
+        "ren1000:art-214",
+        "ren1000:art-311"
+      ]
+    },
+    "q42": {
+      "termos": "modalidade tarifária horária verde, horária azul, opção do consumidor, tensão menor que 69 kV",
+      "trechos": [
+        "ren1000:art-220",
+        "ren1000:art-213",
+        "ren1000:art-214",
+        "ren1000:art-311",
+        "ren1000:art-23-p1",
+        "ren1000:art-174"
+      ]
+    },
+    "q43": {
+      "termos": "modalidade tarifária horária branca, vedação, subclasse residencial baixa renda",
+      "trechos": [
+        "ren1000:art-219",
+        "ren1000:art-176",
+        "ren1000:art-177-p2",
+        "ren1000:art-179",
+        "ren1000:art-200-p2",
+        "ren1000:art-177-p1"
+      ]
+    },
+    "q44": {
+      "termos": "enquadramento na modalidade tarifária horária branca, prazo, unidade consumidora atendida",
+      "trechos": [
+        "ren1000:art-222",
+        "ren1000:art-223",
+        "ren1000:art-221",
+        "ren1000:art-224",
+        "ren1000:art-219",
+        "ren1000:art-212"
+      ]
+    },
+    "q45": {
+      "termos": "retorno à modalidade tarifária convencional, nova adesão à tarifa branca, prazo",
+      "trechos": [
+        "ren1000:art-223",
+        "ren1000:art-222",
+        "ren1000:art-219",
+        "ren1000:art-565",
+        "ren1000:art-221",
+        "ren1000:anexo-i-p2"
+      ]
+    },
+    "q46": {
+      "termos": "alteração da modalidade tarifária, pedido do consumidor, ciclos de faturamento, revisão tarifária",
+      "trechos": [
+        "ren1000:art-221",
+        "ren1000:art-565",
+        "ren1000:art-223",
+        "ren1000:art-224",
+        "ren1000:art-215",
+        "ren1000:art-199"
+      ]
+    },
+    "q47": {
+      "termos": "opção de faturamento com tarifa do grupo B, potência nominal dos transformadores, kVA",
+      "trechos": [
+        "ren1000:art-292",
+        "ren1000:art-304-p1",
+        "ren1000:art-220",
+        "ren1000:art-293",
+        "ren1000:art-304-p2",
+        "ren1000:art-23-p1"
+      ]
+    },
+    "q48": {
+      "termos": "opção de faturamento com tarifa do grupo B, unidade consumidora do grupo A, potência dos transformadores",
+      "trechos": [
+        "ren1000:art-292",
+        "ren1000:art-23-p1",
+        "ren1000:art-220",
+        "ren1000:art-23-p2",
+        "ren1000:art-2-p10",
+        "ren1000:art-293"
+      ]
+    },
+    "q49": {
+      "termos": "demanda contratada, valor mínimo, grupo A, kW",
+      "trechos": [
+        "ren1000:art-148",
+        "ren1000:art-23-p1",
+        "ren1000:art-149-a",
+        "ren1000:art-23-p2",
+        "ren1000:art-127-p2",
+        "ren1000:art-300"
+      ]
+    },
+    "q50": {
+      "termos": "modalidade tarifária horária branca, postos tarifários, ponta, intermediário, fora de ponta",
+      "trechos": [
+        "ren1000:art-212",
+        "ren1000:art-226",
+        "ren1000:art-214",
+        "ren1000:art-227",
+        "ren1000:art-225",
+        "ren1000:art-222"
+      ]
+    },
+    "q51": {
+      "termos": "energia reativa excedente, fator de potência capacitivo, período de 6 horas, 23h30, 6h30",
+      "trechos": [
+        "ren1000:art-304-p1",
+        "ren1000:art-304-p2",
+        "ren1000:art-303",
+        "ren1000:art-302",
+        "prodist_m8:seção-8.1-3.3",
+        "prodist_m8:seção-8.1-3"
+      ]
+    },
+    "q52": {
+      "termos": "alteração da modalidade tarifária, alteração na demanda contratada, novo enquadramento",
+      "trechos": [
+        "ren1000:art-221",
+        "ren1000:art-224",
+        "ren1000:art-223",
+        "ren1000:art-311",
+        "ren1000:art-204",
+        "ren1000:art-222"
+      ]
+    },
+    "q53": {
+      "termos": "orientação ao consumidor, impactos da tarifa branca, custo de disponibilidade",
+      "trechos": [
+        "ren1000:art-224",
+        "ren1000:art-223",
+        "ren1000:art-222",
+        "ren1000:art-290",
+        "ren1000:anexo-i-p3",
+        "ren1000:art-231"
+      ]
+    },
+    "q54": {
+      "termos": "compensação de perdas, medição no secundário do transformador, tensão menor que 69 kV",
+      "trechos": [
+        "ren1000:art-305",
+        "prodist_m8:seção-8.2-6.4",
+        "prodist_m8:seção-8.1-2.3",
+        "prodist_m8:seção-8.1-anexo-i",
+        "prodist_m8:seção-8.1-4.3",
+        "prodist_m8:seção-8.1-anexo-i-2"
+      ]
+    }
+  }
+}

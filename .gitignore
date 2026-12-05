@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.env
+# Normas da ABNT têm direitos autorais e o resumo tem dados pessoais: nunca publicar.
+data/pdf/
+data/md/
+data/chunks/
+.cache/
+data/index/
+
+# Captura do site usado como referência visual: conteúdo de terceiros.
+web/referencia_design/

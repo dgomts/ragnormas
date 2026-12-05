@@ -1,0 +1,51 @@
+{
+  "perfil": "publico",
+  "k": 6,
+  "publico": "engenheiro",
+  "perguntas": {
+    "q24": {
+      "termos": "tensão adequada, tensão de leitura, tensão nominal 220/127 V, faixa de variação",
+      "trechos": [
+        "prodist_m8:seção-8.1-anexo-i",
+        "prodist_m8:seção-8.1-anexo-i-2",
+        "prodist_m8:seção-8.1-2.3",
+        "ren1000:art-437",
+        "prodist_m8:seção-8.1-5.3",
+        "prodist_m8:seção-8.1-2"
+      ]
+    },
+    "q32": {
+      "termos": "reclamação, nível de tensão, medição, prazo, comunicação do resultado ao consumidor",
+      "trechos": [
+        "prodist_m8:seção-8.1-10.3.1",
+        "prodist_m8:seção-8.1-10.3.2",
+        "prodist_m8:seção-8.1-10.3.2-2",
+        "prodist_m8:seção-8.1-10.3.1-2",
+        "ren1000:art-438",
+        "prodist_m8:seção-8.1-10.3.3.5"
+      ]
+    },
+    "q42": {
+      "termos": "modalidade tarifária horária verde, horária azul, opção do consumidor, tensão menor que 69 kV",
+      "trechos": [
+        "ren1000:art-220",
+        "ren1000:art-213",
+        "ren1000:art-214",
+        "ren1000:art-311",
+        "ren1000:art-23-p1",
+        "ren1000:art-174"
+      ]
+    },
+    "q48": {
+      "termos": "opção de faturamento com tarifa do grupo B, unidade consumidora do grupo A, potência dos transformadores",
+      "trechos": [
+        "ren1000:art-292",
+        "ren1000:art-23-p1",
+        "ren1000:art-220",
+        "ren1000:art-23-p2",
+        "ren1000:art-2-p10",
+        "ren1000:art-293"
+      ]
+    }
+  }
+}

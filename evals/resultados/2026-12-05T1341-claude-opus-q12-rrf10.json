@@ -1,0 +1,112 @@
+{
+  "config": {
+    "nome": "claude-opus-q12-rrf10",
+    "data": "2026-12-05T13:41:15",
+    "modelo": "claude-opus-q12-rrf10",
+    "k": 6,
+    "reescrita": true,
+    "raciocinio": null,
+    "perfil": "publico"
+  },
+  "resumo": {
+    "perguntas": 1,
+    "acerto_%": 100.0,
+    "recuperacao_%": 100.0,
+    "mrr": 0.5,
+    "citacao_certa_%": 100.0,
+    "citacoes_verificadas_%": 100.0,
+    "tempo_medio_s": 0.0,
+    "tempo_p95_s": 0.0,
+    "tokens_medios": 0,
+    "por_tipo": {
+      "coloquial": {
+        "n": 1,
+        "acerto_%": 100.0,
+        "recuperacao_%": 100.0
+      }
+    }
+  },
+  "linhas": [
+    {
+      "id": "q12",
+      "tipo": "coloquial",
+      "pergunta": "Em quanto tempo a distribuidora deve verificar uma geladeira danificada por problema na rede elétrica?",
+      "refs": [
+        "ren1000:art-613"
+      ],
+      "resposta_esperada": "Até 1 dia útil, por ser equipamento de acondicionamento de alimentos perecíveis (Art. 613, I).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 2,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 2,
+        "citacoes_verificadas": 2
+      },
+      "resposta": {
+        "pergunta": "Em quanto tempo a distribuidora deve verificar uma geladeira danificada por problema na rede elétrica?",
+        "resposta": "Uma geladeira é equipamento de acondicionamento de alimentos perecíveis, então a distribuidora deve fazer a verificação no local ou retirar o equipamento em até 1 dia útil, contado da solicitação do ressarcimento [2]. Nesse caso, não vale a antecedência mínima de 3 dias úteis para agendar a verificação [1]. A verificação local não pode ser cobrada [1].",
+        "encontrou": true,
+        "citacoes": [
+          {
+            "n": 2,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 613",
+            "pagina": 152,
+            "citacao": "I - até 1 dia útil: para equipamento utilizado para o acondicionamento de alimentos perecíveis ou medicamentos; ou",
+            "verificada": true
+          },
+          {
+            "n": 1,
+            "doc": "ren1000",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "ref": "Art. 614",
+            "pagina": 152,
+            "citacao": "§ 2º A antecedência de agendamento e de reagendamento dispostas no caput e no § 1º não se aplicam para pedidos de ressarcimento que incluam equipamento utilizado para o acondicionamento de alimentos perecíveis ou medicamentos.",
+            "verificada": true
+          }
+        ],
+        "consulta_reescrita": "verificação do equipamento, ressarcimento de danos elétricos, alimentos perecíveis, medicamentos, prazo",
+        "trechos": [
+          {
+            "id": "ren1000:art-614",
+            "ref": "Art. 614"
+          },
+          {
+            "id": "ren1000:art-613",
+            "ref": "Art. 613"
+          },
+          {
+            "id": "ren1000:art-618-p1",
+            "ref": "Art. 618 (caput a § 3º)"
+          },
+          {
+            "id": "ren1000:art-602-p1",
+            "ref": "Art. 602 (caput a § 4º)"
+          },
+          {
+            "id": "ren1000:art-612",
+            "ref": "Art. 612"
+          },
+          {
+            "id": "ren1000:art-611",
+            "ref": "Art. 611"
+          }
+        ],
+        "modelo": "claude-opus-q12-rrf10",
+        "tempos": {
+          "total": 0.0
+        },
+        "tokens": {
+          "entrada": 0,
+          "saida": 0
+        },
+        "avisos": []
+      }
+    }
+  ]
+}
