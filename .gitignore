@@ -3,7 +3,11 @@ __pycache__/
 .env
 # Normas da ABNT têm direitos autorais e o resumo tem dados pessoais: nunca publicar.
 data/pdf/
-data/md/
+data/md/*
+# Textos públicos (ANEEL e leis federais) podem ir para o git; as NBRs da ABNT, não.
+!data/md/ren1000_compilado.md
+!data/md/prodist_modulo8_rev12_grifado.md
+!data/md/lei14300_2022.md
 data/chunks/
 .cache/
 data/index/

@@ -13,7 +13,7 @@ Para uma visão rápida, com diagramas de fluxo, veja [OVERVIEW.md](OVERVIEW.md)
 | Lei 14.300/2022 (marco legal da micro e minigeração), norma atualizada | Câmara dos Deputados, texto público | Markdown | público e local |
 | NBR 5410, NBR 5419 | ABNT, direitos autorais | nunca | só local |
 
-Os PDFs ficam só na máquina do autor, em `data/pdf/`, e nunca entram no git. Quem clonar o repositório baixa os PDFs da ANEEL e roda `scripts/pdf_to_md.py`. O Markdown dos documentos da ANEEL pode ir para o repositório. O Markdown das NBRs, não: ele reproduz o texto integral da norma.
+Os PDFs ficam só na máquina do autor, em `data/pdf/`, e nunca entram no git. O Markdown dos textos públicos (REN 1.000, PRODIST Módulo 8 e Lei 14.300) está no repositório, em `data/md/`: quem clonar pula a conversão e roda direto `rag.chunk` e `rag.index`. O Markdown das NBRs, não: ele reproduz o texto integral da norma.
 
 Os metadados de cada documento (edição, vigência, perfil, padrões de ruído) ficam em `corpus.toml`.
 
