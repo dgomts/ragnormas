@@ -31,39 +31,11 @@ Cada folha termina com um passo a passo do pedido (quem age, em que prazo, com q
 
 ### O que acontece numa consulta
 
-```mermaid
-flowchart TD
-    inicio(["Usuário abre a página"]) --> escolha{"O que ele faz?"}
-
-    escolha -- "abre uma folha" --> folha["Folha com tabelas<br/>cada valor tem o artigo"]
-    folha -- "toca no artigo" --> leitor["Painel com o texto da norma<br/>número grifado"]
-
-    escolha -- "⌘K" --> paleta["Busca nas folhas, seções,<br/>passo a passo e respostas prontas"]
-    paleta -- "achou" --> folha
-    paleta -- "não achou" --> pergunta
-
-    escolha -- "abre uma resposta pronta" --> pronta["Resposta conferida<br/>abre na hora, sem LLM"]
-
-    escolha -- "escreve uma pergunta" --> pergunta["Pergunta às normas"]
-    pergunta --> modo{"Modo"}
-
-    modo -- "Só busca" --> hibrida["Busca híbrida<br/>BM25 + vetores + referências explícitas<br/>fusão por RRF"]
-    hibrida --> trechos["Trechos mais próximos<br/>com a posição em cada busca"]
-
-    modo -- "Resposta do LLM" --> termos["LLM extrai termos da norma<br/>'cortar a luz' → 'suspensão do fornecimento'"]
-    termos --> hibrida2["Busca híbrida com os termos"]
-    hibrida2 --> gerar["LLM responde em JSON<br/>resposta + citações literais"]
-    gerar --> confere{"Cada citação está<br/>no texto do trecho?"}
-    confere -- "sim" --> resposta["Resposta com marcadores [n]<br/>e frase citada grifada"]
-    confere -- "nenhuma confere" --> recusa["'Não encontrei a resposta<br/>nas normas indexadas.'"]
-
-    resposta --> proceder["Como proceder<br/>passo a passo ligado aos artigos citados"]
-    pronta --> proceder
-```
+![O que acontece numa consulta: folhas e respostas prontas sem LLM; pergunta com busca híbrida e LLM local com citação conferida](docs/img/consulta.png)
 
 Folhas e respostas prontas funcionam com o Ollama desligado. O modo **Só busca** carrega só o modelo de embeddings (cerca de 0,7 GB). O modo **Resposta do LLM** carrega o `qwen3:4b` (cerca de 3,5 GB) e leva de 30 a 70 segundos por resposta num Mac M2 de 8 GB.
 
-Mais diagramas (como uma folha é conferida, como entra uma norma nova) em [docs/OVERVIEW.md](docs/OVERVIEW.md). A imagem acima é gerada a partir de [docs/diagramas/overview.html](docs/diagramas/overview.html).
+Mais diagramas (como uma folha é conferida, como entra uma norma nova) em [docs/OVERVIEW.md](docs/OVERVIEW.md). As imagens são geradas a partir de [docs/diagramas/](docs/diagramas/).
 
 ## Arquitetura
 

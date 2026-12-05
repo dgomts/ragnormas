@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>rag-normas · o que acontece numa consulta</title>
+<!--
+  Diagrama do README. Para gerar o PNG:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+    --window-size=1680,830 --force-device-scale-factor=2 \
+    --screenshot=docs/img/consulta.png docs/diagramas/consulta.html
+-->
+<style>
+  :root {
+    --papel: #faf8f3; --tinta: #1f2328; --tinta-2: #57606a; --fio: #d9d4c7;
+    --ardosia: #4b5361; --lilas: #dfe0f7; --lilas-tinta: #4545b8; --roxo: #5b5bd6;
+    --laranja: #d98b47; --verde: #3f8f5b; --vermelho: #c9545e; --teal: #5aa897; --cinza: #6e7781;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--papel); }
+  body { width: 1770px; height: 800px; position: relative; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif; color: var(--tinta); }
+  h1 { position: absolute; left: 30px; top: 18px; margin: 0; font-size: 27px; font-weight: 750; letter-spacing: -0.01em; }
+  .sub { position: absolute; left: 30px; top: 58px; margin: 0; font-size: 15px; color: var(--tinta-2); }
+
+  .grupo { position: absolute; border: 1.5px dashed var(--fio); border-radius: 10px; }
+  .grupo > b { position: absolute; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8a6a3a; }
+  .grupo > b.topo { left: 12px; top: 7px; }
+  .grupo > b.base { left: 12px; bottom: 7px; }
+  .grupo.maquina { border-color: #d7cfbd; }
+  .grupo.prep { border-color: #e7b58a; background: #fbefe2aa; }
+  .grupo.prep > b { color: #b36a2c; }
+  .grupo.servidor { border-color: #9d9de6; background: #eeeefbaa; }
+  .grupo.servidor > b { color: var(--lilas-tinta); }
+  .grupo.ollama { border-color: #8cc7b8; background: #e9f5f1aa; }
+  .grupo.ollama > b { color: #2f7d6b; }
+  .grupo.dados { border-color: #8cc7b8; }
+  .grupo.dados > b { color: #2f7d6b; }
+
+  .no { position: absolute; width: 210px; height: 58px; border-radius: 6px; display: flex; align-items: center; gap: 10px;
+    padding: 0 12px; color: #fff; box-shadow: 0 1px 0 #0000000d, 0 2px 6px #0000000f; }
+  .no svg { flex: none; width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .no div { flex: 1; text-align: center; line-height: 1.2; }
+  .no strong { display: block; font-size: 16px; font-weight: 700; }
+  .no span { display: block; font-size: 12.5px; opacity: .88; margin-top: 2px; }
+  .ardosia { background: var(--ardosia); }
+  .lilas { background: var(--lilas); color: var(--lilas-tinta); }
+  .lilas span { color: #5f60a8; opacity: 1; }
+  .laranja { background: var(--laranja); }
+  .verde { background: var(--verde); }
+  .vermelho { background: var(--vermelho); }
+  .teal { background: var(--teal); }
+  .tracejado { background: #fff; color: #2f7d6b; border: 1.5px dashed #6bb8a5; box-shadow: none; }
+  .tracejado span { color: #4f8f80; opacity: 1; }
+
+  .legenda { position: absolute; font-size: 12.5px; color: var(--tinta-2); width: 210px; text-align: center; }
+  svg.fios { position: absolute; inset: 0; width: 1770px; height: 800px; overflow: visible; }
+  .rotulo { position: absolute; transform: translate(-50%, -50%); padding: 2px 9px; border-radius: 999px; font-size: 12px;
+    font-weight: 650; color: #fff; white-space: nowrap; }
+</style>
+<style>
+  body { width: 1680px; height: 830px; }
+  svg.fios { height: 830px; }
+  .no { width: 190px; }
+  .no strong { font-size: 15px; }
+  .no span { font-size: 12px; }
+  .decisao { background: #fff; color: var(--tinta); border: 2px solid #c9a14a; box-shadow: none; }
+  .decisao span { color: #8a6a3a; opacity: 1; }
+  .grupo.semllm { border-color: #8fc4a0; background: #edf6efaa; }
+  .grupo.semllm > b { color: #2f7a4a; }
+  .grupo.pergunta { border-color: #9d9de6; background: #eeeefbaa; }
+  .grupo.pergunta > b { color: var(--lilas-tinta); }
+  .chave { position: absolute; left: 790px; top: 140px; width: 600px; padding: 14px 18px 12px; border: 1.5px dashed var(--fio);
+    border-radius: 10px; font-size: 13px; color: var(--tinta-2); display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; }
+  .chave > b { grid-column: 1 / -1; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8a6a3a; }
+  .chave div { display: flex; align-items: center; gap: 10px; }
+  .chave i { flex: none; width: 34px; height: 0; border-top: 2.5px dashed; }
+  .chave i.caixa { width: 34px; height: 16px; border: 1.5px dashed #6bb8a5; border-radius: 3px; background: #fff; }
+  .chave i.losango { width: 34px; height: 16px; border: 2px solid #c9a14a; border-radius: 3px; background: #fff; }
+</style>
+</head>
+<body>
+<h1>O que acontece numa consulta</h1>
+<p class="sub">Folhas e respostas prontas abrem na hora, sem LLM. A pergunta vai para a busca híbrida e, se você pedir, para o LLM local, que só responde com citação conferida.</p>
+
+<div class="grupo semllm" style="left:255px;top:115px;width:460px;height:325px"><b class="topo">Sem LLM · abre na hora</b></div>
+<div class="grupo pergunta" style="left:255px;top:455px;width:1385px;height:355px"><b class="topo">Pergunta às normas</b></div>
+
+<div class="chave"><b>Como ler</b>
+  <div><i style="color:#3f8f5b"></i>caminho sem LLM</div>
+  <div><i style="color:#5b5bd6"></i>caminho da pergunta</div>
+  <div><i class="caixa"></i>chamada ao LLM local (qwen3:4b)</div>
+  <div><i class="losango"></i>decisão</div>
+  <div><i style="color:#c9545e"></i>recusa: nenhuma citação confere</div>
+  <div><i style="color:#d98b47"></i>leva ao passo a passo</div>
+</div>
+
+<div id="nos"></div>
+<svg class="fios" id="fios"></svg>
+<div id="rotulos"></div>
+
+<script>
+const IC = {
+  arquivo: '<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+  navegador: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>',
+  terminal: '<svg viewBox="0 0 24 24"><path d="M5 7l5 5-5 5M12 18h7"/></svg>',
+  lista: '<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>',
+  engrenagem: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
+  git: '<svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-12 7"/></svg>',
+  servidor: '<svg viewBox="0 0 24 24"><path d="M8 4L4 12l4 8M16 4l4 8-4 8"/></svg>',
+  confere: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>',
+  busca: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>',
+  resposta: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',
+  pasta: '<svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+  recusa: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>',
+  faisca: '<svg viewBox="0 0 24 24"><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>',
+  banco: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>',
+  grade: '<svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>',
+  cache: '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg>',
+  pergunta: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg>',
+  usuario: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>',
+  livro: '<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13"/></svg>',
+  passos: '<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.5"/><circle cx="4.5" cy="12" r="1.5"/><circle cx="4.5" cy="18" r="1.5"/></svg>',
+};
+
+// Colunas e linhas da grade.
+const X = { c0: 30, c1: 275, c2: 505, c3: 735, c4: 965, c5: 1195, c6: 1425 };
+const Y = { A: 140, B: 250, C: 360, D: 490, E: 610, F: 730 };
+const NOS = [
+  ["user", X.c0, Y.C, "ardosia", "usuario", "Usuário", "abre a página", 170],
+  ["folha", X.c1, Y.A, "verde", "lista", "Folha", "valor com o artigo"],
+  ["painel", X.c2, Y.A, "teal", "livro", "Texto da norma", "número grifado"],
+  ["paleta", X.c1, Y.B, "verde", "busca", "Busca ⌘K", "folhas e respostas"],
+  ["pronta", X.c1, Y.C, "verde", "resposta", "Resposta pronta", "já conferida"],
+  ["pergunta", X.c1, Y.D, "lilas", "pergunta", "Pergunta", "às normas"],
+  ["modo", X.c2, Y.D, "decisao", "pergunta", "Modo?", "escolhido no topo"],
+  ["hib", X.c3, Y.D, "lilas", "busca", "Busca híbrida", "BM25 + vetores · RRF"],
+  ["trechos", X.c4, Y.D, "teal", "lista", "Trechos", "posição em cada busca"],
+  ["termos", X.c3, Y.E, "tracejado", "faisca", "Termos da norma", "LLM reescreve"],
+  ["hib2", X.c4, Y.E, "lilas", "busca", "Nova busca", "com os termos"],
+  ["gera", X.c5, Y.E, "tracejado", "faisca", "Resposta JSON", "citações literais"],
+  ["confere", X.c6, Y.E, "decisao", "confere", "Confere?", "frase está no trecho"],
+  ["resp", X.c6, Y.D, "verde", "resposta", "Resposta [n]", "frase citada grifada"],
+  ["recusa", X.c6, Y.F, "vermelho", "recusa", "Recusa", "não encontrei"],
+  ["proceder", X.c6, Y.C, "laranja", "passos", "Como proceder", "passo a passo"],
+];
+document.getElementById("nos").innerHTML = NOS.map(([id, x, y, cor, ic, t, s, w]) =>
+  `<div class="no ${cor}" id="${id}" style="left:${x}px;top:${y}px${w ? `;width:${w}px` : ""}">${IC[ic]}<div><strong>${t}</strong><span>${s}</span></div></div>`).join("") +
+  [["“cortar a luz” vira “suspensão do fornecimento”", X.c3, Y.E + 64], ["só o modelo de embeddings, ~0,7 GB", X.c4, Y.D + 64],
+   ["qwen3:4b · 30 a 70 s num M2 de 8 GB", X.c5, Y.E + 64]]
+  .map(([t, x, y]) => `<div class="legenda" style="left:${x}px;top:${y}px;width:190px">${t}</div>`).join("");
+
+const COR = { laranja: "#d98b47", roxo: "#5b5bd6", verde: "#3f8f5b", vermelho: "#c9545e", cinza: "#8c959f" };
+const FIOS = [
+  ["M200,389 H240 V169 H275", "verde", null],
+  ["M240,279 H275", "verde", null],
+  ["M200,389 H275", "verde", null],
+  ["M240,389 V519 H275", "roxo", null],
+  ["M465,169 H505", "verde", ["artigo", 485, 169]],
+  ["M370,250 V198", "verde", ["achou", 370, 224]],
+  ["M465,295 H487 V505 H465", "roxo", ["não achou", 487, 447]],
+  ["M465,389 H1425", "laranja", ["já traz o passo a passo", 950, 389]],
+  ["M465,532 H505", "roxo", null],
+  ["M600,490 V472 H830 V490", "roxo", ["Só busca", 715, 472]],
+  ["M600,548 V639 H735", "roxo", ["Resposta do LLM", 640, 600]],
+  ["M925,519 H965", "roxo", null],
+  ["M925,639 H965", "roxo", null],
+  ["M1155,639 H1195", "roxo", null],
+  ["M1385,639 H1425", "roxo", null],
+  ["M1520,610 V548", "verde", ["sim", 1520, 579]],
+  ["M1520,668 V730", "vermelho", ["nenhuma", 1520, 699]],
+  ["M1520,490 V418", "laranja", ["artigos citados", 1520, 454]],
+];
+const svg = document.getElementById("fios");
+svg.innerHTML = `<defs>${Object.entries(COR).map(([k, c]) =>
+  `<marker id="m-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join("")}</defs>` +
+  FIOS.map(([d, cor]) => `<path d="${d}" fill="none" stroke="${COR[cor]}" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#m-${cor})"/>`).join("");
+document.getElementById("rotulos").innerHTML = FIOS.filter(f => f[2]).map(([, cor, [t, x, y]]) =>
+  `<div class="rotulo" style="left:${x}px;top:${y}px;background:${COR[cor]}">${t}</div>`).join("");
+</script>
+</body>
+</html>

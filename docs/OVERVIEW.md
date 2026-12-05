@@ -59,6 +59,10 @@ flowchart LR
 
 ## O que acontece quando alguém consulta
 
+![O que acontece numa consulta](img/consulta.png)
+
+A mesma visão em Mermaid:
+
 ```mermaid
 flowchart TD
     inicio(["Usuário abre a página"]) --> escolha{"O que ele faz?"}
