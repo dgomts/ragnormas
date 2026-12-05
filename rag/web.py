@@ -10,7 +10,7 @@ Só a biblioteca padrão. Escuta apenas em 127.0.0.1.
   GET  /api/temas     temas de trabalho (temas.toml): mapa e fluxos, com os dispositivos do índice
   POST /api/trechos   {"ids": [...]} -> texto completo dos trechos
   POST /api/buscar    {"pergunta", "termos"?, "k"?} -> trechos, sem LLM
-  POST /api/perguntar {"pergunta", "raciocinio"?, "k"?, "publico"?} -> resposta, pontos e citações
+  POST /api/perguntar {"pergunta", "raciocinio"?, "k"?} -> resposta, pontos e citações
 
 O modo busca usa só o modelo de embeddings (~670 MB). O modo resposta carrega
 o LLM (qwen3:4b: ~3,5 GB), que o Ollama descarrega após RAG_KEEP_ALIVE.
@@ -33,7 +33,7 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from rag.answer import K_PADRAO, PUBLICO_PADRAO, PUBLICOS, Respondedor
+from rag.answer import K_PADRAO, Respondedor
 from rag.folhas import Folhas
 from rag.llm import MODELO_PADRAO, OLLAMA_URL, ErroLLM
 
@@ -126,8 +126,7 @@ class App:
         return {"trechos": achados}
 
     def status(self) -> dict:
-        return {"perfil": self.perfil, "docs": self.docs, "llm": estado_llm(), "k": K_PADRAO,
-                "publicos": list(PUBLICOS), "publico": PUBLICO_PADRAO}
+        return {"perfil": self.perfil, "docs": self.docs, "llm": estado_llm(), "k": K_PADRAO}
 
     def buscar(self, pergunta: str, termos: str | None, k: int) -> dict:
         inicio = time.time()
@@ -136,12 +135,12 @@ class App:
         return {"trechos": [trecho_publico(r.trecho, r.origens) for r in res],
                 "segundos": round(time.time() - inicio, 2)}
 
-    def perguntar(self, pergunta: str, raciocinio: bool, k: int, publico: str) -> dict:
+    def perguntar(self, pergunta: str, raciocinio: bool, k: int) -> dict:
         with self.trava:
-            self.rag.k, self.rag.raciocinio, self.rag.publico = k, raciocinio, publico
+            self.rag.k, self.rag.raciocinio = k, raciocinio
             r = self.rag.responder(pergunta)
         return {"resposta": r.resposta, "encontrou": r.encontrou, "modelo": r.modelo,
-                "publico": r.publico, "pontos": r.pontos,
+                "pontos": r.pontos,
                 "termos": r.consulta_reescrita, "avisos": r.avisos, "tempos": r.tempos,
                 "tokens": r.tokens,
                 "citacoes": [{"n": c.n, "ref": c.ref, "titulo_doc": c.titulo_doc,
@@ -231,10 +230,7 @@ def criar_handler(app: App):
                     termos = str(dados.get("termos") or "").strip()[:MAX_PERGUNTA] or None
                     self._json(app.buscar(pergunta, termos, k))
                 elif self.path == "/api/perguntar":
-                    publico = str(dados.get("publico") or PUBLICO_PADRAO)
-                    if publico not in PUBLICOS:
-                        return self._erro(HTTPStatus.BAD_REQUEST, f"público inválido: use {', '.join(PUBLICOS)}")
-                    self._json(app.perguntar(pergunta, bool(dados.get("raciocinio")), k, publico))
+                    self._json(app.perguntar(pergunta, bool(dados.get("raciocinio")), k))
                 else:
                     self._erro(HTTPStatus.NOT_FOUND, "não encontrado")
             except ErroLLM as e:

@@ -318,13 +318,17 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 var(--margem) 40px; }
 .resultado { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; align-items: start; margin-top: 40px; }
 .resultado.so-trechos { grid-template-columns: minmax(0, 1fr); }
 .resultado:empty { display: none; }
+/* Com uma resposta na tela, o início mostra só ela: some a grade de folhas e as perguntas prontas. */
+#v-inicio.com-resposta > #grupos, #v-inicio.com-resposta > section.grupo { display: none; }
+.volta { display: none; margin-top: 40px; }
+#v-inicio.com-resposta > .volta { display: block; }
+.volta + .resultado { margin-top: 20px; }
 .coluna-titulo { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--texto-3); border-bottom: 1px solid var(--fio-forte); padding-bottom: 8px; margin: 0 0 16px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 .resposta { min-width: 0; }
 .pergunta-eco { margin: 0 0 12px; font-size: 28px; line-height: 1.18; font-weight: 700; letter-spacing: -0.02em; }
 .resposta .texto { font-size: 20px; line-height: 1.5; margin: 0 0 18px; }
 .resposta .texto.recusa { font-style: italic; color: var(--texto-2); }
 .selo-pronta { font-family: var(--mono); font-size: 11px; color: var(--ok); letter-spacing: .04em; }
-.publico-tag { color: var(--texto-2); text-transform: none; letter-spacing: 0; }
 .marcador { font-family: var(--mono); font-size: 11.5px; font-weight: 600; vertical-align: 3px; min-width: 20px; background: var(--azul-fundo); color: var(--azul-claro); border: 0; border-radius: 4px; padding: 0 5px; cursor: pointer; line-height: 1.6; }
 .marcador:hover { background: var(--azul); color: var(--texto); }
 .nowrap { white-space: nowrap; }
@@ -494,13 +498,6 @@ mark.nao-confere { background: none; color: inherit; text-decoration: underline 
       <label class="opcao" id="op-termos">termos
         <input type="text" id="termos" maxlength="500" placeholder="opcional: redução da demanda contratada">
       </label>
-      <label class="opcao" id="op-publico" hidden>para
-        <select id="publico">
-          <option value="engenheiro">engenheiro</option>
-          <option value="tecnico" selected>técnico</option>
-          <option value="eletricista">eletricista</option>
-        </select>
-      </label>
       <label class="opcao" id="op-raciocinio" hidden><input type="checkbox" id="raciocinio"> raciocínio (~6 min)</label>
     </div>
     <p class="nota-memoria" id="nota"></p>
@@ -510,6 +507,7 @@ mark.nao-confere { background: none; color: inherit; text-decoration: underline 
 
 <main>
   <section id="v-inicio" class="vista">
+    <div class="volta"><button class="mais" type="button" id="ver-folhas">← Ver todas as folhas</button></div>
     <div class="resultado" id="resultado" aria-live="polite"></div>
     <div id="grupos"></div>
     <section class="grupo" aria-labelledby="t-prontas">
@@ -769,7 +767,6 @@ function renderEtapas(f, destaque = new Set()) {
 const comMarcadores = texto => esc(texto).replace(/\s*\[(\d+)\]([.,;:!?]?)/g, (_, n, pont) =>
   `<span class="nowrap">&nbsp;<button class="marcador" type="button" data-n="${n}" aria-label="ir ao trecho ${n}">${n}</button>${pont}</span>`);
 const TIPOS_PONTO = { exige: "exige", valor: "valor", passo: "passo", atencao: "atenção" };
-const NOMES_PUBLICO = { engenheiro: "engenheiro", tecnico: "técnico", eletricista: "eletricista" };
 
 function renderPontos(pontos) {
   if (!pontos || !pontos.length) return "";
@@ -821,7 +818,7 @@ function renderResposta(r, pronta = false) {
   sec.className = "resposta";
   const t = r.tempos || {};
   sec.innerHTML = `
-    <h2 class="coluna-titulo"><span>Resposta${r.publico ? ` <span class="publico-tag">para ${esc(NOMES_PUBLICO[r.publico] || r.publico)}</span>` : ""}</span>
+    <h2 class="coluna-titulo"><span>Resposta</span>
       ${pronta ? '<span class="selo-pronta">✓ citações conferidas</span>' : `<span>${esc(r.modelo)}</span>`}</h2>
     ${pronta ? `<h1 class="pergunta-eco">${esc(r.pergunta)}</h1>` : ""}
     <p class="texto ${r.encontrou ? "" : "recusa"}">${comMarcadores(r.resposta)}</p>
@@ -1107,10 +1104,17 @@ function rota() {
   document.body.classList.toggle("inicio", !folha && !pronta);
   if (folha) { renderFolha(folha); document.title = `${folha.titulo} · rag-normas`; }
   else if (pronta) { renderPronta(pronta); document.title = `${pronta.pergunta} · rag-normas`; }
-  else document.title = "rag-normas · prazo, limite e artigo da norma elétrica";
+  else { document.title = "rag-normas · prazo, limite e artigo da norma elétrica"; limparResultado(); }
   const alvo = url.hash && document.getElementById(decodeURIComponent(url.hash.slice(1)));
   if (alvo) requestAnimationFrame(() => alvo.scrollIntoView());
   else window.scrollTo(0, 0);
+}
+
+// Volta o início ao estado normal: sem resposta, com as folhas e as perguntas prontas.
+function limparResultado() {
+  $("#v-inicio").classList.remove("com-resposta");
+  const res = $("#resultado");
+  res.className = "resultado"; res.innerHTML = "";
 }
 
 function ir(href) {
@@ -1258,6 +1262,7 @@ async function consultar(e) {
   const k = +$("#k").value;
   const botao = $("#enviar");
   botao.disabled = true;
+  $("#v-inicio").classList.add("com-resposta");
   const inicio = performance.now();
   mostrarEstado(`<svg class="onda" viewBox="0 0 64 28" aria-hidden="true"><path d="M0 14 Q8 0 16 14 T32 14 T48 14 T64 14"/></svg>
     <div>${usarLLM ? "O LLM local está lendo os trechos e redigindo a resposta. Leva de 30 a 70 s nesta máquina." : "Buscando nas normas…"}
@@ -1267,7 +1272,7 @@ async function consultar(e) {
   cronometro = setInterval(() => { const c = $("#crono"); if (c) c.textContent = `${Math.round((performance.now() - inicio) / 1000)} s`; }, 500);
   try {
     const corpo = usarLLM
-      ? { pergunta, k, raciocinio: $("#raciocinio").checked, publico: $("#publico").value }
+      ? { pergunta, k, raciocinio: $("#raciocinio").checked }
       : { pergunta, k, termos: $("#termos").value.trim() || null };
     const resp = await fetch(usarLLM ? "/api/perguntar" : "/api/buscar", {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo),
@@ -1291,11 +1296,12 @@ async function consultar(e) {
   }
 }
 
+$("#ver-folhas").onclick = () => { limparResultado(); $("#grupos").scrollIntoView({ behavior: suave(), block: "start" }); };
+
 function atualizarModo() {
   const llm = modo() === "llm";
   $("#op-termos").hidden = llm;
   $("#op-raciocinio").hidden = !llm;
-  $("#op-publico").hidden = !llm;
   const nota = $("#nota");
   nota.classList.toggle("aviso", llm);
   nota.textContent = llm
@@ -1324,8 +1330,6 @@ $("#pergunta").addEventListener("keydown", e => {
   if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); consultar(); }
 });
 $$('input[name="modo"]').forEach(r => r.addEventListener("change", atualizarModo));
-try { const p = localStorage.getItem("publico"); if (p && NOMES_PUBLICO[p]) $("#publico").value = p; } catch {}
-$("#publico").addEventListener("change", e => { try { localStorage.setItem("publico", e.target.value); } catch {} });
 atualizarModo();
 atualizarStatus();
 
