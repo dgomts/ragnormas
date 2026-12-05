@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>rag-normas · overview</title>
+<!--
+  Diagrama de arquitetura do README. Para gerar o PNG:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+    --window-size=1770,800 --force-device-scale-factor=2 \
+    --screenshot=docs/img/overview.png docs/diagramas/overview.html
+-->
+<style>
+  :root {
+    --papel: #faf8f3; --tinta: #1f2328; --tinta-2: #57606a; --fio: #d9d4c7;
+    --ardosia: #4b5361; --lilas: #dfe0f7; --lilas-tinta: #4545b8; --roxo: #5b5bd6;
+    --laranja: #d98b47; --verde: #3f8f5b; --vermelho: #c9545e; --teal: #5aa897; --cinza: #6e7781;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--papel); }
+  body { width: 1770px; height: 800px; position: relative; overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif; color: var(--tinta); }
+  h1 { position: absolute; left: 30px; top: 18px; margin: 0; font-size: 27px; font-weight: 750; letter-spacing: -0.01em; }
+  .sub { position: absolute; left: 30px; top: 58px; margin: 0; font-size: 15px; color: var(--tinta-2); }
+
+  .grupo { position: absolute; border: 1.5px dashed var(--fio); border-radius: 10px; }
+  .grupo > b { position: absolute; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8a6a3a; }
+  .grupo > b.topo { left: 12px; top: 7px; }
+  .grupo > b.base { left: 12px; bottom: 7px; }
+  .grupo.maquina { border-color: #d7cfbd; }
+  .grupo.prep { border-color: #e7b58a; background: #fbefe2aa; }
+  .grupo.prep > b { color: #b36a2c; }
+  .grupo.servidor { border-color: #9d9de6; background: #eeeefbaa; }
+  .grupo.servidor > b { color: var(--lilas-tinta); }
+  .grupo.ollama { border-color: #8cc7b8; background: #e9f5f1aa; }
+  .grupo.ollama > b { color: #2f7d6b; }
+  .grupo.dados { border-color: #8cc7b8; }
+  .grupo.dados > b { color: #2f7d6b; }
+
+  .no { position: absolute; width: 210px; height: 58px; border-radius: 6px; display: flex; align-items: center; gap: 10px;
+    padding: 0 12px; color: #fff; box-shadow: 0 1px 0 #0000000d, 0 2px 6px #0000000f; }
+  .no svg { flex: none; width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .no div { flex: 1; text-align: center; line-height: 1.2; }
+  .no strong { display: block; font-size: 16px; font-weight: 700; }
+  .no span { display: block; font-size: 12.5px; opacity: .88; margin-top: 2px; }
+  .ardosia { background: var(--ardosia); }
+  .lilas { background: var(--lilas); color: var(--lilas-tinta); }
+  .lilas span { color: #5f60a8; opacity: 1; }
+  .laranja { background: var(--laranja); }
+  .verde { background: var(--verde); }
+  .vermelho { background: var(--vermelho); }
+  .teal { background: var(--teal); }
+  .tracejado { background: #fff; color: #2f7d6b; border: 1.5px dashed #6bb8a5; box-shadow: none; }
+  .tracejado span { color: #4f8f80; opacity: 1; }
+
+  .legenda { position: absolute; font-size: 12.5px; color: var(--tinta-2); width: 210px; text-align: center; }
+  svg.fios { position: absolute; inset: 0; width: 1770px; height: 800px; overflow: visible; }
+  .rotulo { position: absolute; transform: translate(-50%, -50%); padding: 2px 9px; border-radius: 999px; font-size: 12px;
+    font-weight: 650; color: #fff; white-space: nowrap; }
+</style>
+</head>
+<body>
+<h1>rag-normas · visão geral</h1>
+<p class="sub">Normas viram trechos indexados, as folhas são conferidas número a número e o LLM local é o plano B. Tudo roda em 127.0.0.1, custo por consulta R$ 0.</p>
+
+<div class="grupo" style="left:25px;top:140px;width:250px;height:120px"><b class="topo" style="top:-1px;transform:translateY(-110%);left:4px">Fontes oficiais</b></div>
+<div class="grupo" style="left:25px;top:290px;width:250px;height:240px"><b class="topo" style="top:-1px;transform:translateY(-110%);left:4px">Quem consulta</b></div>
+<div class="grupo" style="left:1500px;top:140px;width:250px;height:120px"><b class="topo" style="top:-1px;transform:translateY(-110%);left:4px">Repositório</b></div>
+
+<div class="grupo maquina" style="left:295px;top:100px;width:1185px;height:680px"><b class="topo">Sua máquina · 127.0.0.1</b></div>
+<div class="grupo prep" style="left:320px;top:140px;width:810px;height:100px"><b class="base">Preparação · uma vez por norma</b></div>
+<div class="grupo servidor" style="left:320px;top:285px;width:530px;height:245px"><b class="base">Servidor · rag.web</b></div>
+<div class="grupo ollama" style="left:1195px;top:285px;width:260px;height:245px"><b class="base">Ollama · local</b></div>
+<div class="grupo dados" style="left:320px;top:645px;width:810px;height:110px"><b class="base">Índice · data/index</b></div>
+
+<div id="nos"></div>
+<svg class="fios" id="fios"></svg>
+<div id="rotulos"></div>
+
+<script>
+const IC = {
+  arquivo: '<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+  navegador: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg>',
+  terminal: '<svg viewBox="0 0 24 24"><path d="M5 7l5 5-5 5M12 18h7"/></svg>',
+  lista: '<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>',
+  engrenagem: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
+  git: '<svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-12 7"/></svg>',
+  servidor: '<svg viewBox="0 0 24 24"><path d="M8 4L4 12l4 8M16 4l4 8-4 8"/></svg>',
+  confere: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>',
+  busca: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>',
+  resposta: '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>',
+  pasta: '<svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+  recusa: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>',
+  faisca: '<svg viewBox="0 0 24 24"><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg>',
+  banco: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>',
+  grade: '<svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>',
+  cache: '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg>',
+};
+
+// Colunas e linhas da grade: x de cada coluna, y de cada linha.
+const X = { e: 45, c1: 340, c2: 620, c3: 900, c4: 1220, d: 1520 };
+const Y = { A: 160, B: 305, C: 440, D: 670 };
+const NOS = [
+  ["pdf", X.e, Y.A, "ardosia", "arquivo", "PDF da norma", "ANEEL · Câmara · gov.br"],
+  ["nav", X.e, Y.B, "ardosia", "navegador", "Página", "folhas · ⌘K · pergunta"],
+  ["cli", X.e, Y.C, "ardosia", "terminal", "Linha de comando", "rag.retrieve · rag.answer"],
+  ["md", X.c1, Y.A, "laranja", "arquivo", "Markdown", "pdf_to_md · data/md"],
+  ["tre", X.c2, Y.A, "laranja", "lista", "Trechos", "rag.chunk · por artigo"],
+  ["idxb", X.c3, Y.A, "laranja", "engrenagem", "Indexação", "rag.index · por perfil"],
+  ["gh", X.d, Y.A, "ardosia", "git", "GitHub", "código · folhas · normas"],
+  ["srv", X.c1, Y.B, "lilas", "servidor", "rag.web", "página e /api"],
+  ["ver", X.c2, Y.B, "lilas", "confere", "Verificador", "rag.folhas · confere"],
+  ["cont", X.c3, Y.B, "verde", "pasta", "Folhas", "folhas/*.md · temas.toml"],
+  ["emb", X.c4, Y.B, "tracejado", "faisca", "embeddinggemma", "300m · 768 dim"],
+  ["bus", X.c1, Y.C, "lilas", "busca", "Busca híbrida", "BM25 + vetores · RRF"],
+  ["res", X.c2, Y.C, "lilas", "resposta", "Resposta", "rag.answer · cita a norma"],
+  ["rec", X.c3, Y.C, "vermelho", "recusa", "Recusa", "nenhuma citação confere"],
+  ["llm", X.c4, Y.C, "tracejado", "faisca", "qwen3:4b", "LLM · JSON por esquema"],
+  ["vet", X.c1, Y.D, "teal", "grade", "Vetores", "vetores.npy"],
+  ["idx", X.c2, Y.D, "teal", "banco", "Trechos + BM25", "SQLite FTS5"],
+  ["cache", X.c3, Y.D, "teal", "cache", "Cache", "embeddings por hash"],
+];
+document.getElementById("nos").innerHTML = NOS.map(([id, x, y, cor, ic, t, s]) =>
+  `<div class="no ${cor}" id="${id}" style="left:${x}px;top:${y}px">${IC[ic]}<div><strong>${t}</strong><span>${s}</span></div></div>`).join("") +
+  [["baixado à mão · fora do git", X.e, Y.A + 66], ["escritório e campo", X.e, Y.B + 66], ["no terminal", X.e, Y.C + 66],
+   ["só o que é público", X.d, Y.A + 66]]
+  .map(([t, x, y]) => `<div class="legenda" style="left:${x}px;top:${y}px">${t}</div>`).join("");
+
+// Fios: caminho ortogonal, cor, rótulo [texto, x, y].
+const COR = { laranja: "#d98b47", roxo: "#5b5bd6", verde: "#3f8f5b", vermelho: "#c9545e", cinza: "#8c959f" };
+const FIOS = [
+  ["M255,189 H340", "laranja", ["pdf_to_md", 297, 189]],
+  ["M550,189 H620", "laranja", ["rag.chunk", 585, 189]],
+  ["M830,189 H900", "laranja", ["rag.index", 865, 189]],
+  ["M1110,189 H1325 V305", "laranja", ["embed", 1215, 189]],
+  ["M1430,334 H1462 V600 H445 V670", "laranja", ["grava vetores", 1300, 600]],
+  ["M1005,600 V670", "laranja", null],
+  ["M1110,205 H1160 V632 H790 V670", "laranja", ["BM25 · FTS5", 1060, 632]],
+  ["M525,160 V118 H1700 V160", "cinza", ["git push", 1000, 118]],
+  ["M1005,305 V272 H1490 V205 H1520", "cinza", null],
+  ["M255,334 H340", "roxo", ["HTTP", 297, 334]],
+  ["M255,469 H340", "roxo", null],
+  ["M445,363 V440", "roxo", ["Só busca", 445, 402]],
+  ["M520,363 V395 H690 V440", "roxo", ["Resposta do LLM", 615, 395]],
+  ["M620,469 H550", "roxo", ["termos", 585, 469]],
+  ["M725,498 V552 H1325 V498", "roxo", ["termos e resposta em JSON", 1000, 552]],
+  ["M830,469 H900", "vermelho", null],
+  ["M550,334 H620", "verde", ["folhas", 585, 334]],
+  ["M830,334 H900", "verde", null],
+  ["M760,363 V410 H865 V616 H700 V670", "verde", ["confere no texto", 865, 582]],
+  ["M420,498 V670", "verde", ["vetores", 420, 585]],
+  ["M500,498 V578 H650 V670", "verde", ["BM25", 575, 578]],
+];
+const svg = document.getElementById("fios");
+svg.innerHTML = `<defs>${Object.entries(COR).map(([k, c]) =>
+  `<marker id="m-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join("")}</defs>` +
+  FIOS.map(([d, cor]) => `<path d="${d}" fill="none" stroke="${COR[cor]}" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#m-${cor})"/>`).join("");
+document.getElementById("rotulos").innerHTML = FIOS.filter(f => f[2]).map(([, cor, [t, x, y]]) =>
+  `<div class="rotulo" style="left:${x}px;top:${y}px;background:${COR[cor]}">${t}</div>`).join("");
+</script>
+</body>
+</html>

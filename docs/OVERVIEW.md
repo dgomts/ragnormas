@@ -9,6 +9,10 @@ O público é quem trabalha com a norma: engenheiro, técnico e eletricista, no 
 
 ## Visão geral
 
+![Visão geral do rag-normas](img/overview.png)
+
+A mesma visão em Mermaid, para editar no texto:
+
 ```mermaid
 flowchart LR
     subgraph ingest["1 · Preparar as normas (uma vez por norma)"]

@@ -23,45 +23,7 @@ Cada folha termina com um passo a passo do pedido (quem age, em que prazo, com q
 
 ## Overview
 
-```mermaid
-flowchart LR
-    subgraph ingest["1 · Preparar as normas (uma vez por norma)"]
-        direction TB
-        pdf["PDF da norma<br/>data/pdf/ (fora do git)"]
-        md["Markdown com marca de página<br/>data/md/"]
-        chunks["Trechos por artigo ou item<br/>data/chunks/*.jsonl"]
-        idx[("Índice<br/>BM25 (SQLite FTS5)<br/>+ vetores")]
-        pdf -- "scripts/pdf_to_md.py" --> md
-        md -- "rag.chunk" --> chunks
-        chunks -- "rag.index" --> idx
-    end
-
-    subgraph curado["2 · Conteúdo escrito à mão"]
-        direction TB
-        folhas["folhas/*.md<br/>valores com o artigo"]
-        temas["temas.toml<br/>passo a passo"]
-        prontas["prontas.json<br/>respostas conferidas"]
-    end
-
-    subgraph servidor["3 · Servidor local (rag.web, 127.0.0.1:8765)"]
-        direction TB
-        verif{{"Verificador<br/>número está no artigo citado?"}}
-        busca["Busca híbrida<br/>rag.retrieve"]
-        llm["LLM local (Ollama)<br/>rag.answer"]
-    end
-
-    pagina["Página<br/>web/index.html"]
-
-    idx --> verif
-    idx --> busca
-    folhas --> verif
-    temas --> verif
-    prontas --> pagina
-    verif --> pagina
-    busca --> llm
-    busca --> pagina
-    llm --> pagina
-```
+![Visão geral do rag-normas: preparação das normas, servidor local, Ollama e índice](docs/img/overview.png)
 
 1. **Preparar as normas.** Cada norma vira trechos que respeitam a estrutura dela (um artigo, ou um grupo de itens), com o caminho da hierarquia e a página de origem. Os trechos vão para um índice léxico e um índice de vetores.
 2. **Conteúdo escrito à mão.** Folhas, passo a passo e respostas prontas citam os trechos do índice pelo id (`ren1000:art-655-l`). Nada disso é gerado pelo LLM na hora.
@@ -101,7 +63,7 @@ flowchart TD
 
 Folhas e respostas prontas funcionam com o Ollama desligado. O modo **Só busca** carrega só o modelo de embeddings (cerca de 0,7 GB). O modo **Resposta do LLM** carrega o `qwen3:4b` (cerca de 3,5 GB) e leva de 30 a 70 segundos por resposta num Mac M2 de 8 GB.
 
-Mais diagramas (como uma folha é conferida, como entra uma norma nova) em [docs/OVERVIEW.md](docs/OVERVIEW.md).
+Mais diagramas (como uma folha é conferida, como entra uma norma nova) em [docs/OVERVIEW.md](docs/OVERVIEW.md). A imagem acima é gerada a partir de [docs/diagramas/overview.html](docs/diagramas/overview.html).
 
 ## Arquitetura
 

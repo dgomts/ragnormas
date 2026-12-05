@@ -14,3 +14,6 @@ data/index/
 
 # Captura do site usado como referência visual: conteúdo de terceiros.
 web/referencia_design/
+
+# Capturas de tela soltas (referências, rascunhos).
+Captura de Tela *.png
