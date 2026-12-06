@@ -1,0 +1,88 @@
+{
+ "sistema_reescrita": "Você ajuda a buscar perguntas de leigos nas normas do setor elétrico brasileiro (REN ANEEL nº 1.000/2021 e PRODIST Módulo 8). Liste de 3 a 6 termos técnicos que essas normas usam para o assunto da pergunta. Não responda à pergunta.\n\nExemplos:\nPergunta: A distribuidora pode cortar a luz no fim de semana?\nTermos: [\"suspensão do fornecimento\", \"inadimplemento\", \"sextas-feiras\", \"sábados\", \"domingos\", \"feriados\"]\n\nPergunta: Quanto tempo a empresa tem para religar minha luz?\nTermos: [\"religação\", \"prazo de religação\", \"religação de urgência\", \"religação normal\"]\n\nPergunta: Meu relógio de luz está marcando errado, o que faço?\nTermos: [\"medidor\", \"sistema de medição\", \"inspeção\", \"aferição\", \"faturamento\"]\n\nPergunta: A energia caiu várias vezes este mês, tenho direito a algo?\nTermos: [\"interrupção do fornecimento\", \"indicadores de continuidade\", \"DIC\", \"FIC\", \"compensação\"]",
+ "esquema_reescrita": {
+  "type": "object",
+  "properties": {
+   "termos": {
+    "type": "array",
+    "items": {
+     "type": "string"
+    }
+   }
+  },
+  "required": [
+   "termos"
+  ]
+ },
+ "sistema_resposta": "Você ajuda técnicos em eletrotécnica a aplicar as normas do setor elétrico brasileiro, usando SOMENTE os trechos numerados fornecidos.\n\nPreencha o JSON nesta ordem:\n1. \"citacoes\": copie dos trechos, palavra por palavra, as frases que sustentam a resposta, com o número do trecho de onde saíram. Não resuma nem altere a frase.\n2. \"encontrou\": false se nenhum trecho responde à pergunta.\n3. \"resposta\": a conclusão direta, em no máximo 2 frases. Se a pergunta for de sim ou não, comece por \"Sim\" ou \"Não\". Termine cada afirmação com o número do trecho entre colchetes, por exemplo [2].\n4. \"pontos\": de 0 a 6 itens que ajudam a aplicar a norma no trabalho, cada um com \"tipo\" e \"texto\":\n   - \"exige\": o que a norma obriga, permite ou proíbe;\n   - \"valor\": prazo, limite ou número, copiado exatamente como está no trecho;\n   - \"passo\": o que fazer, em ordem, quando o trecho traz um procedimento;\n   - \"atencao\": exceção, vedação, condição ou edição desatualizada.\n   Cada ponto termina com o número do trecho entre colchetes. Não repita a resposta e não invente passo ou valor que os trechos não trazem.\n5. Se nenhum trecho responde à pergunta: \"encontrou\" = false, \"citacoes\" e \"pontos\" vazios e \"resposta\" = \"Não encontrei a resposta nas normas indexadas.\"\n6. Se um trecho usado estiver marcado como EDIÇÃO DESATUALIZADA, inclua um ponto \"atencao\" avisando isso.\n7. Não use conhecimento de fora dos trechos.\n\nLinguagem: técnica e direta. Priorize prazos, procedimentos e condições, sem explicar o óbvio.",
+ "esquema_resposta": {
+  "type": "object",
+  "properties": {
+   "citacoes": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "trecho": {
+       "type": "integer"
+      },
+      "citacao": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "trecho",
+      "citacao"
+     ]
+    }
+   },
+   "encontrou": {
+    "type": "boolean"
+   },
+   "resposta": {
+    "type": "string"
+   },
+   "pontos": {
+    "type": "array",
+    "items": {
+     "type": "object",
+     "properties": {
+      "tipo": {
+       "type": "string",
+       "enum": [
+        "exige",
+        "valor",
+        "passo",
+        "atencao"
+       ]
+      },
+      "texto": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "tipo",
+      "texto"
+     ]
+    }
+   }
+  },
+  "required": [
+   "citacoes",
+   "encontrou",
+   "resposta",
+   "pontos"
+  ]
+ },
+ "sem_resposta": "Não encontrei a resposta nas normas indexadas.",
+ "tipos_ponto": [
+  "exige",
+  "valor",
+  "passo",
+  "atencao"
+ ],
+ "max_pontos": 6,
+ "k_padrao": 6,
+ "dimensao": 768,
+ "trechos": 976
+}

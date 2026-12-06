@@ -562,6 +562,7 @@ const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 let FOLHAS = [], TEMAS = [], PRONTAS = [], DOCS = [];
 const preencherFontes = () => { const ul = $("#fontes-rodape"); if (ul) ul.innerHTML = DOCS.map(d => `<li><b>${esc(d.titulo_doc)}${d.vigente ? "" : ' <span class="selo velho">desatualizada</span>'}</b>${esc(d.edicao)}</li>`).join(""); };
 let llmDisponivel = false;
+let NUVEM = null; // versão na Cloudflare: perguntas ao LLM com limite diário
 
 /* ============ grifo dentro do texto da norma ============ */
 function acharTrecho(texto, citacao) {
@@ -1265,7 +1266,7 @@ async function consultar(e) {
   $("#v-inicio").classList.add("com-resposta");
   const inicio = performance.now();
   mostrarEstado(`<svg class="onda" viewBox="0 0 64 28" aria-hidden="true"><path d="M0 14 Q8 0 16 14 T32 14 T48 14 T64 14"/></svg>
-    <div>${usarLLM ? "O LLM local está lendo os trechos e redigindo a resposta. Leva de 30 a 70 s nesta máquina." : "Buscando nas normas…"}
+    <div>${usarLLM ? (NUVEM ? "O LLM está lendo os trechos e redigindo a resposta. Leva de 10 a 40 s." : "O LLM local está lendo os trechos e redigindo a resposta. Leva de 30 a 70 s nesta máquina.") : "Buscando nas normas…"}
     <div class="cronometro" id="crono">0 s</div></div>`);
   $("#resultado").scrollIntoView({ behavior: suave(), block: "start" });
   clearInterval(cronometro);
@@ -1293,6 +1294,7 @@ async function consultar(e) {
   } finally {
     clearInterval(cronometro);
     botao.disabled = false;
+    if (usarLLM && NUVEM) atualizarStatus();
   }
 }
 
@@ -1301,9 +1303,15 @@ $("#ver-folhas").onclick = () => { limparResultado(); $("#grupos").scrollIntoVie
 function atualizarModo() {
   const llm = modo() === "llm";
   $("#op-termos").hidden = llm;
-  $("#op-raciocinio").hidden = !llm;
+  $("#op-raciocinio").hidden = !llm || !!NUVEM;
   const nota = $("#nota");
-  nota.classList.toggle("aviso", llm);
+  nota.classList.toggle("aviso", llm && !NUVEM);
+  if (NUVEM) {
+    nota.textContent = llm
+      ? `Versão de demonstração: ${NUVEM.limite_pessoa} perguntas ao LLM por dia para cada pessoa, que voltam às ${NUVEM.zera}. O modo Só busca não tem limite.`
+      : "Mostra os trechos da norma mais próximos da pergunta, sem LLM e sem limite.";
+    return;
+  }
   nota.textContent = llm
     ? "Carrega o LLM na memória (~3,5 GB). Feche abas pesadas antes; o Ollama libera a memória 2 min depois da resposta."
     : "Mostra os trechos da norma mais próximos da pergunta, sem carregar o LLM.";
@@ -1314,12 +1322,19 @@ async function atualizarStatus() {
     const s = await (await fetch("/api/status")).json();
     DOCS = s.docs;
     preencherFontes();
-    $("#rodape-llm").textContent = `Roda na sua máquina · LLM local ${s.llm.modelo} · custo R$ 0`;
+    NUVEM = s.nuvem || null;
+    $("#rodape-llm").textContent = NUVEM
+      ? `Versão de demonstração · LLM ${s.llm.modelo} na Cloudflare · custo R$ 0`
+      : `Roda na sua máquina · LLM local ${s.llm.modelo} · custo R$ 0`;
     llmDisponivel = s.llm.disponivel;
-    $("#llm-estado").innerHTML = `<i class="luz ${llmDisponivel ? "on" : "off"}" aria-hidden="true"></i><span title="${esc(s.llm.erro || "")}">${esc(s.llm.modelo)} ${llmDisponivel ? "pronto" : "fora do ar"}</span>`;
+    $("#llm-estado").innerHTML = `<i class="luz ${llmDisponivel ? "on" : "off"}" aria-hidden="true"></i><span title="${esc(s.llm.erro || "")}">${esc(s.llm.modelo)} ${llmDisponivel ? "pronto" : (NUVEM ? "limite de hoje" : "fora do ar")}</span>`;
     $("#modo-llm").disabled = !llmDisponivel;
-    $("#llm-custo").textContent = llmDisponivel ? "carrega o modelo · ~3,5 GB" : "Ollama sem o modelo";
-    if (!llmDisponivel && modo() === "llm") { $("#modo-busca").checked = true; atualizarModo(); }
+    $("#llm-custo").textContent = NUVEM
+      ? (NUVEM.restantes ? `${NUVEM.restantes} de ${NUVEM.limite_pessoa} hoje` : "acabou hoje, volta às 21h")
+      : (llmDisponivel ? "carrega o modelo · ~3,5 GB" : "Ollama sem o modelo");
+    if (NUVEM) $("label[for=modo-busca] small").textContent = "trechos · sem limite";
+    if (!llmDisponivel && modo() === "llm") $("#modo-busca").checked = true;
+    atualizarModo();
   } catch {
     $("#llm-estado").innerHTML = '<i class="luz off" aria-hidden="true"></i>servidor fora do ar';
   }

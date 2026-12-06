@@ -80,6 +80,17 @@ ollama pull qwen3:4b                     # opcional: modo de resposta do LLM
 
 Pela linha de comando: `python -m rag.retrieve "pergunta"` (busca) e `python -m rag.answer "pergunta"` (resposta).
 
+## Versão de demonstração na Cloudflare
+
+A pasta [`cloudflare/`](cloudflare/) publica o perfil `publico` num Worker grátis, para quem quiser testar sem instalar nada:
+
+- a mesma página, folhas, passo a passo e respostas prontas (arquivos estáticos);
+- busca por palavras no D1 (o mesmo FTS5 e os mesmos pesos) e por sentido com os vetores do índice local (o `embeddinggemma-300m` do Workers AI gera os mesmos vetores do Ollama);
+- resposta do `llama-3.3-70b` no Workers AI, com a mesma conferência das citações;
+- limite de 5 perguntas ao LLM por pessoa por dia e um teto de neurons abaixo da cota grátis. A busca não tem limite.
+
+Cada `git push` na `main` publica pelo Workers Builds. Depois de editar folhas, prontas ou a página, rode `.venv/bin/python scripts/exportar_cloudflare.py` antes do commit. Quando entrar uma norma nova, carregue também os trechos no D1: `cd cloudflare && npx wrangler d1 execute rag-normas --remote --file seed.sql`. Para medir a versão na nuvem: `.venv/bin/python -m evals.nuvem --modelo llama-3.3-70b --url <endereço>`.
+
 ## Como acrescentar uma norma
 
 1. Baixe o PDF de uma fonte oficial para `data/pdf/` e rode `scripts/pdf_to_md.py`.

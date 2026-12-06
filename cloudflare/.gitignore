@@ -1,0 +1,5 @@
+node_modules/
+.wrangler/
+.dev.vars
+# gerado por scripts/exportar_cloudflare.py; só serve para carregar o D1 (wrangler d1 execute)
+seed.sql

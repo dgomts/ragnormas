@@ -1,0 +1,1010 @@
+{
+  "config": {
+    "nome": "nuvem-llama-3.3-70b",
+    "data": "2026-12-05T22:59:35",
+    "modelo": "llama-3.3-70b",
+    "k": 6,
+    "reescrita": true,
+    "raciocinio": false,
+    "perfil": "publico",
+    "url": "http://127.0.0.1:8787"
+  },
+  "resumo": {
+    "perguntas": 9,
+    "acerto_%": 77.8,
+    "recuperacao_%": 77.8,
+    "mrr": 0.633,
+    "citacao_certa_%": 77.8,
+    "citacoes_verificadas_%": 94.1,
+    "resposta_curta_%": 100.0,
+    "pontos_medios": 2.4,
+    "pontos_com_fonte_%": 100.0,
+    "tempo_medio_s": 15.3,
+    "tempo_p95_s": 24.9,
+    "tokens_medios": 4145,
+    "por_tipo": {
+      "condicao": {
+        "n": 3,
+        "acerto_%": 66.7,
+        "recuperacao_%": 66.7
+      },
+      "numero": {
+        "n": 5,
+        "acerto_%": 80.0,
+        "recuperacao_%": 80.0
+      },
+      "vigencia": {
+        "n": 1,
+        "acerto_%": 100.0,
+        "recuperacao_%": 100.0
+      }
+    },
+    "por_tema": {
+      "geral": {
+        "n": 5,
+        "acerto_%": 60.0
+      },
+      "qualidade": {
+        "n": 1,
+        "acerto_%": 100.0
+      },
+      "tarifa": {
+        "n": 3,
+        "acerto_%": 100.0
+      }
+    }
+  },
+  "linhas": [
+    {
+      "id": "q07",
+      "tipo": "numero",
+      "tema": "geral",
+      "pergunta": "Depois de quanto tempo da fatura vencida a distribuidora não pode mais suspender o fornecimento?",
+      "refs": [
+        "ren1000:art-357"
+      ],
+      "resposta_esperada": "90 dias da fatura vencida e não paga, salvo impedimento justificado (Art. 357).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 2,
+        "citacoes_verificadas": 2,
+        "frases_resposta": 2,
+        "pontos": 3,
+        "pontos_sem_fonte": 0
+      },
+      "resposta": {
+        "resposta": "A distribuidora não pode mais suspender o fornecimento após 90 dias da fatura vencida [1]. A suspensão é permitida após esse prazo apenas se houver determinação judicial ou outro motivo justificável [3].",
+        "encontrou": true,
+        "modelo": "llama-3.3-70b",
+        "pontos": [
+          {
+            "tipo": "exige",
+            "texto": "A distribuidora não pode suspender o fornecimento após 90 dias da fatura vencida [1].",
+            "fontes": [
+              1
+            ]
+          },
+          {
+            "tipo": "valor",
+            "texto": "90 dias [1].",
+            "fontes": [
+              1
+            ]
+          },
+          {
+            "tipo": "exige",
+            "texto": "A distribuidora não pode suspender o fornecimento após o decurso do prazo de 90 dias, contado da data da fatura vencida e não paga, exceto se comprovar que não suspendeu por determinação judicial ou outro motivo justificável [3].",
+            "fontes": [
+              3
+            ]
+          }
+        ],
+        "termos": "suspensão do fornecimento, ,, inadimplemento, ,, prazo de suspensão, ,",
+        "avisos": [],
+        "tempos": {
+          "reescrita": 1.916,
+          "busca": 0.431,
+          "geracao": 16.375,
+          "total": 18.722
+        },
+        "tokens": {
+          "entrada": 3079,
+          "saida": 568,
+          "neurons": 198.43917846679688
+        },
+        "citacoes": [
+          {
+            "n": 1,
+            "ref": "Art. 357",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 101,
+            "citacao": "é vedada a suspensção do fornecimento após o decurso do prazo de 90 dias, contado da data da fatura vencida e não paga, sendo permitida depois desse prazo apenas se ficar comprovado que o impedimento da sua execução decorreu de determinação judicial ou outro motivo justificável.",
+            "verificada": true
+          },
+          {
+            "n": 3,
+            "ref": "Anexo I",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 186,
+            "citacao": "A DISTRIBUIDORA não pode suspender o fornecimento após o decurso do prazo de 90 dias, contado da data da fatura vencida e não paga, exceto se comprovar que não suspendeu por determinação judicial ou outro motivo justificável.",
+            "verificada": true
+          }
+        ],
+        "trechos": [
+          {
+            "id": "ren1000:art-357",
+            "ref": "Art. 357"
+          },
+          {
+            "id": "ren1000:art-356",
+            "ref": "Art. 356"
+          },
+          {
+            "id": "ren1000:anexo-i-p5",
+            "ref": "Anexo I"
+          },
+          {
+            "id": "ren1000:art-582",
+            "ref": "Art. 582"
+          },
+          {
+            "id": "ren1000:art-358",
+            "ref": "Art. 358"
+          },
+          {
+            "id": "ren1000:art-360",
+            "ref": "Art. 360"
+          }
+        ],
+        "consulta_reescrita": "suspensão do fornecimento, ,, inadimplemento, ,, prazo de suspensão, ,"
+      }
+    },
+    {
+      "id": "q15",
+      "tipo": "numero",
+      "tema": "geral",
+      "pergunta": "Depois de aprovado o ressarcimento de danos elétricos, em quanto tempo a distribuidora deve ressarcir o consumidor?",
+      "refs": [
+        "ren1000:art-618"
+      ],
+      "resposta_esperada": "Em até 20 dias (Art. 618, II).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": false,
+        "posicao": null,
+        "acertou": false,
+        "valores_faltando": [
+          "20 dias"
+        ],
+        "conclusao": null,
+        "citou_certo": false,
+        "citacoes": 2,
+        "citacoes_verificadas": 1,
+        "frases_resposta": 1,
+        "pontos": 3,
+        "pontos_sem_fonte": 0
+      },
+      "resposta": {
+        "resposta": "Sim, a distribuidora deve ressarcir o consumidor em até 15 dias, se a solicitação de ressarcimento for feita em até 90 dias da data provável da ocorrência do dano elétrico, ou em até 30 dias, se a solicitação for feita após mais de 90 dias [2].",
+        "encontrou": true,
+        "modelo": "llama-3.3-70b",
+        "pontos": [
+          {
+            "tipo": "exige",
+            "texto": "A distribuidora deve ressarcir o consumidor em até 15 dias, se a solicitação de ressarcimento for feita em até 90 dias da data provável da ocorrência do dano elétrico [2].",
+            "fontes": [
+              2
+            ]
+          },
+          {
+            "tipo": "exige",
+            "texto": "A distribuidora deve ressarcir o consumidor em até 30 dias, se a solicitação for feita após mais de 90 dias da data provável da ocorrência do dano elétrico [2].",
+            "fontes": [
+              2
+            ]
+          },
+          {
+            "tipo": "passo",
+            "texto": "A distribuidora deve disponibilizar ao consumidor o resultado da análise da solicitação de ressarcimento nos seguintes prazos, contados da data da verificação no local ou, caso esta não tenha sido realizada, da data da solicitação de ressarcimento [2].",
+            "fontes": [
+              2
+            ]
+          }
+        ],
+        "termos": "ressarcimento de danos elétricos, Prazo de ressarcimento, ,resolução de reclamação, ,indenização, ,reembolso",
+        "avisos": [],
+        "tempos": {
+          "reescrita": 1.406,
+          "busca": 0.393,
+          "geracao": 14.708,
+          "total": 16.507
+        },
+        "tokens": {
+          "entrada": 3799,
+          "saida": 561,
+          "neurons": 216.20626640319824
+        },
+        "citacoes": [
+          {
+            "n": 1,
+            "ref": "Art. 611",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 151,
+            "citacao": "A distribuidora deve disponibilizar ao consumidor o resultado da análise da solicitação de ressarcimento nos seguintes prazos, contados da data da verificação no local ou, caso esta não tenha sido realizada, da data da solicitação de ressarcimento: I - 15 dias: para solicitação de ressarcimento feita em até 90 dias da data provável da ocorrência do dano elétrico; ou II - 30 dias: para solicitação de ressarcimento feita após mais de 90 dias da data provável da ocorrência do dano elétrico.",
+            "verificada": false
+          },
+          {
+            "n": 2,
+            "ref": "Art. 617",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 153,
+            "citacao": "§ 2º O documento com o resultado da análise deve conter, no mínimo, as seguintes informações: ... V - no caso de deferimento, a forma de ressarcimento escolhida pela distribuidora, conforme art. 618, e as informações necessárias ao ressarcimento.",
+            "verificada": true
+          }
+        ],
+        "trechos": [
+          {
+            "id": "ren1000:art-611",
+            "ref": "Art. 611"
+          },
+          {
+            "id": "ren1000:art-617",
+            "ref": "Art. 617"
+          },
+          {
+            "id": "ren1000:art-602-p1",
+            "ref": "Art. 602 (caput a § 4º)"
+          },
+          {
+            "id": "ren1000:art-621",
+            "ref": "Art. 621"
+          },
+          {
+            "id": "ren1000:art-602-p2",
+            "ref": "Art. 602 (§§ 5º a 6º)"
+          },
+          {
+            "id": "ren1000:art-606",
+            "ref": "Art. 606"
+          }
+        ],
+        "consulta_reescrita": "ressarcimento de danos elétricos, Prazo de ressarcimento, ,resolução de reclamação, ,indenização, ,reembolso"
+      }
+    },
+    {
+      "id": "q19",
+      "tipo": "condicao",
+      "tema": "geral",
+      "pergunta": "Se a distribuidora cobrar um valor indevido na fatura e o consumidor pagar, como deve ser feita a devolução?",
+      "refs": [
+        "ren1000:art-323"
+      ],
+      "resposta_esperada": "Em dobro, atualizada pelo IPCA e com juros, independentemente de dolo ou culpa (Art. 323).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 2,
+        "acertou": false,
+        "valores_faltando": [
+          "dobro"
+        ],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 4,
+        "citacoes_verificadas": 4,
+        "frases_resposta": 2,
+        "pontos": 6,
+        "pontos_sem_fonte": 0
+      },
+      "resposta": {
+        "resposta": "Sim, a devolução deve ser feita por meio de crédito na fatura subsequente à constatação, ou por crédito na conta corrente indicada, cheque nominal ou ordem de pagamento, a critério do consumidor [1]. A devolução também pode ser feita até o segundo ciclo de faturamento posterior à constatação [3].",
+        "encontrou": true,
+        "modelo": "llama-3.3-70b",
+        "pontos": [
+          {
+            "tipo": "exige",
+            "texto": "A distribuidora deve devolver ao consumidor o valor pago indevidamente por meio de crédito na fatura subsequente à constatação [1].",
+            "fontes": [
+              1
+            ]
+          },
+          {
+            "tipo": "exige",
+            "texto": "A devolução deve ser efetuada por meio de crédito na conta corrente indicada, cheque nominal ou ordem de pagamento, a critério do consumidor [1].",
+            "fontes": [
+              1
+            ]
+          },
+          {
+            "tipo": "exige",
+            "texto": "A devolução deve ser feita até o segundo ciclo de faturamento posterior à constatação [3].",
+            "fontes": [
+              3
+            ]
+          },
+          {
+            "tipo": "valor",
+            "texto": "O valor a ser devolvido deve ser atualizado pelo Índice Nacional de Preços ao Consumidor Amplo - IPCA [1].",
+            "fontes": [
+              1
+            ]
+          },
+          {
+            "tipo": "passo",
+            "texto": "A distribuidora deve utilizar meios que possibilitem a constatação automática de pagamentos em duplicidade [1].",
+            "fontes": [
+              1
+            ]
+          },
+          {
+            "tipo": "atencao",
+            "texto": "A EDIÇÃO DESATUALIZADA do PRODIST Módulo 8, Seção 8.1, itens 2.7.4 a 2.7.9, não deve ser considerada [6].",
+            "fontes": [
+              6
+            ]
+          }
+        ],
+        "termos": "crédito, estorno, reembolso, compensação, fatura corrigida, análise de fatura",
+        "avisos": [],
+        "tempos": {
+          "reescrita": 4.876,
+          "busca": 0.392,
+          "geracao": 19.584,
+          "total": 24.852
+        },
+        "tokens": {
+          "entrada": 4028,
+          "saida": 670,
+          "neurons": 244.63694190979004
+        },
+        "citacoes": [
+          {
+            "n": 1,
+            "ref": "Art. 342",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 96,
+            "citacao": "Art. 342. Constatada a duplicidade no pagamento de faturas, a distribuidora deve devolver ao consumidor e demais usuários o valor pago indevidamente, por meio de crédito na fatura subsequente à constatação.",
+            "verificada": true
+          },
+          {
+            "n": 1,
+            "ref": "Art. 342",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 96,
+            "citacao": "§ 3º A devolução disposta no caput deve ser efetuada, a critério do consumidor e demais usuários, por meio de crédito na conta corrente indicada pelo consumidor e demais usuários, cheque nominal ou ordem de pagamento.",
+            "verificada": true
+          },
+          {
+            "n": 2,
+            "ref": "Art. 323 (incisos II a IV)",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 91,
+            "citacao": "§ 7º A devolução disposta no inciso II do caput deve ser efetuada, a critério do consumidor e demais usuários, por meio de crédito na conta corrente indicada pelo consumidor e demais usuários, cheque nominal ou ordem de pagamento.",
+            "verificada": true
+          },
+          {
+            "n": 3,
+            "ref": "Art. 323 (caput a § 3º)",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 91,
+            "citacao": "II - faturamento a maior: devolver ao consumidor e demais usuários, até o segundo ciclo de faturamento posterior à constatação, as quantias recebidas indevidamente nos últimos 60 ciclos de faturamento imediatamente anteriores à constatação.",
+            "verificada": true
+          }
+        ],
+        "trechos": [
+          {
+            "id": "ren1000:art-342",
+            "ref": "Art. 342"
+          },
+          {
+            "id": "ren1000:art-323-p2",
+            "ref": "Art. 323 (incisos II a IV)"
+          },
+          {
+            "id": "ren1000:art-323-p1",
+            "ref": "Art. 323 (caput a § 3º)"
+          },
+          {
+            "id": "ren1000:art-324",
+            "ref": "Art. 324"
+          },
+          {
+            "id": "ren1000:art-326-a",
+            "ref": "Art. 326-A"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-2.7.4",
+            "ref": "Seção 8.1, itens 2.7.4 a 2.7.9"
+          }
+        ],
+        "consulta_reescrita": "crédito, estorno, reembolso, compensação, fatura corrigida, análise de fatura"
+      }
+    },
+    {
+      "id": "q21",
+      "tipo": "numero",
+      "tema": "geral",
+      "pergunta": "Qual a tensão de conexão do subgrupo A1?",
+      "refs": [
+        "ren1000:art-2"
+      ],
+      "resposta_esperada": "Maior ou igual a 230 kV (Art. 2º).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 2,
+        "citacoes_verificadas": 2,
+        "frases_resposta": 1,
+        "pontos": 2,
+        "pontos_sem_fonte": 0
+      },
+      "resposta": {
+        "resposta": "Sim, a tensão de conexão do subgrupo A1 é maior ou igual a 230 kV [1].",
+        "encontrou": true,
+        "modelo": "llama-3.3-70b",
+        "pontos": [
+          {
+            "tipo": "exige",
+            "texto": "A tensão de conexão do subgrupo A1 deve ser maior ou igual a 230 kV [1].",
+            "fontes": [
+              1
+            ]
+          },
+          {
+            "tipo": "atencao",
+            "texto": "O trecho [2] está marcado como EDIÇÃO DESATUALIZADA [2].",
+            "fontes": [
+              2
+            ]
+          }
+        ],
+        "termos": "tensão nominal, ,subgrupo A1, ,conexão trifásica, conexão monofásica, ,padrão de conexão",
+        "avisos": [],
+        "tempos": {
+          "reescrita": 1.802,
+          "busca": 0.41,
+          "geracao": 13.493,
+          "total": 15.705
+        },
+        "tokens": {
+          "entrada": 5523,
+          "saida": 265,
+          "neurons": 201.55894470214844
+        },
+        "citacoes": [
+          {
+            "n": 1,
+            "ref": "Art. 2º (incisos XXIII a XXIX)",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 2,
+            "citacao": "a) subgrupo A1: tensão de conexão maior ou igual a 230 kV;",
+            "verificada": true
+          },
+          {
+            "n": 2,
+            "ref": "Seção 8.1, Anexo I",
+            "titulo_doc": "PRODIST Módulo 8",
+            "pagina": 41,
+            "citacao": "Tabela 1 – Pontos de conexão em Tensão Nominal igual ou superior a 230 kV",
+            "verificada": true
+          }
+        ],
+        "trechos": [
+          {
+            "id": "ren1000:art-2-p5",
+            "ref": "Art. 2º (incisos XXIII a XXIX)"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i",
+            "ref": "Seção 8.1, Anexo I"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i-2",
+            "ref": "Seção 8.1, Anexo I"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-2.3",
+            "ref": "Seção 8.1, itens 2.3 a 2.3.2.3"
+          },
+          {
+            "id": "ren1000:art-23-p1",
+            "ref": "Art. 23 (caput a § 2º)"
+          },
+          {
+            "id": "ren1000:art-23-p2",
+            "ref": "Art. 23 (inciso II a § 6º)"
+          }
+        ],
+        "consulta_reescrita": "tensão nominal, ,subgrupo A1, ,conexão trifásica, conexão monofásica, ,padrão de conexão"
+      }
+    },
+    {
+      "id": "q23",
+      "tipo": "vigencia",
+      "tema": "geral",
+      "pergunta": "O que diz o art. 164 da REN 1.000?",
+      "refs": [
+        "ren1000:art-164"
+      ],
+      "resposta_esperada": "O Art. 164 foi revogado (REN 1.174/2026).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1,
+        "frases_resposta": 1,
+        "pontos": 1,
+        "pontos_sem_fonte": 0
+      },
+      "resposta": {
+        "resposta": "O art. 164 da REN 1.000 foi revogado [1].",
+        "encontrou": true,
+        "modelo": "llama-3.3-70b",
+        "pontos": [
+          {
+            "tipo": "atencao",
+            "texto": "O art. 164 da REN 1.000 foi revogado pela Resolução Normativa n° 1174/2026 [1].",
+            "fontes": [
+              1
+            ]
+          }
+        ],
+        "termos": "art. 164, ,quotas de responsabilidade, ,quotas de consumo, ,quotas de demanda, ,quotas de potência, ,quotas de energia",
+        "avisos": [],
+        "tempos": {
+          "reescrita": 2.811,
+          "busca": 0.395,
+          "geracao": 3.729,
+          "total": 6.9350000000000005
+        },
+        "tokens": {
+          "entrada": 2251,
+          "saida": 192,
+          "neurons": 99.35154151916504
+        },
+        "citacoes": [
+          {
+            "n": 1,
+            "ref": "Art. 164",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 54,
+            "citacao": "Art. 164. Revogado.",
+            "verificada": true
+          }
+        ],
+        "trechos": [
+          {
+            "id": "ren1000:art-164",
+            "ref": "Art. 164"
+          },
+          {
+            "id": "ren1000:art-163",
+            "ref": "Art. 163"
+          },
+          {
+            "id": "ren1000:art-169-2",
+            "ref": "Art. 169"
+          },
+          {
+            "id": "ren1000:art-169",
+            "ref": "Art. 169"
+          },
+          {
+            "id": "ren1000:art-165",
+            "ref": "Art. 165"
+          },
+          {
+            "id": "ren1000:art-168",
+            "ref": "Art. 168"
+          }
+        ],
+        "consulta_reescrita": "art. 164, ,quotas de responsabilidade, ,quotas de consumo, ,quotas de demanda, ,quotas de potência, ,quotas de energia"
+      }
+    },
+    {
+      "id": "q31",
+      "tipo": "numero",
+      "tema": "qualidade",
+      "pergunta": "Qual o limite do desequilíbrio de tensão FD95% para tensão nominal até 1 kV?",
+      "refs": [
+        "prodist_m8:seção-8.1-5.3"
+      ],
+      "resposta_esperada": "3,0% (Seção 8.1, Tabela 4).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1,
+        "frases_resposta": 1,
+        "pontos": 2,
+        "pontos_sem_fonte": 0
+      },
+      "resposta": {
+        "resposta": "O limite do desequilíbrio de tensão FD95% para tensão nominal até 1 kV é de 3,0% [1].",
+        "encontrou": true,
+        "modelo": "llama-3.3-70b",
+        "pontos": [
+          {
+            "tipo": "exige",
+            "texto": "O limite do desequilíbrio de tensão FD95% para tensão nominal até 1 kV é de 3,0% [1].",
+            "fontes": [
+              1
+            ]
+          },
+          {
+            "tipo": "atencao",
+            "texto": "O trecho utilizado está marcado como EDIÇÃO DESATUALIZADA [1].",
+            "fontes": [
+              1
+            ]
+          }
+        ],
+        "termos": "desequilíbrio de tensão, _FD95%, ,tensão nominal, ,limite de desequilíbrio, ,1 kV, ,qualidade da tensão",
+        "avisos": [],
+        "tempos": {
+          "reescrita": 2.291,
+          "busca": 0.254,
+          "geracao": 10.384,
+          "total": 12.929
+        },
+        "tokens": {
+          "entrada": 4917,
+          "saida": 296,
+          "neurons": 191.74729919433594
+        },
+        "citacoes": [
+          {
+            "n": 1,
+            "ref": "Seção 8.1, itens 5.3 a 5.3.2",
+            "titulo_doc": "PRODIST Módulo 8",
+            "pagina": 17,
+            "citacao": "|Indicador|Tensão nominal|\n|---|---|\n||Vn ≤ 1,0 kV 1 kV < Vn < 230kV|\n|FD95%|3,0% 2,0%|",
+            "verificada": true
+          }
+        ],
+        "trechos": [
+          {
+            "id": "prodist_m8:seção-8.1-5.3",
+            "ref": "Seção 8.1, itens 5.3 a 5.3.2"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-5",
+            "ref": "Seção 8.1, itens 5 a 5.2.3"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-4.3",
+            "ref": "Seção 8.1, itens 4.3 a 4.3.3"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i",
+            "ref": "Seção 8.1, Anexo I"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i-2",
+            "ref": "Seção 8.1, Anexo I"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-2.3",
+            "ref": "Seção 8.1, itens 2.3 a 2.3.2.3"
+          }
+        ],
+        "consulta_reescrita": "desequilíbrio de tensão, _FD95%, ,tensão nominal, ,limite de desequilíbrio, ,1 kV, ,qualidade da tensão"
+      }
+    },
+    {
+      "id": "q37",
+      "tipo": "numero",
+      "tema": "tarifa",
+      "pergunta": "Qual a antecedência mínima para um consumidor ligado em 69 kV pedir redução da demanda contratada?",
+      "refs": [
+        "ren1000:art-155"
+      ],
+      "resposta_esperada": "Pelo menos 180 dias, pois não é AS nem A4 (Art. 155, II).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1,
+        "frases_resposta": 1,
+        "pontos": 2,
+        "pontos_sem_fonte": 0
+      },
+      "resposta": {
+        "resposta": "Sim, a antecedência mínima é de 180 dias para um consumidor ligado em 69 kV pedir redução da demanda contratada [1].",
+        "encontrou": true,
+        "modelo": "llama-3.3-70b",
+        "pontos": [
+          {
+            "tipo": "exige",
+            "texto": "A distribuidora deve atender à solicitação de redução da demanda contratada, desde que formalizada com antecedência de pelo menos 180 dias para os demais usuários [1].",
+            "fontes": [
+              1
+            ]
+          },
+          {
+            "tipo": "valor",
+            "texto": "180 dias [1].",
+            "fontes": [
+              1
+            ]
+          }
+        ],
+        "termos": "redução de demanda, ,demanda contratada, ,antecedência mínima, ,substituição de nível de tensão, ,alteração de condições de fornecimento, ,prazos de comunicação",
+        "avisos": [],
+        "tempos": {
+          "reescrita": 1.793,
+          "busca": 0.222,
+          "geracao": 8.98,
+          "total": 10.995000000000001
+        },
+        "tokens": {
+          "entrada": 4111,
+          "saida": 325,
+          "neurons": 176.1925220489502
+        },
+        "citacoes": [
+          {
+            "n": 1,
+            "ref": "Art. 155",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 51,
+            "citacao": "A distribuidora deve atender à solicitação de redução da demanda contratada, desde que formalizada com antecedência de pelo menos: I - 90 dias: para o consumidor do subgrupo AS ou A4; ou II - 180 dias: para os demais usuários.",
+            "verificada": true
+          }
+        ],
+        "trechos": [
+          {
+            "id": "ren1000:art-155",
+            "ref": "Art. 155"
+          },
+          {
+            "id": "prodist_m8:seção-8.2-5.6.3.5.3",
+            "ref": "Seção 8.2, itens 5.6.3.5.3 a 5.7.1"
+          },
+          {
+            "id": "ren1000:art-91",
+            "ref": "Art. 91"
+          },
+          {
+            "id": "ren1000:art-149-p2",
+            "ref": "Art. 149 (§§ 5º a 6º)"
+          },
+          {
+            "id": "ren1000:art-148",
+            "ref": "Art. 148"
+          },
+          {
+            "id": "ren1000:art-23-p1",
+            "ref": "Art. 23 (caput a § 2º)"
+          }
+        ],
+        "consulta_reescrita": "redução de demanda, ,demanda contratada, ,antecedência mínima, ,substituição de nível de tensão, ,alteração de condições de fornecimento, ,prazos de comunicação"
+      }
+    },
+    {
+      "id": "q42",
+      "tipo": "condicao",
+      "tema": "tarifa",
+      "pergunta": "Uma indústria ligada em 13,8 kV pode escolher entre a tarifa verde e a azul?",
+      "refs": [
+        "ren1000:art-220"
+      ],
+      "resposta_esperada": "Sim: abaixo de 69 kV, azul ou verde por opção do consumidor (Art. 220, II).",
+      "conclusao_esperada": "sim",
+      "nota": {
+        "recuperou": false,
+        "posicao": null,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": "sim",
+        "citou_certo": false,
+        "citacoes": 2,
+        "citacoes_verificadas": 2,
+        "frases_resposta": 2,
+        "pontos": 2,
+        "pontos_sem_fonte": 0
+      },
+      "resposta": {
+        "resposta": "Sim, uma indêtria pode escolher entre a tarifa verde e a azul [1]. A escolha depende das necessidades e preferções da indêtria em relação às modalidades tarifárias disponíveis [2].",
+        "encontrou": true,
+        "modelo": "llama-3.3-70b",
+        "pontos": [
+          {
+            "tipo": "exige",
+            "texto": "A indêtria deve atender aos critérios dispostos no Capítulo VI da REN ANEEL n° 1.000/2021 para fins de aplicação tarifária [3].",
+            "fontes": [
+              3
+            ]
+          },
+          {
+            "tipo": "exige",
+            "texto": "A distribuidora deve cobrar as tarifas homologadas pela ANEEL pela prestação do serviço pùblico de distribuição de energia elétrica [4].",
+            "fontes": [
+              4
+            ]
+          }
+        ],
+        "termos": "tarifa, ,",
+        "avisos": [],
+        "tempos": {
+          "reescrita": 0.878,
+          "busca": 0.328,
+          "geracao": 13.949,
+          "total": 15.155
+        },
+        "tokens": {
+          "entrada": 2307,
+          "saida": 353,
+          "neurons": 133.81859302520752
+        },
+        "citacoes": [
+          {
+            "n": 1,
+            "ref": "Art. 214",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 71,
+            "citacao": "Art. 214. A modalidade tarifária horária azul é caracterizada por:",
+            "verificada": true
+          },
+          {
+            "n": 2,
+            "ref": "Art. 213",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 71,
+            "citacao": "Art. 213. A modalidade tarifária horária verde é caracterizada por:",
+            "verificada": true
+          }
+        ],
+        "trechos": [
+          {
+            "id": "ren1000:art-214",
+            "ref": "Art. 214"
+          },
+          {
+            "id": "ren1000:art-213",
+            "ref": "Art. 213"
+          },
+          {
+            "id": "ren1000:art-181",
+            "ref": "Art. 181"
+          },
+          {
+            "id": "ren1000:art-173",
+            "ref": "Art. 173"
+          },
+          {
+            "id": "ren1000:art-174",
+            "ref": "Art. 174"
+          },
+          {
+            "id": "ren1000:art-309",
+            "ref": "Art. 309"
+          }
+        ],
+        "consulta_reescrita": "tarifa, ,"
+      }
+    },
+    {
+      "id": "q43",
+      "tipo": "condicao",
+      "tema": "tarifa",
+      "pergunta": "Um cliente residencial baixa renda pode aderir à tarifa branca?",
+      "refs": [
+        "ren1000:art-219"
+      ],
+      "resposta_esperada": "Não: a branca é vedada às subclasses baixa renda e desconto social (Art. 219, II, a).",
+      "conclusao_esperada": "nao",
+      "nota": {
+        "recuperou": true,
+        "posicao": 5,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": "nao",
+        "citou_certo": true,
+        "citacoes": 2,
+        "citacoes_verificadas": 2,
+        "frases_resposta": 1,
+        "pontos": 1,
+        "pontos_sem_fonte": 0
+      },
+      "resposta": {
+        "resposta": "Não, o cliente residencial baixa renda não pode aderir à tarifa branca [5].",
+        "encontrou": true,
+        "modelo": "llama-3.3-70b",
+        "pontos": [
+          {
+            "tipo": "exige",
+            "texto": "vedada a aplicação da tarifa horária branca para unidade consumidora das subclasses baixa renda e desconto social da classe residencial [5].",
+            "fontes": [
+              5
+            ]
+          }
+        ],
+        "termos": "tarifa branca, _WHITE, _social, _baixa renda, _subclasse residencial de baixa renda, _benefício de tarifa social",
+        "avisos": [],
+        "tempos": {
+          "reescrita": 7.797,
+          "busca": 0.267,
+          "geracao": 7.447,
+          "total": 15.511
+        },
+        "tokens": {
+          "entrada": 3810,
+          "saida": 246,
+          "neurons": 151.9859275817871
+        },
+        "citacoes": [
+          {
+            "n": 5,
+            "ref": "Art. 219",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 72,
+            "citacao": "a) das subclasses baixa renda e desconto social da classe residencial;",
+            "verificada": true
+          },
+          {
+            "n": 5,
+            "ref": "Art. 219",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 72,
+            "citacao": "II - horária branca: de acordo com a opção do consumidor, sendo vedada a aplicação para unidade consumidora:",
+            "verificada": true
+          }
+        ],
+        "trechos": [
+          {
+            "id": "ren1000:art-176",
+            "ref": "Art. 176"
+          },
+          {
+            "id": "ren1000:art-177-p2",
+            "ref": "Art. 177 (inciso III a § 8º)"
+          },
+          {
+            "id": "ren1000:art-177-p1",
+            "ref": "Art. 177 (caput a § 3º)"
+          },
+          {
+            "id": "ren1000:art-179",
+            "ref": "Art. 179"
+          },
+          {
+            "id": "ren1000:art-219",
+            "ref": "Art. 219"
+          },
+          {
+            "id": "ren1000:art-200-p2",
+            "ref": "Art. 200 (inciso II)"
+          }
+        ],
+        "consulta_reescrita": "tarifa branca, _WHITE, _social, _baixa renda, _subclasse residencial de baixa renda, _benefício de tarifa social"
+      }
+    }
+  ]
+}

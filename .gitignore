@@ -17,3 +17,7 @@ web/referencia_design/
 
 # Capturas de tela soltas (referências, rascunhos).
 Captura de Tela *.png
+
+# Projeto do vídeo de apresentação (HyperFrames): fica local.
+video/
+.DS_Store

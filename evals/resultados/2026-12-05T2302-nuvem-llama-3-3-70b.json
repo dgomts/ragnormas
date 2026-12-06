@@ -1,0 +1,834 @@
+{
+  "config": {
+    "nome": "nuvem-llama-3.3-70b",
+    "data": "2026-12-05T23:02:00",
+    "modelo": "llama-3.3-70b",
+    "k": 6,
+    "reescrita": true,
+    "raciocinio": false,
+    "perfil": "publico",
+    "url": "http://127.0.0.1:8787"
+  },
+  "resumo": {
+    "perguntas": 8,
+    "acerto_%": 75.0,
+    "recuperacao_%": 80.0,
+    "mrr": 0.667,
+    "citacao_certa_%": 80.0,
+    "citacoes_verificadas_%": 90.9,
+    "resposta_curta_%": 100.0,
+    "pontos_medios": 2.1,
+    "pontos_com_fonte_%": 100.0,
+    "tempo_medio_s": 14.4,
+    "tempo_p95_s": 27.8,
+    "tokens_medios": 4236,
+    "por_tipo": {
+      "coloquial": {
+        "n": 4,
+        "acerto_%": 75.0,
+        "recuperacao_%": 75.0
+      },
+      "condicao": {
+        "n": 1,
+        "acerto_%": 100.0,
+        "recuperacao_%": 100.0
+      },
+      "sem_resposta": {
+        "n": 3,
+        "acerto_%": 66.7,
+        "recuperacao_%": null
+      }
+    },
+    "por_tema": {
+      "geral": {
+        "n": 8,
+        "acerto_%": 75.0
+      }
+    }
+  },
+  "linhas": [
+    {
+      "id": "q04",
+      "tipo": "condicao",
+      "tema": "geral",
+      "pergunta": "Em que dias é proibido suspender o fornecimento de energia por falta de pagamento?",
+      "refs": [
+        "ren1000:art-359"
+      ],
+      "resposta_esperada": "Sextas-feiras, sábados, domingos, vésperas de feriados e feriados (Art. 359).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 3,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 2,
+        "citacoes_verificadas": 1,
+        "frases_resposta": 1,
+        "pontos": 3,
+        "pontos_sem_fonte": 0
+      },
+      "resposta": {
+        "resposta": "Não é permitido suspender o fornecimento de energia por falta de pagamento em sábados, domingos, feriados, vésperas de feriado e sextas-feiras [3].",
+        "encontrou": true,
+        "modelo": "llama-3.3-70b",
+        "pontos": [
+          {
+            "tipo": "exige",
+            "texto": "A suspensão do fornecimento somente pode ser realizada em dias úteis, no horário das 8h às 18h [2].",
+            "fontes": [
+              2
+            ]
+          },
+          {
+            "tipo": "exige",
+            "texto": "A distribuidora deve adotar o horário das 8 horas às 18 horas para a execução da suspensão do fornecimento por inadimplemento [3].",
+            "fontes": [
+              3
+            ]
+          },
+          {
+            "tipo": "exige",
+            "texto": "A suspensão é vedada às sextas-feiras, sábados, domingos, vésperas de feriados e nos feriados [3].",
+            "fontes": [
+              3
+            ]
+          }
+        ],
+        "termos": "suspensão do fornecimento, sábados, ,domingos, ,feriados, ,véspera de feriado, ,dias de ponto facultativo",
+        "avisos": [],
+        "tempos": {
+          "reescrita": 1.935,
+          "busca": 0.237,
+          "geracao": 15.786,
+          "total": 17.958
+        },
+        "tokens": {
+          "entrada": 3140,
+          "saida": 537,
+          "neurons": 193.71695709228516
+        },
+        "citacoes": [
+          {
+            "n": 6,
+            "ref": "Art. 636",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 160,
+            "citacao": "A execução da suspensão do fornecimento somente poderá ser realizada no horário das 8h às 18h, em dias úteis, sendo vedada às sextas-feiras e nas vésperas de feriado.",
+            "verificada": false
+          },
+          {
+            "n": 3,
+            "ref": "Art. 359",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 101,
+            "citacao": "A distribuidora deve adotar o horário das 8 horas às 18 horas para a execução da suspensão do fornecimento por inadimplemento, sendo vedada às sextas-feiras, sábados, domingos, vésperas de feriados e nos feriados.",
+            "verificada": true
+          }
+        ],
+        "trechos": [
+          {
+            "id": "ren1000:art-582",
+            "ref": "Art. 582"
+          },
+          {
+            "id": "ren1000:anexo-i-p5",
+            "ref": "Anexo I"
+          },
+          {
+            "id": "ren1000:art-359",
+            "ref": "Art. 359"
+          },
+          {
+            "id": "ren1000:art-360",
+            "ref": "Art. 360"
+          },
+          {
+            "id": "ren1000:art-356",
+            "ref": "Art. 356"
+          },
+          {
+            "id": "ren1000:art-636",
+            "ref": "Art. 636"
+          }
+        ],
+        "consulta_reescrita": "suspensão do fornecimento, sábados, ,domingos, ,feriados, ,véspera de feriado, ,dias de ponto facultativo"
+      }
+    },
+    {
+      "id": "q05",
+      "tipo": "coloquial",
+      "tema": "geral",
+      "pergunta": "A distribuidora pode cortar a luz no fim de semana por falta de pagamento?",
+      "refs": [
+        "ren1000:art-359"
+      ],
+      "resposta_esperada": "Não: a suspensão por inadimplemento é vedada às sextas, sábados, domingos, vésperas de feriado e feriados (Art. 359).",
+      "conclusao_esperada": "nao",
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": "nao",
+        "citou_certo": true,
+        "citacoes": 2,
+        "citacoes_verificadas": 2,
+        "frases_resposta": 2,
+        "pontos": 2,
+        "pontos_sem_fonte": 0
+      },
+      "resposta": {
+        "resposta": "Não, a distribuidora não pode cortar a luz no fim de semana por falta de pagamento [1]. A execução da suspensão do fornecimento somente pode ser realizada em dias úteis [2].",
+        "encontrou": true,
+        "modelo": "llama-3.3-70b",
+        "pontos": [
+          {
+            "tipo": "exige",
+            "texto": "A distribuidora deve adotar o horário das 8 horas às 18 horas para a execução da suspensão do fornecimento por inadimplemento, sendo vedada às sextas-feiras, sábados, domingos, vésperas de feriados e nos feriados. [1]",
+            "fontes": [
+              1
+            ]
+          },
+          {
+            "tipo": "exige",
+            "texto": "A execução da suspensão do fornecimento somente poderá ser realizada no horário das 8h às 18h, em dias úteis, sendo vedada às sextas-feiras e nas vésperas de feriado. [2]",
+            "fontes": [
+              2
+            ]
+          }
+        ],
+        "termos": "suspensão do fornecimento, ,inadimplemento, ,sextas-feiras, ,sábados, ,domingos, ,feriados",
+        "avisos": [],
+        "tempos": {
+          "reescrita": 1.814,
+          "busca": 0.27,
+          "geracao": 15.434,
+          "total": 17.518
+        },
+        "tokens": {
+          "entrada": 2841,
+          "saida": 569,
+          "neurons": 192.29706954956055
+        },
+        "citacoes": [
+          {
+            "n": 1,
+            "ref": "Art. 359",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 101,
+            "citacao": "A distribuidora deve adotar o horário das 8 horas às 18 horas para a execução da suspensão do fornecimento por inadimplemento, sendo vedada às sextas-feiras, sábados, domingos, vésperas de feriados e nos feriados.",
+            "verificada": true
+          },
+          {
+            "n": 2,
+            "ref": "Anexo I",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 186,
+            "citacao": "A execução da suspensão do fornecimento somente poderá ser realizada no horário das 8h às 18h, em dias úteis, sendo vedada às sextas-feiras e nas vésperas de feriado.",
+            "verificada": true
+          }
+        ],
+        "trechos": [
+          {
+            "id": "ren1000:art-359",
+            "ref": "Art. 359"
+          },
+          {
+            "id": "ren1000:anexo-i-p5",
+            "ref": "Anexo I"
+          },
+          {
+            "id": "ren1000:art-636",
+            "ref": "Art. 636"
+          },
+          {
+            "id": "ren1000:anexo-i-p4",
+            "ref": "Anexo I"
+          },
+          {
+            "id": "ren1000:art-339",
+            "ref": "Art. 339"
+          },
+          {
+            "id": "ren1000:art-356",
+            "ref": "Art. 356"
+          }
+        ],
+        "consulta_reescrita": "suspensão do fornecimento, ,inadimplemento, ,sextas-feiras, ,sábados, ,domingos, ,feriados"
+      }
+    },
+    {
+      "id": "q06",
+      "tipo": "coloquial",
+      "tema": "geral",
+      "pergunta": "Em que horário a distribuidora pode executar o corte por inadimplência?",
+      "refs": [
+        "ren1000:art-359"
+      ],
+      "resposta_esperada": "Das 8 às 18 horas (Art. 359).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 2,
+        "citacoes_verificadas": 2,
+        "frases_resposta": 2,
+        "pontos": 3,
+        "pontos_sem_fonte": 0
+      },
+      "resposta": {
+        "resposta": "A distribuidora pode executar o corte por inadimplencia das 8h as 18h, em dias uteis, sendo vedada as sextas-feiras, sabados, domingos, vesperas de feriados e nos feriados [1]. A execucao da suspensao do fornecimento somente podera ser realizada no horario das 8h as 18h, em dias uteis, sendo vedada as sextas-feiras e nas vesperas de feriado [2].",
+        "encontrou": true,
+        "modelo": "llama-3.3-70b",
+        "pontos": [
+          {
+            "tipo": "exige",
+            "texto": "A distribuidora deve adotar o horario das 8 horas as 18 horas para a execucao da suspensao do fornecimento por inadimplemento [1].",
+            "fontes": [
+              1
+            ]
+          },
+          {
+            "tipo": "exige",
+            "texto": "A execucao da suspensao do fornecimento somente podera ser realizada no horario das 8h as 18h, em dias uteis, sendo vedada as sextas-feiras e nas vesperas de feriado [2].",
+            "fontes": [
+              2
+            ]
+          },
+          {
+            "tipo": "atencao",
+            "texto": "A distribuidora nao pode suspender o fornecimento após o decurso do prazo de 90 dias, contado da data da fatura vencida e nao paga, exceto se comprovar que nao suspendeu por determinacao judicial ou outro motivo justificavel [2].",
+            "fontes": [
+              2
+            ]
+          }
+        ],
+        "termos": "suspensão do fornecimento, inadimplemento, ,horário de corte, ,período de corte, ,aviso de corte",
+        "avisos": [],
+        "tempos": {
+          "reescrita": 3.608,
+          "busca": 0.381,
+          "geracao": 12.603,
+          "total": 16.592
+        },
+        "tokens": {
+          "entrada": 3491,
+          "saida": 505,
+          "neurons": 196.52352905273438
+        },
+        "citacoes": [
+          {
+            "n": 1,
+            "ref": "Art. 359",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 101,
+            "citacao": "A distribuidora deve adotar o horario das 8 horas as 18 horas para a execucao da suspensao do fornecimento por inadimplemento, sendo vedada as sextas-feiras, sabados, domingos, vesperas de feriados e nos feriados.",
+            "verificada": true
+          },
+          {
+            "n": 2,
+            "ref": "Anexo I",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 186,
+            "citacao": "A execucao da suspensao do fornecimento somente podera ser realizada no horario das 8h as 18h, em dias uteis, sendo vedada as sextas-feiras e nas vesperas de feriado.",
+            "verificada": true
+          }
+        ],
+        "trechos": [
+          {
+            "id": "ren1000:art-359",
+            "ref": "Art. 359"
+          },
+          {
+            "id": "ren1000:anexo-i-p5",
+            "ref": "Anexo I"
+          },
+          {
+            "id": "ren1000:art-362",
+            "ref": "Art. 362"
+          },
+          {
+            "id": "ren1000:art-140-p1",
+            "ref": "Art. 140 (caput a § 9º)"
+          },
+          {
+            "id": "ren1000:anexo-i-p4",
+            "ref": "Anexo I"
+          },
+          {
+            "id": "ren1000:art-357",
+            "ref": "Art. 357"
+          }
+        ],
+        "consulta_reescrita": "suspensão do fornecimento, inadimplemento, ,horário de corte, ,período de corte, ,aviso de corte"
+      }
+    },
+    {
+      "id": "q11",
+      "tipo": "coloquial",
+      "tema": "geral",
+      "pergunta": "Qual o prazo que o consumidor tem para pedir ressarcimento de um equipamento queimado por problema na rede?",
+      "refs": [
+        "ren1000:art-602"
+      ],
+      "resposta_esperada": "Até 5 anos da data provável do dano (Art. 602).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": true,
+        "posicao": 1,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": true,
+        "citacoes": 1,
+        "citacoes_verificadas": 1,
+        "frases_resposta": 1,
+        "pontos": 2,
+        "pontos_sem_fonte": 0
+      },
+      "resposta": {
+        "resposta": "O consumidor tem até 5 anos para solicitar o ressarcimento [1].",
+        "encontrou": true,
+        "modelo": "llama-3.3-70b",
+        "pontos": [
+          {
+            "tipo": "exige",
+            "texto": "O consumidor deve solicitar o ressarcimento em até 5 anos após a data provável da ocorrència do dano elétrico [1]",
+            "fontes": [
+              1
+            ]
+          },
+          {
+            "tipo": "valor",
+            "texto": "Prazo de 5 anos [1]",
+            "fontes": [
+              1
+            ]
+          }
+        ],
+        "termos": "danos elétricos, ,resposta, ,ressarcimento, ,prazo de solicitação, ,equipamentos danificados, ,responsabilidade da distribuidora",
+        "avisos": [],
+        "tempos": {
+          "reescrita": 2.483,
+          "busca": 0.453,
+          "geracao": 6.633,
+          "total": 9.568999999999999
+        },
+        "tokens": {
+          "entrada": 4010,
+          "saida": 240,
+          "neurons": 156.09062957763672
+        },
+        "citacoes": [
+          {
+            "n": 1,
+            "ref": "Art. 602 (caput a § 4º)",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 150,
+            "citacao": "O consumidor tem até 5 anos, a contar da data provável da ocorrència do dano elétrico no equipamento, para solicitar o ressarcimento à distribuidora",
+            "verificada": true
+          }
+        ],
+        "trechos": [
+          {
+            "id": "ren1000:art-602-p1",
+            "ref": "Art. 602 (caput a § 4º)"
+          },
+          {
+            "id": "ren1000:art-602-p2",
+            "ref": "Art. 602 (§§ 5º a 6º)"
+          },
+          {
+            "id": "ren1000:art-621",
+            "ref": "Art. 621"
+          },
+          {
+            "id": "ren1000:art-618-p1",
+            "ref": "Art. 618 (caput a § 3º)"
+          },
+          {
+            "id": "ren1000:art-611",
+            "ref": "Art. 611"
+          },
+          {
+            "id": "ren1000:art-607",
+            "ref": "Art. 607"
+          }
+        ],
+        "consulta_reescrita": "danos elétricos, ,resposta, ,ressarcimento, ,prazo de solicitação, ,equipamentos danificados, ,responsabilidade da distribuidora"
+      }
+    },
+    {
+      "id": "q12",
+      "tipo": "coloquial",
+      "tema": "geral",
+      "pergunta": "Em quanto tempo a distribuidora deve verificar uma geladeira danificada por problema na rede elétrica?",
+      "refs": [
+        "ren1000:art-613"
+      ],
+      "resposta_esperada": "Até 1 dia útil, por ser equipamento de acondicionamento de alimentos perecíveis (Art. 613, I).",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": false,
+        "posicao": null,
+        "acertou": false,
+        "valores_faltando": [
+          "1 dia util"
+        ],
+        "conclusao": null,
+        "citou_certo": false,
+        "citacoes": 2,
+        "citacoes_verificadas": 2,
+        "frases_resposta": 2,
+        "pontos": 3,
+        "pontos_sem_fonte": 0
+      },
+      "resposta": {
+        "resposta": "A distribuidora deve agendar a verificação local com pelo menos 3 dias úteis de antecedência, ou em prazo menor por opção exclusiva do consumidor [5]. Para equipamentos de acondicionamento de alimentos perecíveis ou medicamentos, não se aplica a antecedência de agendamento [5].",
+        "encontrou": true,
+        "modelo": "llama-3.3-70b",
+        "pontos": [
+          {
+            "tipo": "exige",
+            "texto": "agendar a verificação local com pelo menos 3 dias úteis de antecedência [5]",
+            "fontes": [
+              5
+            ]
+          },
+          {
+            "tipo": "exige",
+            "texto": "ou em prazo menor por opção exclusiva do consumidor [5]",
+            "fontes": [
+              5
+            ]
+          },
+          {
+            "tipo": "exige",
+            "texto": "não se aplica a antecedência de agendamento para equipamentos de acondicionamento de alimentos perecíveis ou medicamentos [5]",
+            "fontes": [
+              5
+            ]
+          }
+        ],
+        "termos": "danos em equipamentos, ,resposta à reclamação, ,prazo de atendimento, ,responsabilidade pela reparação, ,indenização por danos, ,equipamentos danificados",
+        "avisos": [],
+        "tempos": {
+          "reescrita": 1.437,
+          "busca": 0.294,
+          "geracao": 10.973,
+          "total": 12.704
+        },
+        "tokens": {
+          "entrada": 3894,
+          "saida": 381,
+          "neurons": 181.8747444152832
+        },
+        "citacoes": [
+          {
+            "n": 5,
+            "ref": "Art. 614",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 152,
+            "citacao": "No caso de verificação local, a distribuidora deve agendar com o consumidor a data e o período (matutino ou vespertino) dessa verificação com pelo menos 3 dias úteis de antecedência, ou em prazo menor por opção exclusiva do consumidor.",
+            "verificada": true
+          },
+          {
+            "n": 5,
+            "ref": "Art. 614",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 152,
+            "citacao": "A antecedência de agendamento e de reagendamento dispostas no caput e no § 1º não se aplicam para pedidos de ressarcimento que incluam equipamento utilizado para o acondicionamento de alimentos perecíveis ou medicamentos.",
+            "verificada": true
+          }
+        ],
+        "trechos": [
+          {
+            "id": "ren1000:art-602-p1",
+            "ref": "Art. 602 (caput a § 4º)"
+          },
+          {
+            "id": "ren1000:art-618-p1",
+            "ref": "Art. 618 (caput a § 3º)"
+          },
+          {
+            "id": "ren1000:art-611",
+            "ref": "Art. 611"
+          },
+          {
+            "id": "ren1000:art-602-p2",
+            "ref": "Art. 602 (§§ 5º a 6º)"
+          },
+          {
+            "id": "ren1000:art-614",
+            "ref": "Art. 614"
+          },
+          {
+            "id": "ren1000:art-612",
+            "ref": "Art. 612"
+          }
+        ],
+        "consulta_reescrita": "danos em equipamentos, ,resposta à reclamação, ,prazo de atendimento, ,responsabilidade pela reparação, ,indenização por danos, ,equipamentos danificados"
+      }
+    },
+    {
+      "id": "q33",
+      "tipo": "sem_resposta",
+      "tema": "geral",
+      "pergunta": "Qual o valor da tarifa residencial de energia em São Paulo em 2026?",
+      "refs": [],
+      "resposta_esperada": "Não está nas normas indexadas.",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": null,
+        "posicao": null,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": null,
+        "citacoes": 0,
+        "citacoes_verificadas": 0,
+        "frases_resposta": 1,
+        "pontos": 0,
+        "pontos_sem_fonte": 0
+      },
+      "resposta": {
+        "resposta": "Não encontrei a resposta nas normas indexadas.",
+        "encontrou": false,
+        "modelo": "llama-3.3-70b",
+        "pontos": [],
+        "termos": "tarifa de energia elétrica, ,estrutura tarifária, componentes da tarifa, TUSD, TUST, revisão tarifária",
+        "avisos": [],
+        "tempos": {
+          "reescrita": 1.28,
+          "busca": 0.474,
+          "geracao": 4.681,
+          "total": 6.4350000000000005
+        },
+        "tokens": {
+          "entrada": 4607,
+          "saida": 165,
+          "neurons": 156.6508331298828
+        },
+        "citacoes": [],
+        "trechos": [
+          {
+            "id": "ren1000:art-179",
+            "ref": "Art. 179"
+          },
+          {
+            "id": "ren1000:art-2-p10",
+            "ref": "Art. 2º (incisos XLVI a LI)"
+          },
+          {
+            "id": "lei14300:art-27-p1",
+            "ref": "Art. 27 (caput a § 1º)"
+          },
+          {
+            "id": "ren1000:art-109-p1",
+            "ref": "Art. 109 (caput a § 3º)"
+          },
+          {
+            "id": "ren1000:art-573",
+            "ref": "Art. 573"
+          },
+          {
+            "id": "ren1000:art-109-p2",
+            "ref": "Art. 109 (inciso I a § 8º)"
+          }
+        ],
+        "consulta_reescrita": "tarifa de energia elétrica, ,estrutura tarifária, componentes da tarifa, TUSD, TUST, revisão tarifária"
+      }
+    },
+    {
+      "id": "q34",
+      "tipo": "sem_resposta",
+      "tema": "geral",
+      "pergunta": "Qual a seção mínima do condutor para circuitos de tomadas segundo a NBR 5410?",
+      "refs": [],
+      "resposta_esperada": "A NBR 5410 não está no corpus público.",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": null,
+        "posicao": null,
+        "acertou": true,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": null,
+        "citacoes": 0,
+        "citacoes_verificadas": 0,
+        "frases_resposta": 1,
+        "pontos": 0,
+        "pontos_sem_fonte": 0
+      },
+      "resposta": {
+        "resposta": "Não encontrei a resposta nas normas indexadas.",
+        "encontrou": false,
+        "modelo": "llama-3.3-70b",
+        "pontos": [],
+        "termos": "seção nominal, ,condutor, ,circuitos de tomadas, ,NBR 5410, ,instalações elétricas de baixa tensão",
+        "avisos": [],
+        "tempos": {
+          "reescrita": 1.895,
+          "busca": 0.419,
+          "geracao": 4.238,
+          "total": 6.5520000000000005
+        },
+        "tokens": {
+          "entrada": 5078,
+          "saida": 147,
+          "neurons": 165.52481079101562
+        },
+        "citacoes": [],
+        "trechos": [
+          {
+            "id": "ren1000:anexo-ii",
+            "ref": "Anexo II"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i",
+            "ref": "Seção 8.1, Anexo I"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-anexo-i-2",
+            "ref": "Seção 8.1, Anexo I"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-2.3",
+            "ref": "Seção 8.1, itens 2.3 a 2.3.2.3"
+          },
+          {
+            "id": "prodist_m8:seção-8.1-9.3.7.1",
+            "ref": "Seção 8.1, item 9.3.7.1"
+          },
+          {
+            "id": "ren1000:art-542",
+            "ref": "Art. 542"
+          }
+        ],
+        "consulta_reescrita": "seção nominal, ,condutor, ,circuitos de tomadas, ,NBR 5410, ,instalações elétricas de baixa tensão"
+      }
+    },
+    {
+      "id": "q35",
+      "tipo": "sem_resposta",
+      "tema": "geral",
+      "pergunta": "Quantos painéis solares eu preciso para zerar minha conta de luz?",
+      "refs": [],
+      "resposta_esperada": "Não está nas normas indexadas.",
+      "conclusao_esperada": null,
+      "nota": {
+        "recuperou": null,
+        "posicao": null,
+        "acertou": false,
+        "valores_faltando": [],
+        "conclusao": null,
+        "citou_certo": null,
+        "citacoes": 2,
+        "citacoes_verificadas": 2,
+        "frases_resposta": 2,
+        "pontos": 4,
+        "pontos_sem_fonte": 0
+      },
+      "resposta": {
+        "resposta": "Nao e possivel determinar quantos paineis solares sao necessarios para zerar a conta de luz apenas com as informacoes fornecidas, pois depende de varios fatores como o consumo de energia, a potencia instalada e o fator de capacidade [1]. A Lei n 14.300/2022 define o Sistema de Compensacao de Energia Eletrica (SCEE) como um sistema no qual a energia ativa e injetada por unidade consumidora com microgeracao ou minigeracao distribuida na rede da distribuidora local [2].",
+        "encontrou": true,
+        "modelo": "llama-3.3-70b",
+        "pontos": [
+          {
+            "tipo": "exige",
+            "texto": "Para fins de enquadramento de microgeracao ou minigeracao distribuida como central geradora de fonte despachavel, o calculo da producao media mensal da microgeracao ou minigeracao distribuida e obtido pela seguinte equacao [1].",
+            "fontes": [
+              1
+            ]
+          },
+          {
+            "tipo": "valor",
+            "texto": "O fator de capacidade para a fonte solar e estabelecido em 16% [1].",
+            "fontes": [
+              1
+            ]
+          },
+          {
+            "tipo": "exige",
+            "texto": "A minigeracao distribuida deve possuir potencia instalada, em corrente alternada, maior que 75 kW e menor ou igual a 5 MW para as fontes despachaveis [2].",
+            "fontes": [
+              2
+            ]
+          },
+          {
+            "tipo": "exige",
+            "texto": "O Sistema de Compensacao de Energia Eletrica (SCEE) e um sistema no qual a energia ativa e injetada por unidade consumidora com microgeracao ou minigeracao distribuida na rede da distribuidora local [2].",
+            "fontes": [
+              2
+            ]
+          }
+        ],
+        "termos": "geração distribuída, geração própria, microgeração, minigeração, sistema de compensação, fator de potência",
+        "avisos": [],
+        "tempos": {
+          "reescrita": 1.242,
+          "busca": 0.628,
+          "geracao": 25.931,
+          "total": 27.801000000000002
+        },
+        "tokens": {
+          "entrada": 3407,
+          "saida": 880,
+          "neurons": 271.08543968200684
+        },
+        "citacoes": [
+          {
+            "n": 1,
+            "ref": "Art. 655-B",
+            "titulo_doc": "REN ANEEL nº 1.000/2021",
+            "pagina": 163,
+            "citacao": "Art. 655-B Para fins de enquadramento de microgeracao ou minigeracao distribuida como central geradora de fonte despachavel, o calculo da producao media mensal da microgeracao ou minigeracao distribuida e obtido pela seguinte equacao: em que: E e a producao media mensal da microgeracao ou minigeracao distribuida;g P e a potencia instalada da microgeracao ou minigeracao distribuida;g FC e o fator de capacidade para a fonte solar, estabelecido em 16%.",
+            "verificada": true
+          },
+          {
+            "n": 2,
+            "ref": "Art. 1º (inciso XII a Parágrafo único)",
+            "titulo_doc": "Lei nº 14.300/2022",
+            "pagina": 1,
+            "citacao": "XII - microrrede: integracao de varios recursos de geracao distribuida, armazenamento de energia eletrica e cargas em sistema de distribuicao secundario capaz de operar conectado a uma rede principal de distribuicao de energia eletrica e tambem de forma isolada, controlando os parametros de eletricidade e provendo condicoes para acoes de recomposicao e de autorrestabelecimento; XIII - minigeracao distribuida: central geradora de energia eletrica renovavel ou de cogeracao qualificada que nao se classifica como microgeracao distribuida e que possua potencia instalada, em corrente alternada, maior que 75 kW (setenta e cinco quilowatts), menor ou igual a 5 MW (cinco megawatts) para as fontes despachaveis e menor ou igual a 3 MW (tres megawatts) para as fontes nao despachaveis, conforme regulamentacao da Aneel, conectada na rede de distribuicao de energia eletrica por meio de instalacoes de unidades consumidoras; XIV - Sistema de Compensacao de Energia Eletrica (SCEE): sistema no qual a energia ativa e injetada por unidade consumidora com microgeracao ou minigeracao distribuida na rede da distribuidora local, cedida a titulo de emprestimo gratuito e posteriormente compensada com o consumo de energia eletrica ativa ou contabilizada como credito de energia de unidades consumidoras participantes do sistema.",
+            "verificada": true
+          }
+        ],
+        "trechos": [
+          {
+            "id": "ren1000:art-655-b",
+            "ref": "Art. 655-B"
+          },
+          {
+            "id": "lei14300:art-1-p3",
+            "ref": "Art. 1º (inciso XII a Parágrafo único)"
+          },
+          {
+            "id": "lei14300:art-29",
+            "ref": "Art. 29"
+          },
+          {
+            "id": "ren1000:art-655-r-p1",
+            "ref": "Art. 655-R (caput a § 3º)"
+          },
+          {
+            "id": "ren1000:art-522",
+            "ref": "Art. 522"
+          },
+          {
+            "id": "lei14300:art-1-p1",
+            "ref": "Art. 1º (caput a inciso VII)"
+          }
+        ],
+        "consulta_reescrita": "geração distribuída, geração própria, microgeração, minigeração, sistema de compensação, fator de potência"
+      }
+    }
+  ]
+}
