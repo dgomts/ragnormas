@@ -42,6 +42,17 @@ flowchart LR
 
     pagina["Página<br/>web/index.html"]
 
+    subgraph nuvem["4 · Demonstração na Cloudflare (plano grátis)"]
+        direction TB
+        gh["GitHub<br/>dados exportados"]
+        worker["Worker<br/>página, /api e limite diário"]
+        d1[("D1<br/>trechos + FTS5")]
+        ai["Workers AI<br/>llama-3.3-70b + embeddinggemma"]
+        gh -- "Workers Builds" --> worker
+        worker --> d1
+        worker --> ai
+    end
+
     idx --> verif
     idx --> busca
     folhas --> verif
@@ -51,11 +62,13 @@ flowchart LR
     busca --> llm
     busca --> pagina
     llm --> pagina
+    idx -- "exportar_cloudflare.py + git push" --> gh
 ```
 
 - **1 · Preparar as normas:** cada norma vira trechos que respeitam a estrutura dela (um artigo, ou um grupo de itens), com o caminho da hierarquia e a página de origem. Os trechos vão para um índice léxico (BM25) e um índice de vetores (`embeddinggemma` no Ollama).
 - **2 · Conteúdo escrito à mão:** as folhas, os passo a passo e as respostas prontas citam trechos do índice pelo id (`ren1000:art-655-l`). Nada aqui é gerado pelo LLM na hora.
 - **3 · Servidor:** relê as folhas, o `temas.toml` e o `prontas.json` a cada pedido. Editar uma folha não exige reiniciar nada.
+- **4 · Demonstração na Cloudflare:** `scripts/exportar_cloudflare.py` gera, só do perfil `publico`, as folhas em JSON, os vetores e os prompts de `rag.answer`. Cada `git push` publica o Worker pelo Workers Builds. O Worker faz a mesma busca (FTS5 no D1, vetores num arquivo estático) e chama o `llama-3.3-70b` do Workers AI, com a mesma conferência das citações. Limite: 5 perguntas ao LLM por pessoa por dia e um teto de 9.000 neurons, abaixo da cota grátis.
 
 ## O que acontece quando alguém consulta
 
@@ -94,7 +107,7 @@ flowchart TD
 ```
 
 - As **folhas** e as **respostas prontas** não dependem do LLM: abrem na hora e funcionam com o Ollama desligado.
-- O modo **Só busca** usa só o modelo de embeddings (cerca de 0,7 GB). O modo **Resposta do LLM** carrega o `qwen3:4b` (cerca de 3,5 GB) e leva de 30 a 70 segundos por resposta num M2 de 8 GB.
+- O modo **Só busca** usa só o modelo de embeddings (cerca de 0,7 GB). O modo **Resposta do LLM** carrega o `qwen3:4b` (cerca de 3,5 GB) e leva de 30 a 70 segundos por resposta num M2 de 8 GB. Na demonstração da Cloudflare, o `llama-3.3-70b` responde em 7 a 25 segundos.
 - O **como proceder** é escolhido sem LLM: cada passo a passo declara os artigos que o tornam pertinente (`gatilhos`), e vence o que tiver mais artigos entre os trechos citados.
 
 ## Como uma folha é conferida
@@ -144,6 +157,7 @@ A página não cita norma nenhuma no topo: os números da coleção (folhas, val
 | folhas, `temas.toml`, `prontas.json`, `corpus.toml` | Markdown e trechos das NBRs da ABNT (direitos autorais) |
 | Markdown de textos públicos (ANEEL, leis) | índices e cache de embeddings (`data/index/`, `.cache/`) |
 | evals e documentação | `.env` |
+| dados da demonstração (`cloudflare/public/dados/`, só do perfil `publico`) | `cloudflare/seed.sql` (gerado; carrega o D1) |
 
 O perfil `publico` indexa só textos públicos e é o que pode ir para uma demonstração. O perfil `local` inclui as NBRs e fica só na máquina.
 

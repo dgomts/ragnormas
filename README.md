@@ -23,17 +23,18 @@ Cada folha termina com um passo a passo do pedido (quem age, em que prazo, com q
 
 ## Overview
 
-![Visão geral do rag-normas: preparação das normas, servidor local, Ollama e índice](docs/img/overview.png)
+![Visão geral do rag-normas: preparação das normas, servidor local, Ollama, índice e a demonstração na Cloudflare](docs/img/overview.png)
 
 1. **Preparar as normas.** Cada norma vira trechos que respeitam a estrutura dela (um artigo, ou um grupo de itens), com o caminho da hierarquia e a página de origem. Os trechos vão para um índice léxico e um índice de vetores.
 2. **Conteúdo escrito à mão.** Folhas, passo a passo e respostas prontas citam os trechos do índice pelo id (`ren1000:art-655-l`). Nada disso é gerado pelo LLM na hora.
 3. **Servidor local.** Confere as folhas contra o índice, faz a busca e chama o LLM. Folhas e passo a passo são relidos a cada pedido.
+4. **Demonstração na Cloudflare.** O mesmo índice público, exportado para um Worker grátis que publica a cada `git push`. Detalhes em [Versão de demonstração na Cloudflare](#versão-de-demonstração-na-cloudflare).
 
 ### O que acontece numa consulta
 
 ![O que acontece numa consulta: folhas e respostas prontas sem LLM; pergunta com busca híbrida e LLM local com citação conferida](docs/img/consulta.png)
 
-Folhas e respostas prontas funcionam com o Ollama desligado. O modo **Só busca** carrega só o modelo de embeddings (cerca de 0,7 GB). O modo **Resposta do LLM** carrega o `qwen3:4b` (cerca de 3,5 GB) e leva de 30 a 70 segundos por resposta num Mac M2 de 8 GB.
+Folhas e respostas prontas funcionam com o Ollama desligado. O modo **Só busca** carrega só o modelo de embeddings (cerca de 0,7 GB). O modo **Resposta do LLM** carrega o `qwen3:4b` (cerca de 3,5 GB) e leva de 30 a 70 segundos por resposta num Mac M2 de 8 GB. Na demonstração da Cloudflare, o `llama-3.3-70b` leva de 7 a 25 segundos.
 
 Mais diagramas (como uma folha é conferida, como entra uma norma nova) em [docs/OVERVIEW.md](docs/OVERVIEW.md). As imagens são geradas a partir de [docs/diagramas/](docs/diagramas/).
 

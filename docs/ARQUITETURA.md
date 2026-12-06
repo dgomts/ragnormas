@@ -57,6 +57,8 @@ Tudo roda local, sem custo por uso: o LLM é o `qwen3:4b` no Ollama (o maior que
 
 O Ollama pode rodar em outra máquina da rede, com mais memória para um modelo maior. Nela, suba o servidor com `OLLAMA_HOST=0.0.0.0 ollama serve` e baixe o modelo. Aqui, aponte o LLM para lá com `OLLAMA_URL=http://<ip>:11434 RAG_MODELO=qwen3:14b`. Os embeddings seguem `OLLAMA_EMBED_URL`, que por padrão é o mesmo endereço; para mantê-los nesta máquina, use `OLLAMA_EMBED_URL=http://localhost:11434`. O modelo de embeddings tem que ser o mesmo do índice (`embeddinggemma:300m`), onde quer que rode. A porta 11434 não tem autenticação: abra-a só na rede local.
 
+Na demonstração da Cloudflare (`cloudflare/src/worker.js`), a geração usa o `llama-3.3-70b-instruct-fp8-fast` do Workers AI, com os mesmos prompts (exportados de `rag.answer`) e a mesma conferência das citações. Duas diferenças, ambas por comportamento do Llama medido nos evals de 06/12/2026: o esquema exige ao menos uma citação (sem isso ele deixava a lista vazia; quando `encontrou` é false as citações são descartadas do mesmo jeito), e um ponto copiado literalmente da norma vira citação se conferir no trecho que marca. Numa amostra de 30 perguntas, cerca de 85 a 90% de acerto, 100% das citações conferidas, 7 a 25 s por resposta e cerca de 190 neurons por pergunta. Os vetores do `embeddinggemma-300m` do Workers AI são idênticos aos do Ollama (cosseno 1,0), então o índice local serve sem recalcular.
+
 1. **Termos da norma:** uma chamada curta extrai de 3 a 6 termos técnicos da pergunta ("cortar a luz" → "suspensão do fornecimento", "inadimplemento"). Os termos viram consultas extras na busca e entram no prompt. É o que leva o Art. 359 ao 1º lugar na pergunta "a distribuidora pode cortar a luz no fim de semana?".
 2. **Resposta em JSON forçado por esquema:** `citacoes` (número do trecho + frase literal), `encontrou` e `resposta` com marcadores `[n]`. Temperatura 0, contexto de 8k tokens.
 3. **Verificação:** cada frase citada é conferida contra o texto do trecho (normalização + similaridade ≥ 0,9). Citação que não confere é descartada; sem citação válida, ou quando o modelo recusa com outras palavras, a resposta vira "Não encontrei a resposta nas normas indexadas.". Trecho de edição revogada gera aviso.
@@ -127,4 +129,7 @@ data/pdf/                  local, fora do git
 data/md/                   só o Markdown da ANEEL vai para o git
 docs/ARQUITETURA.md
 docs/OVERVIEW.md           visão geral com diagramas de fluxo
+scripts/exportar_cloudflare.py  exporta o perfil publico para a demonstração
+cloudflare/                Worker da demonstração: src/worker.js, wrangler.jsonc, public/
+evals/nuvem.py             roda o gabarito contra o Worker
 ```
