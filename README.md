@@ -4,6 +4,8 @@
 
 Folhas de consulta rápida das normas do setor elétrico para engenheiro, técnico e eletricista, do escritório ao poste. Cada valor traz o artigo que o sustenta, e um verificador confere o número no texto da norma antes de ele aparecer na página. Para o que não está nas folhas, uma busca híbrida e um LLM local respondem citando a norma, e cada citação é conferida.
 
+Por baixo, é um **RAG** (retrieval-augmented generation): a pergunta busca os trechos da norma num índice híbrido, e o LLM só responde a partir desses trechos, citando a frase exata. Um conjunto de **evals** com gabarito mede cada mudança antes de ela entrar.
+
 Tudo roda na sua máquina, com [Ollama](https://ollama.com). Nenhuma API paga, custo por consulta R$ 0.
 
 > Ferramenta de estudo. Não substitui a leitura da norma oficial nem orientação jurídica.
@@ -52,6 +54,26 @@ Mais diagramas (como uma folha é conferida, como entra uma norma nova) em [docs
 | Evals | `evals/run.py` | 54 perguntas com gabarito; mede recuperação (MRR), acerto de valores, citação e tempo, sem juiz LLM |
 
 Decisões, números dos evals e limites conhecidos em [docs/ARQUITETURA.md](docs/ARQUITETURA.md).
+
+## RAG com citação conferida
+
+1. **Recuperação.** Os trechos seguem a estrutura da norma (um artigo, um grupo de itens), não um corte por tokens. A busca junta três sinais: BM25 no SQLite FTS5, vetores do `embeddinggemma:300m` e as referências explícitas da pergunta ("art. 421"), fundidos por Reciprocal Rank Fusion.
+2. **Reescrita da pergunta.** Antes da busca, o LLM traduz a linguagem do dia a dia para o vocabulário da norma ("cortar a luz no fim de semana" vira "suspensão do fornecimento… sábados, domingos").
+3. **Geração com esquema.** O LLM responde em JSON por esquema: resposta curta, pontos e as frases da norma que sustentam cada ponto.
+4. **Conferência.** Cada frase citada é procurada no trecho (similaridade ≥ 0,9). O que não confere aparece marcado. Sem nenhuma citação válida, o sistema recusa em vez de inventar.
+
+## Evals
+
+São 54 perguntas com gabarito em `evals/perguntas.jsonl`, com fato pontual, valor de tabela, condição ou exceção, combinação de artigos, pergunta sem resposta (que deve ser recusada) e armadilha de vigência. A pontuação é toda determinística, sem LLM como juiz: recuperação (recall@k e MRR), acerto dos valores e da conclusão, recusa quando devida, citação do trecho certo, % de frases citadas que existem no texto, e tempo.
+
+| Medição | Resultado |
+|---|---|
+| Busca, 51 perguntas, sem reescrita | recall@6 92,2% · MRR 0,857 |
+| Busca, 51 perguntas, com os termos da norma (escritos em arquivo, simulando a reescrita) | recall@6 100% · MRR 0,943 |
+| Resposta na nuvem (`llama-3.3-70b`), amostra de 30 perguntas, 1ª rodada | acerto 70% · recuperação 92,6% · 100% das citações conferidas · 7,1 s em média (p95 14,7 s) |
+| As 9 que erraram, depois de ajustar esquema e recusa | 7 passaram a acertar |
+
+Os evals também decidiram o desenho: o peso de fusão (RRF k = 10 subiu o MRR de 0,81 para 0,83), a reescrita da pergunta e as duas regras extras do Llama na nuvem. Cada rodada grava um JSON e um relatório com os erros comentados em `evals/resultados/`. Para rodar: `.venv/bin/python -m evals.run` (local, com LLM), `.venv/bin/python -m evals.run --so-busca` (só a busca) e `.venv/bin/python -m evals.nuvem` (nuvem).
 
 ## Normas no índice
 
