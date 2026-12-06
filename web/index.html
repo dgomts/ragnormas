@@ -253,12 +253,14 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 var(--margem) 40px; }
 .tabela-folha td strong, .tabela-folha th strong, .lista-norma strong, .nota-folha strong { font-weight: 600; color: var(--sinal); }
 .tabela-folha td.fonte { padding-right: 0; text-align: right; width: 1%; }
 .tabela-folha td.fonte .chip { margin: 0 0 3px 4px; }
+@media (min-width: 641px) {
 .grade.cols-4 .tabela-folha tr { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); column-gap: 8px; border-bottom: 1px solid var(--fio); }
 .grade.cols-4 .tabela-folha tbody tr:last-child { border-bottom: 0; }
 .grade.cols-4 .tabela-folha th, .grade.cols-4 .tabela-folha td { border-bottom: 0; padding-right: 0; }
 .grade.cols-4 .tabela-folha td.fonte { grid-column: 1 / -1; width: auto; text-align: left; padding-top: 0; }
 .grade.cols-4 .tabela-folha td.fonte .chip { margin-left: 0; }
 .grade.cols-4 .tabela-folha thead th:last-child { display: none; }
+}
 .realce > *, li.realce, p.realce { animation: realce 1.6s var(--curva); }
 @keyframes realce { 0%, 35% { background: var(--azul-fundo); } 100% { background: transparent; } }
 .tabela-folha tr.nao-confere > * { background: var(--alerta-fundo); }
@@ -416,6 +418,8 @@ mark.nao-confere { background: none; color: inherit; text-decoration: underline 
 .paleta::backdrop { background: oklch(0.1 0.03 250 / .6); }
 .paleta-campo { display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid var(--fio); color: var(--texto-2); }
 .paleta-campo svg.ic { width: 18px; height: 18px; }
+.paleta-fechar { flex: none; min-height: 44px; padding: 0 2px; border: 0; background: none; cursor: pointer; color: var(--texto-2); font-size: 15px; }
+.paleta-fechar span { display: none; }
 .paleta-campo input { flex: 1; min-width: 0; border: 0; background: transparent; height: 56px; font-size: 18px; outline: none; color: var(--texto); }
 .paleta-lista { list-style: none; margin: 0; padding: 6px; overflow-y: auto; }
 .paleta-lista li[role=option] { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; padding: 9px 10px; border-radius: 6px; cursor: pointer; }
@@ -436,24 +440,120 @@ mark.nao-confere { background: none; color: inherit; text-decoration: underline 
 @media (max-width: 860px) {
   .resultado { grid-template-columns: minmax(0, 1fr); }
 }
+.ajustes { display: none; }
+
+/* ---------- celular ----------
+   Pensado para conferir um valor em pé, com uma mão: o topo cabe numa tela, a
+   coleção vira índice (não pilha de blocos coloridos) e a tabela vira ficha, com
+   o artigo sempre visível ao lado do rótulo. */
 @media (max-width: 640px) {
+  :root { --barra: 56px; }
   .estado-llm { display: none; }
-  .abrir-busca { width: auto; }
+  .abrir-busca { width: 44px; height: 44px; padding: 0; justify-content: center; }
   .abrir-busca span, .abrir-busca kbd { display: none; }
   .marca { font-size: 20px; }
-  .tiles { gap: 12px; }
-  .tile { padding: 10px 12px; gap: 10px; }
-  .tile svg.ic { width: 22px; height: 22px; }
-  .cartoes, .rodape-grade { grid-template-columns: minmax(0, 1fr); }
-  .chip { min-height: 34px; padding: 0 9px; }
+
+  /* topo: alinhado à esquerda, menor, sem os contadores */
+  .hero { text-align: left; padding: calc(var(--barra) + 22px) var(--margem) 22px; border-bottom-width: 6px; }
+  .hero h1 { max-width: none; margin: 0; font-size: 31px; line-height: 1.08; letter-spacing: -0.03em; }
+  .hero .sub { margin: 12px 0 0; font-size: 15.5px; line-height: 1.5; }
+  .docs { display: none; }
+  .perguntar { margin-top: 22px; }
+  .perguntar-rotulo { margin-left: 0; font-size: 14px; }
+  .campo-pergunta { flex-wrap: wrap; padding: 6px 6px 6px 14px; border-radius: 14px; }
+  #pergunta { font-size: 17px; }
+  .campo-pergunta .botao { width: 100%; min-height: 48px; }
+  .controles { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .modos { display: grid; grid-template-columns: 1fr 1fr; }
+  .modos label { padding: 7px 10px; min-height: 44px; align-content: center; }
+  .modos label small { font-size: 10px; }
+  .ajustes { display: inline-flex; align-items: center; grid-column: 1 / -1; justify-self: start; min-height: 44px; padding: 0 2px; border: 0; background: none; cursor: pointer; font-size: 14px; color: oklch(0.9 0.03 235); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--vidro-fio); }
+  .ajustes::after { content: "+"; margin-left: 8px; font-family: var(--mono); }
+  .ajustes[aria-expanded="true"]::after { content: "−"; }
+  #op-k, #op-termos { display: none; }
+  .com-ajustes #op-k, .com-ajustes #op-termos:not([hidden]) { display: inline-flex; min-height: 44px; }
+  .com-ajustes #op-k { justify-self: start; }
+  .com-ajustes #op-termos { grid-column: 1 / -1; }
+  #op-termos input[type=text] { flex: 1; width: auto; min-width: 0; font-size: 16px; padding: 6px 8px; }
+  #op-k select { font-size: 16px; padding: 6px 8px; }
+  #op-raciocinio:not([hidden]) { grid-column: 1 / -1; justify-self: start; min-height: 44px; }
+  .nota-memoria { margin-left: 0; font-size: 13px; }
+
+  /* coleção como índice: marca da cor do condutor, título e um "›" */
+  main { padding-bottom: 24px; }
+  .grupo { margin-top: 36px; }
+  #grupos > .grupo:first-child { display: none; } /* repete as folhas que vêm logo abaixo */
+  #grupos > .grupo:nth-child(2) { margin-top: 28px; }
+  .grupo-titulo { margin-bottom: 4px; padding-bottom: 10px; font-size: 19px; }
+  .grupo-titulo::after { width: 56px; height: 3px; }
+  .grupo-titulo svg.ic { display: none; }
+  .tiles { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .tile { min-height: 56px; padding: 9px 0; gap: 12px; border-radius: 0; background: none; box-shadow: none; border-bottom: 1px solid var(--fio); }
+  .tile:hover { transform: none; filter: none; background: var(--fundo-2); }
+  .tile svg.ic { width: 20px; height: 20px; color: var(--texto-3); order: 2; }
+  .tile .rot { flex: 1; order: 1; }
+  .tile .rot b { font-size: 16px; display: flex; align-items: center; gap: 10px; }
+  .tile .rot b::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 2px; background: var(--cor); box-shadow: 0 0 0 1px oklch(0.98 0.01 250 / .25); }
+  .tile .rot small { padding-left: 20px; color: var(--texto-3); }
+  .tile:first-child .rot b { font-weight: 600; }
+
+  .filtros { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 10px calc(-1 * var(--margem)) 4px; padding: 0 var(--margem); }
+  .filtros button { flex: none; min-height: 40px; }
+  .cartoes { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .cartao { padding: 12px 0; border: 0; border-bottom: 1px solid var(--fio); border-radius: 0; background: none; }
+  .cartao:hover { background: none; }
+  .cartao svg.ic { width: 18px; height: 18px; }
+  .mais { min-height: 44px; }
+
+  /* folha */
+  .migalha { padding-top: 18px; }
+  .folha-cabeca { padding: 10px 0 14px; gap: 8px; }
+  .folha-cabeca h1 { font-size: 30px; }
+  .folha-cabeca .intro { font-size: 16px; }
+  .secoes-nav a { padding: 12px 10px 10px; }
+  .secao { padding-top: 28px; }
+  .secao > .grupo-titulo { margin-bottom: 14px; }
+  .grade { gap: 14px; }
+  .bloco { margin: 0 calc(-1 * var(--margem) / 2); }
+  .bloco > h3 { padding: 10px 12px; }
+  .bloco-corpo { padding: 0 12px 6px; }
+
+  /* tabela vira ficha: rótulo e artigo na mesma linha, valores embaixo */
+  .tabela-folha thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tabela-folha, .tabela-folha tbody { display: block; }
+  .tabela-folha tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--fio); }
+  .tabela-folha tbody tr:last-child { border-bottom: 0; }
+  .tabela-folha th, .tabela-folha td { padding: 0; border: 0; }
+  .tabela-folha tbody th { grid-column: 1; font-size: 14px; line-height: 1.35; color: var(--texto-3); }
+  .tabela-folha td.fonte { grid-column: 2; grid-row: 1 / span 4; width: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .tabela-folha td.fonte .chip { margin: 0; max-width: 34vw; white-space: normal; text-align: right; line-height: 1.25; padding-block: 5px; }
+  .tabela-folha td:not(.fonte) { grid-column: 1; margin-top: 3px; font-size: 15px; line-height: 1.4; color: var(--texto); }
+  .tabela-folha td[data-rotulo] { margin-top: 6px; }
+  .tabela-folha td[data-rotulo]::before { content: attr(data-rotulo); display: block; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--texto-3); }
+  .tabela-folha td:empty { display: none; }
+  .estado-linha { grid-column: 1 / -1; }
+
+  .chip { min-height: 36px; padding: 0 10px; font-size: 12px; }
   .ponto { grid-template-columns: 1fr; gap: 2px; }
   .ponto .tipo { justify-self: start; }
   .perguntas-folha { columns: 1; }
-  .campo-pergunta { flex-wrap: wrap; padding: 6px 6px 6px 14px; }
-  .campo-pergunta .botao { width: 100%; }
-  .paleta { margin-top: 12px; }
+  .perguntas-folha summary { min-height: 44px; align-items: center; }
+  .pergunta-eco { font-size: 23px; }
+  .resposta .texto { font-size: 18px; }
+  .trecho { padding: 14px 14px 12px; }
+
+  /* busca: resultado em largura total, tipo embaixo do título */
+  .paleta { margin-top: 8px; width: calc(100vw - 16px); max-height: calc(100dvh - 16px); }
+  .paleta-lista li[role=option] { grid-template-columns: minmax(0, 1fr); padding: 10px; }
+  .paleta-lista .pk { grid-row: auto; grid-column: 1; text-align: left; max-width: none; font-size: 10px; order: -1; }
+  .rodape { margin-top: 56px; }
+  .rodape-grade { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 36px; }
+  .leitor { width: 100vw; border-left: 0; }
 }
-@media (max-width: 420px) { .tiles { grid-template-columns: minmax(0, 1fr); } }
+@media (hover: none) {
+  .paleta-pe, .paleta-fechar kbd { display: none; }
+  .paleta-fechar span { display: inline; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -492,7 +592,8 @@ mark.nao-confere { background: none; color: inherit; text-decoration: underline 
         <input type="radio" name="modo" id="modo-llm" value="llm">
         <label for="modo-llm">Resposta do LLM <small id="llm-custo">carrega o modelo · ~3,5 GB</small></label>
       </fieldset>
-      <label class="opcao">trechos
+      <button class="ajustes" type="button" id="ajustes" aria-expanded="false" aria-controls="op-k op-termos">Ajustes da busca</button>
+      <label class="opcao" id="op-k">trechos
         <select id="k"><option>3</option><option selected>6</option><option>10</option><option>20</option></select>
       </label>
       <label class="opcao" id="op-termos">termos
@@ -542,7 +643,7 @@ mark.nao-confere { background: none; color: inherit; text-decoration: underline 
   <div class="paleta-campo">
     <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
     <input id="paleta-campo" type="search" placeholder="90 dias, tarifa branca, DRP, Art. 292…" role="combobox" aria-expanded="true" aria-controls="paleta-lista" aria-autocomplete="list" aria-label="Buscar nas folhas">
-    <kbd>esc</kbd>
+    <button class="paleta-fechar" type="button" id="paleta-fechar" aria-label="Fechar a busca"><kbd>esc</kbd><span>Fechar</span></button>
   </div>
   <ul class="paleta-lista" id="paleta-lista" role="listbox" aria-label="Resultados"></ul>
   <div class="paleta-pe"><span><kbd>↑</kbd> <kbd>↓</kbd> navegar</span><span><kbd>enter</kbd> abrir</span></div>
@@ -861,7 +962,7 @@ function renderTrechos(trechos, citacoes, titulo) {
 }
 
 /* ============ folha ============ */
-function renderLinha(ln, colunas, idLinha) {
+function renderLinha(ln, colunas, idLinha, cabecalho) {
   const nums = ln.celulas.flatMap(numerosDe);
   const origem = ln.celulas.filter(Boolean).map(negrito).join(" · ");
   const ruim = ln.estado === "nao-confere" || ln.estado === "sem-indice";
@@ -870,7 +971,10 @@ function renderLinha(ln, colunas, idLinha) {
   const cel = [...ln.celulas];
   while (cel.length < colunas) cel.push("");
   return `<tr id="${idLinha}" class="${ruim ? "nao-confere" : ""}">
-    <th scope="row">${negrito(cel[0])}</th>${cel.slice(1).map(c => `<td>${negrito(c)}</td>`).join("")}
+    <th scope="row">${negrito(cel[0])}</th>${cel.slice(1).map((c, i) => {
+      const rot = cabecalho && colunas > 2 ? cabecalho[i + 1] : "";
+      return `<td${rot ? ` data-rotulo="${esc(rot.replace(/\*\*/g, ""))}"` : ""}>${negrito(c)}</td>`;
+    }).join("")}
     <td class="fonte">${ln.refs.map(r => chip(r, nums, origem)).join("")}${estado}</td></tr>`;
 }
 
@@ -881,7 +985,7 @@ function renderBloco(b, folha, ctx) {
     case "tabela": {
       const colunas = Math.max(...b.linhas.map(l => l.celulas.length), b.cabecalho ? b.cabecalho.length : 0);
       const cab = b.cabecalho ? `<thead><tr>${b.cabecalho.map(c => `<th scope="col">${negrito(c)}</th>`).join("")}<th scope="col"><span class="sr">Fonte</span></th></tr></thead>` : "";
-      return `<table class="tabela-folha">${cab}<tbody>${b.linhas.map(l => renderLinha(l, colunas, idl())).join("")}</tbody></table>`;
+      return `<table class="tabela-folha">${cab}<tbody>${b.linhas.map(l => renderLinha(l, colunas, idl(), b.cabecalho)).join("")}</tbody></table>`;
     }
     case "lista": case "passos": {
       const tag = b.tipo === "passos" ? "ol" : "ul";
@@ -1228,6 +1332,7 @@ $("#paleta-campo").addEventListener("keydown", e => {
   else if (e.key === "Enter") { e.preventDefault(); escolherPaleta(selPaleta); }
 });
 $("#paleta-lista").addEventListener("click", e => { const li = e.target.closest("li[data-i]"); if (li) escolherPaleta(+li.dataset.i); });
+$("#paleta-fechar").addEventListener("click", () => $("#paleta").close());
 $("#paleta").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 document.addEventListener("keydown", e => {
   const digitando = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
@@ -1345,6 +1450,11 @@ $("#pergunta").addEventListener("keydown", e => {
   if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); consultar(); }
 });
 $$('input[name="modo"]').forEach(r => r.addEventListener("change", atualizarModo));
+$("#ajustes").addEventListener("click", (e) => {
+  const aberto = e.currentTarget.getAttribute("aria-expanded") !== "true";
+  e.currentTarget.setAttribute("aria-expanded", aberto);
+  $("#form").classList.toggle("com-ajustes", aberto);
+});
 atualizarModo();
 atualizarStatus();
 
